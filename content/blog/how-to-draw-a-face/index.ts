@@ -19,7 +19,7 @@ import { DIR, step } from "./images";
  * Spanish (es): published translation of this article (./es.ts), linked by
  * reciprocal hreflang.
  *
- * Japanese (ja): draft adaptation (./ja.ts), not built until published.
+ * Japanese (ja): adaptation written to its own V2 images (./ja.ts).
  */
 
 const images = {

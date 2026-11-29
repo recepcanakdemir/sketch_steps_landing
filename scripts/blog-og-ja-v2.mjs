@@ -35,7 +35,7 @@ const CARDS = {
     out: "riaru-na-me-no-kakikata-og.png",
     size: { width: 629, height: 629 },
     steps: [
-      "realistic-eye-drawing-step-01-eyeball-circle.jpg",
+      "realistic-eye-drawing-step-01-iris-circle.jpg",
       "realistic-eye-drawing-step-03-eyelids.jpg",
       "realistic-eye-drawing-step-06-first-shading.jpg",
       "realistic-eye-drawing-step-09-finished.jpg",

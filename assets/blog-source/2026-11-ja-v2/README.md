@@ -84,7 +84,7 @@ The single eye uploads are only 341 px. The panels of the overview
 
 | Published file | Source |
 |---|---|
-| `realistic-eye-drawing-step-01-eyeball-circle.jpg` (629×629) | upload-41, row 1 column 1 |
+| `realistic-eye-drawing-step-01-iris-circle.jpg` (629×629) | upload-41, row 1 column 1 |
 | `realistic-eye-drawing-step-02-eye-shape-guides.jpg` (630×629) | row 1 column 2 |
 | `realistic-eye-drawing-step-03-eyelids.jpg` (629×629) | row 1 column 3 |
 | `realistic-eye-drawing-step-04-iris-pupil.jpg` (629×630) | row 2 column 1 |

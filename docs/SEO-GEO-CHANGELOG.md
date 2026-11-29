@@ -14,6 +14,32 @@ indexable content or crawler access.
 
 ---
 
+## 2026-11-29: Japanese articles set to published (PR #19, not yet deployed)
+
+- **Branch / PR:** `feature/ja-face-article`, PR #19. It is marked ready for
+  review; the teammate approves and merges. **Not deployed.**
+- **When merged and deployed:**
+  - `/ja/blog/kao-no-kakikata` and `/ja/blog/riaru-na-me-no-kakikata` go
+    live (publishedAt 2026-11-29; update it if the deploy happens on a later
+    day);
+  - `/ja/blog` becomes indexable;
+  - the sitemap goes from 14 to 17 URLs;
+  - the en/es face pages gain `hreflang="ja"`.
+- **What changed since the draft entry below:**
+  - a Japanese editorial pass on both articles;
+  - drawing descriptions corrected against the images: face step-5
+    eyebrows, guide-line tilt in steps 2–4, the step-7/8 changes; the eye
+    step-1 circle is the iris guide, not the eyeball;
+  - the eye step-1 image renamed to `…-iris-circle.jpg`;
+  - the two articles now link to each other;
+  - the eye article moved from `drafts.ts` to `index.ts`.
+- **Checked:**
+  - tsc, ESLint, the build and `check-seo.py` (no issues);
+  - canonical, hreflang, BlogPosting, BreadcrumbList and the social images;
+  - mobile at 375 px.
+- **Open:** native Japanese and professional drawing-accuracy reviews (not
+  done; AI-assisted editorial pass only), and the product-feature review.
+
 ## 2026-11-29: Japanese drafts with Sketch Steps V2 images (not deployed)
 
 - **Branch:** `feature/ja-face-article` (Draft PR, not merged).

@@ -27,12 +27,12 @@ publish one: `docs/blog.md`.
 
 Topics approved by the owner on 2026-11-29, in this order. Research and
 evidence: `docs/research/JAPAN-SEO-GEO-2026-11.md` (branch
-`research/japan-seo-2026-11`). None is published.
+`research/japan-seo-2026-11`). None is deployed yet; articles 1 and 2 are in PR #19.
 
 | # | Article (ja title) | Primary query | Images | Status |
 |---|---|---|---|---|
-| 1 | 顔の描き方：アタリから仕上げまで9ステップ（ルーミス式・鉛筆） (`/ja/blog/kao-no-kakikata`, same entry as the en/es face article) | 顔の描き方 | Nine Sketch Steps V2 face stages from the owner (2026-11-29), `public/blog/kao-no-kakikata/` | **Draft** (`content/blog/how-to-draw-a-face/ja.ts`), written to the V2 images. Native Japanese, drawing accuracy, illustration consistency and product-feature reviews open; no owner publication approval. |
-| 2 | リアルな目の描き方：鉛筆で描く手順をステップごとに解説 (`/ja/blog/riaru-na-me-no-kakikata`, Japanese only) | リアルな目の描き方 | Nine Sketch Steps V2 eye stages from the owner (2026-11-29), `public/blog/riaru-na-me-no-kakikata/` | **Draft** (`content/blog/how-to-draw-a-realistic-eye/`, in `drafts.ts`). Same four reviews open; no owner publication approval. No dedicated eye feature is claimed. Publish together with article 1 (they cross-link). |
+| 1 | 顔の描き方：アタリから仕上げまで9ステップ（ルーミス式・鉛筆） (`/ja/blog/kao-no-kakikata`, same entry as the en/es face article) | 顔の描き方 | Nine Sketch Steps V2 face stages, accepted by the owner 2026-11-29 | **Set to published in PR #19, awaiting teammate review** (not deployed). Native Japanese, professional drawing and product-feature reviews still open. |
+| 2 | リアルな目の描き方：鉛筆で描く手順をステップごとに解説 (`/ja/blog/riaru-na-me-no-kakikata`, Japanese only) | リアルな目の描き方 | Nine Sketch Steps V2 eye stages, accepted by the owner 2026-11-29 | **Set to published in PR #19, awaiting teammate review** (not deployed). Same reviews open. No dedicated eye feature is claimed. Cross-linked with article 1. |
 | 3 | 写真を見て人物画を描く方法：鉛筆で似せるための手順とコツ | 写真を見て顔を描く / 人物画 描き方 鉛筆 | New Sketch Steps V2 stages from a different, rights-cleared photo | Waiting for its own image set (the face and eye images must not be reused). Illustration brief on the research branch. Query to re-validate before writing. |
 
 ## Potential future content
