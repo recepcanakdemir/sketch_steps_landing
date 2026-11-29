@@ -14,6 +14,71 @@ indexable content or crawler access.
 
 ---
 
+## 2026-11-29: Japanese articles set to published (PR #19, not yet deployed)
+
+- **Branch / PR:** `feature/ja-face-article`, PR #19. It is marked ready for
+  review; the teammate approves and merges. **Not deployed.**
+- **When merged and deployed:**
+  - `/ja/blog/kao-no-kakikata` and `/ja/blog/riaru-na-me-no-kakikata` go
+    live (publishedAt 2026-11-29; update it if the deploy happens on a later
+    day);
+  - `/ja/blog` becomes indexable;
+  - the sitemap goes from 14 to 17 URLs;
+  - the en/es face pages gain `hreflang="ja"`.
+- **What changed since the draft entry below:**
+  - a Japanese editorial pass on both articles;
+  - drawing descriptions corrected against the images: face step-5
+    eyebrows, guide-line tilt in steps 2–4, the step-7/8 changes; the eye
+    step-1 circle is the iris guide, not the eyeball;
+  - the eye step-1 image renamed to `…-iris-circle.jpg`;
+  - the two articles now link to each other;
+  - the eye article moved from `drafts.ts` to `index.ts`.
+- **Checked:**
+  - tsc, ESLint, the build and `check-seo.py` (no issues);
+  - canonical, hreflang, BlogPosting, BreadcrumbList and the social images;
+  - mobile at 375 px.
+- **Open:** native Japanese and professional drawing-accuracy reviews (not
+  done; AI-assisted editorial pass only), and the product-feature review.
+
+## 2026-11-29: Japanese drafts with Sketch Steps V2 images (not deployed)
+
+- **Branch:** `feature/ja-face-article` (Draft PR, not merged).
+- **Deployment:** **none.** Both articles are drafts; production output is
+  unchanged (sitemap 14 URLs, no Japanese article built, no `ja` hreflang
+  on the en/es pages).
+
+**What changed:**
+- **Face article, Japanese** (`/ja/blog/kao-no-kakikata`, draft): rewritten
+  for the owner's nine Sketch Steps V2 face stages. New images in
+  `public/blog/kao-no-kakikata/`, a 3×3 overview, Japanese alt text and a
+  new social card. The old placeholder card in
+  `public/blog/how-to-draw-a-face/` was removed.
+- **New article: リアルな目の描き方** (`/ja/blog/riaru-na-me-no-kakikata`,
+  Japanese only, draft in `content/blog/drafts.ts`): nine Sketch Steps V2
+  eye stages, an overview, Japanese alt text, a social card and one CTA.
+- **Source uploads** preserved with sha256 in
+  `assets/blog-source/2026-11-ja-v2/` (not served).
+- **Social cards:** `scripts/blog-og-ja-v2.mjs` builds them from four real
+  stages each.
+- **Font subset:** the M PLUS Rounded 1c subset (used by the social cards)
+  was regenerated. `scripts/subset-og-font.py` now also includes the blog
+  card titles (`BLOG_CARD_TITLES`); the committed subset had fallen behind
+  `messages/ja.json`. It adds 以彩掲木水炭異目課載降 and drops 種類.
+
+**Checked** in a simulated publication build (reverted):
+- lang, canonical and hreflang (face en/es/ja + x-default; eye none);
+- BlogPosting, BreadcrumbList, og:image and twitter:image;
+- sitemap 17 URLs; cross-links;
+- `scripts/check-seo.py`: no issues;
+- mobile at 375 px.
+
+Details in each article's `review.md`.
+
+**Open:** native Japanese, drawing accuracy, illustration consistency,
+product-feature reviews and owner approval, for both articles.
+
+---
+
 ## 2026-11-25: Post-release documentation update
 
 - **What:** `CLAUDE.md`, `docs/SEO-GEO-STATUS.md`, this changelog,

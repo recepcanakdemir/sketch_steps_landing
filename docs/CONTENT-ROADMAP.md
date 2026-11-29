@@ -1,6 +1,6 @@
 # Content roadmap
 
-Last updated: 2026-11-25 (UTC).
+Last updated: 2026-11-29 (UTC).
 
 **How keyword evidence is labelled:**
 - **Researched:** backed by a dated source (Google Trends, autocomplete, SERP
@@ -22,6 +22,18 @@ publish one: `docs/blog.md`.
 | How to Draw a Face Step by Step (Loomis Method) | `/blog/how-to-draw-a-face` | en | Published 2026-11-18; updated 2026-11-25 (step-2 line corrections, PR #17). Drawing review open. | how to draw a face step by step; Loomis method | **Speculative:** no competitor or keyword research was done (`docs/editorial/how-to-draw-a-face/outline.md`). |
 | How to Draw a Turkey Step by Step (Realistic Pencil) | `/blog/how-to-draw-a-turkey` | en | Published 2026-11-24 (PR #16) | how to draw a turkey (realistic) | **Researched (relative only):** Google Trends rising queries, US, past 7 days, 24 Nov 2026. "Easy", "cute" and "hand turkey" are deliberately not targeted, because the images don't support them (`docs/editorial/how-to-draw-a-turkey/review.md`). Seasonal: Thanksgiving. |
 | Cómo dibujar una cara paso a paso: método Loomis | `/es/blog/como-dibujar-una-cara` | es (Spain + Mexico) | Published 2026-11-25 (PR #17). Native Spanish and drawing reviews open. | cómo dibujar una cara paso a paso; método Loomis | **Researched (qualitative):** Google Trends (ES) and autocomplete (ES, MX), 23 Nov 2026. Strong demand signal, high competition. Seasonality: peak late Nov to early Dec, strong mid-Jan to Mar. `docs/reports/2026-11/es-keyword-research.md` |
+
+## In progress: Japanese (priority market)
+
+Topics approved by the owner on 2026-11-29, in this order. Research and
+evidence: `docs/research/JAPAN-SEO-GEO-2026-11.md` (branch
+`research/japan-seo-2026-11`). None is deployed yet; articles 1 and 2 are in PR #19.
+
+| # | Article (ja title) | Primary query | Images | Status |
+|---|---|---|---|---|
+| 1 | 顔の描き方：アタリから仕上げまで9ステップ（ルーミス式・鉛筆） (`/ja/blog/kao-no-kakikata`, same entry as the en/es face article) | 顔の描き方 | Nine Sketch Steps V2 face stages, accepted by the owner 2026-11-29 | **Set to published in PR #19, awaiting teammate review** (not deployed). Native Japanese, professional drawing and product-feature reviews still open. |
+| 2 | リアルな目の描き方：鉛筆で描く手順をステップごとに解説 (`/ja/blog/riaru-na-me-no-kakikata`, Japanese only) | リアルな目の描き方 | Nine Sketch Steps V2 eye stages, accepted by the owner 2026-11-29 | **Set to published in PR #19, awaiting teammate review** (not deployed). Same reviews open. No dedicated eye feature is claimed. Cross-linked with article 1. |
+| 3 | 写真を見て人物画を描く方法：鉛筆で似せるための手順とコツ | 写真を見て顔を描く / 人物画 描き方 鉛筆 | New Sketch Steps V2 stages from a different, rights-cleared photo | Waiting for its own image set (the face and eye images must not be reused). Illustration brief on the research branch. Query to re-validate before writing. |
 
 ## Potential future content
 
@@ -57,7 +69,8 @@ writing.
 
 | Article | Languages | Status |
 |---|---|---|
-| Face article | fr, de, ja | Not started. Each needs a native reviewer before publishing (`docs/i18n.md`, `docs/editorial/standards.md`). |
+| Face article | ja | Draft (see "In progress"). |
+| Face article | fr, de | Not started. Each needs a native reviewer before publishing (`docs/i18n.md`, `docs/editorial/standards.md`). |
 | Turkey article | any | Not planned (US seasonal topic). |
 
 ## Before writing any new article

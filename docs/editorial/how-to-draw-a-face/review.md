@@ -253,3 +253,127 @@ corrections (release branch `release/seo-geo-es-loomis`):
 
 None of these is a known error. They are reviews that have not happened, so
 the article must not be described as expert- or native-reviewed.
+
+## Japanese version (ja): set to published in PR #19 (not yet deployed)
+
+- **File:** `content/blog/how-to-draw-a-face/ja.ts`.
+- **Status:** `status: "published"`, publishedAt 2026-11-29 (UTC).
+  **Update the date if the merge and deploy happen on a later day.**
+- **Slug:** `kao-no-kakikata`.
+- **Topic:** approved by the owner on 2026-11-29
+  (`docs/research/JAPAN-SEO-GEO-2026-11.md`, article 1).
+- **Publishing:** together with the eye article; the two articles link to
+  each other.
+
+**Images:**
+- The Sketch Steps V2 face sequence was supplied by the owner and **accepted
+  by the owner on 2026-11-29**, after the visual consistency review (stage
+  inconsistencies acknowledged, no regeneration).
+- Files: `public/blog/kao-no-kakikata/`.
+- Provenance: `assets/blog-source/2026-11-ja-v2/README.md`.
+- The ja version stays in the same entry as en/es (same method, topic and
+  nine-step structure), so hreflang en ↔ es ↔ ja. Its text describes the V2
+  images, not the English V1 images.
+
+| Role | Name | Date | Result |
+|---|---|---|---|
+| Writing to the V2 images, SEO pre-check (AI-assisted) | — | 2026-11-29 | Done |
+| Japanese editorial pass (AI-assisted, **not a native review**) | — | 2026-11-29 | Done; see below |
+| Image acceptance | Owner | 2026-11-29 | Accepted as supplied |
+| Native Japanese review | _to be named_ | | **Open** |
+| Professional drawing-accuracy review | _to be named_ | | **Open** |
+| Product-feature review (V2 style, release status, photo source) | Owner | | **Open** |
+| Publication approval and merge | Teammate (GitHub review of PR #19) | | **Pending** |
+
+### Japanese editorial pass (2026-11-29, AI-assisted)
+
+The whole article was re-read as one text, against each image: title, meta,
+excerpt, intro, all steps, tips, alt text, caption, mistakes list, practice
+section, CTA text and internal link.
+
+**Wording changed:**
+- **Translated-sounding phrasing removed:**
+  - 「1段階ずつ紙の上に再現していくのが、あなたの作業です」 →
+    「画像をお手本にして、1段階ずつ自分の紙に描き写していきましょう」. No
+    あなた in the article.
+  - 「これはよいやり方で、…」 → 「濃い線1本で決めるより、薄い線を重ねながら
+    形を探るほうが、あとで直しやすくなります」.
+  - 「絵を描く人が手で描いたラフではありません」 →
+    「人が手で描いたものではありません」.
+- **Beginner terms explained at first use:**
+  - アタリ: 「形や位置の目安として最初に薄く描く線」;
+  - トーン: 「鉛筆で表す明暗」;
+  - 頭蓋: 「頭の丸い部分（頭蓋）」, and the step-1 heading is now
+    「頭の丸みを円で取る」 instead of 「頭蓋の円を描く」.
+- **Meta description** rewritten as two sentences that say what the reader
+  can do (91 characters): 「…9ステップで解説します。…各段階の画像を見ながら
+  描けます。」.
+- **Excerpt** shortened to avoid repeating the description.
+- **Mistakes list:** order follows the steps; 「頭蓋に張りついている」 →
+  「頭にぴったり張りついている」.
+- **Smaller changes:**
+  - 「筆圧は弱いままで。」 (a fragment) → a full sentence with the reason;
+  - 「三分割」 → 「三等分」;
+  - 「カメラのほうを向いた」 → 「正面を向いた」;
+  - CTA lead 「自分で選んだ顔で」 → 「好きな写真で」.
+- **Terminology** (check against `docs/editorial/standards.md` §9):
+  - ルーミス式 in the title and headings; ルーミス法 once, in the intro
+    (the site copy in `messages/ja.json` uses ルーミス法, so both forms appear
+    on the site);
+  - 顔のバランス, 輪郭, 陰影, お手本 used in their normal sense;
+  - 鉛筆デッサン not used in this article (the drawing is a line-and-shade
+    portrait, not a classical デッサン exercise).
+
+**Drawing explanations corrected (checked against the images):**
+1. **Step 5 eyebrows:** the earlier text said they disappear. At full
+   resolution they are still there, drawn very faintly under the bangs
+   lines. The text now says they look faint, and the alt text says so too.
+   The nose circle is gone in step 5; that part was correct.
+2. **Guide-line tilt:**
+   - In step 2 the horizontal line rises to the right.
+   - In step 3 the cross is redrawn thin and almost level.
+   - In step 4 the eye-level line is redrawn sloping **down** to the right.
+   - The old text claimed the step-2 tilt carries through to the features,
+     which the images don't show. Steps 3 and 4 now describe this and tell
+     the reader to keep the tilt of their own reference.
+3. **Step 7:** the text now says that the eyes are redrawn a little smaller
+   and the jaw a little narrower, not just "lighter lines". The reader is
+   told to keep the step-6 positions.
+4. **Step 8:** the text now says that the eye area and hairstyle are
+   redrawn, so the face differs slightly from the step-7 line drawing. The
+   reader is told to shade their own step-7 drawing.
+5. **Step 6:** the double-eyelid line above the upper lid is now mentioned
+   (it is visible in the image).
+6. **Step 9:** the clothing change (ribbed knit) is still described.
+
+**Remaining language uncertainties (for the native reviewer):**
+- 『やさしい顔と手の描き方』 as the Japanese title of *Drawing the Head and
+  Hands*: seen in an amazon.co.jp search result on 2026-11-29, but not
+  verified from a primary source.
+- 「側面を切り落とす」 and 「目の高さのガイド線」: understandable, but
+  Japanese Loomis tutorials may have more established wording.
+- The H1 wraps to five lines on a 375 px phone. It breaks at natural
+  phrases. A shorter H1 is a possible change, not required.
+- The tone is です・ます, with some 〜しましょう; the reviewer should confirm
+  it doesn't sound too instructional.
+
+### Publication check (2026-11-29, production build of PR #19)
+
+- tsc, ESLint and `next build` pass; `scripts/check-seo.py` reports no
+  issues.
+- **Sitemap:** 17 URLs (`/ja/blog`, `/ja/blog/kao-no-kakikata`,
+  `/ja/blog/riaru-na-me-no-kakikata` added).
+- **`/ja/blog/kao-no-kakikata`:**
+  - `lang="ja"`, `index, follow`, self canonical;
+  - hreflang en, es, ja + x-default (en);
+  - og:title, og:image and twitter:image = the V2 card;
+  - BlogPosting (datePublished 2026-11-29, inLanguage ja) and
+    BreadcrumbList;
+  - links to the eye article.
+- **en and es pages** carry the reciprocal ja hreflang. **`/ja/blog`** is
+  `index, follow`.
+- **Mobile (375 px):** no horizontal scroll, all 16 images load. H1: 5
+  lines.
+
+**Still open:** native Japanese review, professional drawing-accuracy review,
+product-feature review, teammate approval.

@@ -10,7 +10,8 @@ script keeps in the font's name table.
 
 The subset covers ASCII, Latin-1 (accented letters, ñ, ¿ ¡: used by
 the Spanish blog social card), Japanese punctuation, full-width forms, all kana and
-every character in messages/ja.json. lib/social-image.tsx refuses to render
+every character in messages/ja.json plus BLOG_CARD_TITLES (Japanese
+blog social card titles). lib/social-image.tsx refuses to render
 text containing a character outside coverage.txt, so after adding new kanji
 to the Japanese share-image copy, run (after `npm run build`):
 
@@ -53,6 +54,11 @@ def message_chars():
     return chars
 
 
+# Titles of the Japanese blog social cards (scripts/blog-og-*.mjs). Their kanji
+# are not all in messages/ja.json, so they are listed here explicitly.
+BLOG_CARD_TITLES = "顔の描き方 リアルな目の描き方"
+
+
 def required_codepoints():
     cps = set(range(0x20, 0x7F))  # ASCII
     cps |= set(range(0xA1, 0x100))  # Latin-1 (accents, ñ, ¿ ¡) for es/fr/de blog cards
@@ -61,6 +67,7 @@ def required_codepoints():
     cps |= set(range(0xFF01, 0xFF5F))  # full-width ASCII forms
     cps |= {0x00A0, 0x00A9, 0x2014, 0x2026, 0x2018, 0x2019, 0x201C, 0x201D, 0x30FB}
     cps |= {ord(c) for c in message_chars() if c not in "\n"}
+    cps |= {ord(c) for c in BLOG_CARD_TITLES}
     return cps
 
 
