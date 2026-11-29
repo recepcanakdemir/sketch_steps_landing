@@ -1,6 +1,7 @@
 import type { Article } from "@/lib/blog/types";
 
 import es from "./es";
+import ja from "./ja";
 import { DIR, step } from "./images";
 
 /**
@@ -17,6 +18,8 @@ import { DIR, step } from "./images";
  *
  * Spanish (es): published translation of this article (./es.ts), linked by
  * reciprocal hreflang.
+ *
+ * Japanese (ja): draft adaptation (./ja.ts), not built until published.
  */
 
 const images = {
@@ -282,6 +285,7 @@ const article: Article = {
       ],
     },
     es,
+    ja,
   },
 };
 

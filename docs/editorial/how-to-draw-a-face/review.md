@@ -253,3 +253,79 @@ corrections (release branch `release/seo-geo-es-loomis`):
 
 None of these is a known error. They are reviews that have not happened, so
 the article must not be described as expert- or native-reviewed.
+
+## Japanese version (ja): draft, not published
+
+`content/blog/how-to-draw-a-face/ja.ts`, `status: "draft"`, no dates, slug
+`kao-no-kakikata`. Same entry as the English and Spanish articles (a genuine
+adaptation of the same tutorial, same nine images), so hreflang en ↔ es ↔ ja
+is generated from it once published. Topic approved by the owner on
+2026-11-29 (`docs/research/JAPAN-SEO-GEO-2026-11.md`, article 1).
+
+| Role | Name | Date | Result |
+|---|---|---|---|
+| Adaptation and SEO pre-check (AI-assisted) | — | 2026-11-29 | Done; see below |
+| Native Japanese review | _to be named_ | | **Open** |
+| Drawing accuracy reviewer (shared with English/Spanish, list above) | _to be named_ | | **Open** |
+| Owner publication approval | Owner | | **Not given** (do not publish) |
+
+Pre-check (2026-11-29):
+
+- Step for step the same content as the English article: 5 H2, 9 H3, the
+  same tips, the same mistakes list, one in-article CTA, the image-origin
+  disclosure in the intro. No step, line, measurement or claim added; each
+  step text re-read against its image. The measured corrections of
+  2026-11-24 (step-2 line "a little below the middle", eye-line tip) are
+  carried over.
+- Adaptation, not literal translation: Japanese search vocabulary used where
+  it is the normal term (アタリ for construction, ルーミス式, 顔のバランス for
+  proportions, お手本 for "your reference"); です・ます style; full-width
+  punctuation. Glossary: `docs/editorial/standards.md` section 9 (new).
+- **ルーミス式 vs ルーミス法:** the research found Japanese tutorials mostly
+  say ルーミス式 (gvaat, note.com titles) and Trends shows ルーミス法 at ~0.
+  The article uses ルーミス式 in the title and headings and mentions
+  「ルーミス法とも呼ばれます」 once in the intro. The live `/ja/blog` lead
+  (`messages/ja.json`, Blog.lead/description) still says 「ルーミス法」; not
+  changed (site copy, outside this article). For the native reviewer.
+- SEO: title "顔の描き方：アタリから仕上げまで9ステップ（ルーミス式・鉛筆） |
+  Sketch Steps" (31 characters + suffix), description 82 characters, excerpt
+  59 characters, H1 = title, no year. Social card `kao-no-kakikata-og.png`
+  (same four stages as the en/es cards, title 顔の描き方; all glyphs in the
+  committed font subset).
+- Verified in a simulated publication build (status temporarily
+  `published`, publishedAt 2026-11-29; **reverted, not committed**):
+  - `/ja/blog/kao-no-kakikata`: `lang="ja"`, self canonical, `index, follow`,
+    hreflang en/es/ja + x-default (English); `og:locale` ja_JP; Japanese
+    social image; BlogPosting (`inLanguage: ja`, author = organization) and
+    BreadcrumbList (ホーム › ブログ › article); 1 H1, 5 H2, 9 H3; all step
+    images with Japanese alt text (the two empty alts are the decorative
+    store badges, same as the es page).
+  - English and Spanish pages gain `hreflang="ja"` (reciprocal); their
+    canonicals, dates and content are unchanged.
+  - `/ja/blog` becomes `index, follow` with hreflang en/es/ja; sitemap goes
+    from 14 to 16 URLs (`/ja/blog`, `/ja/blog/kao-no-kakikata`).
+  - `scripts/check-seo.py`: no issues. Mobile (375 px): no horizontal
+    scroll, all images load. The H1 wraps to five lines on a phone.
+- In the normal build (draft) the Japanese page is not built, not in the
+  sitemap, and the en/es pages carry no `ja` hreflang: production is
+  unaffected until publication.
+
+For the Japanese reviewer (please tick or correct):
+
+- [ ] Overall: reads as natural Japanese, not as a translation.
+- [ ] Title length/wording: full approved title is the H1; on phones it
+      wraps to five lines. Keep, or use a shorter H1 with the full text as
+      the SEO title?
+- [ ] ルーミス式 in title/headings, 「ルーミス法とも呼ばれます」 once.
+- [ ] 『Drawing the Head and Hands』（邦訳『やさしい顔と手の描き方』）: confirm the
+      Japanese edition title (seen as an amazon.co.jp listing in search
+      results, 2026-11-29; not otherwise verified).
+- [ ] Glossary choices: 頭蓋の円, 側面を「切り落とす」, 目の高さのガイド線, 鼻の線,
+      ハッチング（平行な線を重ねて影をつける方法）, 虹彩（黒目）, お手本.
+- [ ] Step 3: 「この平らな面は視線とほぼ平行になるので、ほとんど見えません」 for
+      "seen almost edge-on".
+- [ ] The CTA box text comes from `messages/ja.json` (Blog), already live.
+
+To publish (owner approval required): set `status: "published"` and
+`publishedAt` to the UTC date of the production deploy, then run the checks
+in `docs/DEPLOYMENT-CHECKLIST.md`.

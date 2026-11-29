@@ -220,3 +220,73 @@ Spanish article is published.
 - [ ] It is a translation of the same article: it goes in the same entry's
       `translations` (reciprocal hreflang). A new Spanish article on another
       topic gets its own entry and no hreflang to English.
+
+## 9. Japanese (ja)
+
+Applies to every Japanese article in addition to sections 1-7. Section 1's
+"American English" rules are replaced by the ones below; everything else
+(honesty, drawing accuracy, app claims, SEO, originality, workflow) applies
+unchanged. Drafted 2026-11-29 (AI-assisted); **a native Japanese reviewer who
+draws must check this section** before the first Japanese article is
+published.
+
+### Writing
+
+- [ ] Polite です・ます style throughout, one reader addressed implicitly (no
+      あなた in every sentence; use it only where it avoids ambiguity).
+- [ ] Written as Japanese, not translated English: Japanese word order, no
+      calques ("〜することが重要です" chains, "このチュートリアルでは〜を学びます"),
+      natural sentence endings. Vary them; don't end every instruction with
+      〜しましょう.
+- [ ] Instructions are short and concrete (what to draw, where, how lightly).
+- [ ] Full-width Japanese punctuation (、。「」『』（）：). Book titles in
+      『』; quoted terms in 「」. Half-width digits for step numbers
+      ("ステップ1", "9つの段階").
+- [ ] Katakana loanwords only where they are the usual drawing term
+      (アタリ, ハッチング, トーン); otherwise Japanese words (薄い線, 陰影).
+- [ ] No anime/manga vocabulary for a realistic drawing (no キャラ, 萌え, デフォルメ
+      unless the article is about that).
+- [ ] Slugs are romanized (Hepburn, lowercase ASCII, `-`): `kao-no-kakikata`.
+
+Phrases to cut on sight:
+
+| Avoid | Write instead |
+|---|---|
+| 「初心者でもプロでも…」「今や誰でも…」 | Start with the task. |
+| 「誰でも簡単に」「必ず上達」「たった○分で」 | Describe the practice, not a promised result. |
+| 「徹底解説」「完全ガイド」「マスター」 | Nothing; the headings show the scope. |
+| 「〜することが重要です」「〜と言えるでしょう」 | State the point. |
+| The keyword in every heading | Title, intro, one H2. |
+
+### Drawing terminology (Japanese glossary)
+
+Use these terms consistently; they map to the English glossary in section 3.
+
+| English | Japanese (our articles) | Notes |
+|---|---|---|
+| Loomis method | ルーミス式 | The form most Japanese tutorials use (`docs/research/JAPAN-SEO-GEO-2026-11.md` §4.7). Mention 「ルーミス法」 once as an alternative name. |
+| *Drawing the Head and Hands* | 『Drawing the Head and Hands』（邦訳『やさしい顔と手の描き方』） | Japanese edition title: reviewer to confirm. |
+| Construction lines / guidelines | アタリ（アタリ線）／ガイド線 | アタリ is the usual Japanese term for the whole construction. |
+| Cranium ball | 頭蓋の円（球） | |
+| Side plane | 側面（平らな面） | "切り落とす" for Loomis' slicing. |
+| Center line | 中心線 | |
+| Brow line | 眉の線 | classic Loomis horizontal on the middle of the ball |
+| Eye-level guide | 目の高さのガイド線 | this drawing's step-2 horizontal, a little below the middle of the circle |
+| Nose line | 鼻の線（鼻の下） | |
+| Chin line | あごの線 | |
+| Hairline | 髪の生え際 | |
+| Facial thirds | 顔の三分割 | approximate, never a rule |
+| Hatching | ハッチング | explain once: 平行な線を重ねて影をつける方法 |
+| Values / tone | トーン／陰影 | |
+| Iris, pupil, upper lid | 虹彩（黒目）、瞳孔、上まぶた | |
+| Reference | お手本 | "your reference" = the drawing or the reader's own photo |
+
+### Translation of an existing article
+
+The four checks in section 8 ("Translation of an existing article") apply
+with "Japanese" in place of "Spanish": same content step for step, each step
+checked against its image, alt text written in Japanese, a named native
+Japanese reviewer, and the same entry's `translations` (reciprocal hreflang).
+An adaptation may reorder a sentence or choose the Japanese term readers
+search for (アタリ, 顔のバランス), but must not add a step, line or claim that
+the source and the images don't support.
