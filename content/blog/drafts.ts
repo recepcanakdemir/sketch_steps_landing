@@ -1,4 +1,5 @@
 import type { Article } from "@/lib/blog/types";
+import howToDrawARealisticEye from "./how-to-draw-a-realistic-eye";
 
 /**
  * Drafts that can be previewed locally. NOT the public registry
@@ -7,4 +8,4 @@ import type { Article } from "@/lib/blog/types";
  * (Vercel, CI) ignore that flag. Every translation must stay
  * status: "draft" (the build fails otherwise). See docs/blog.md.
  */
-export const DRAFT_ARTICLES: Article[] = [];
+export const DRAFT_ARTICLES: Article[] = [howToDrawARealisticEye];

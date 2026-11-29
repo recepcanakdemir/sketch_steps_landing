@@ -3,11 +3,9 @@
 //
 //   node scripts/blog-og-how-to-draw-a-face.mjs       # English
 //   node scripts/blog-og-how-to-draw-a-face.mjs es    # Spanish
-//   node scripts/blog-og-how-to-draw-a-face.mjs ja    # Japanese
 //
 // Output: public/blog/how-to-draw-a-face/how-to-draw-a-face-og.png (en),
-// public/blog/how-to-draw-a-face/como-dibujar-una-cara-og.png (es),
-// public/blog/how-to-draw-a-face/kao-no-kakikata-og.png (ja). Same
+// public/blog/how-to-draw-a-face/como-dibujar-una-cara-og.png (es). Same
 // layout and images; only the title differs.
 //
 // Rules: the first and last steps are placed at exactly their native size
@@ -26,7 +24,6 @@ const DIR = "public/blog/how-to-draw-a-face";
 const CARDS = {
   en: { title: "How to Draw a Face", file: "how-to-draw-a-face-og.png" },
   es: { title: "Cómo dibujar una cara", file: "como-dibujar-una-cara-og.png" },
-  ja: { title: "顔の描き方", file: "kao-no-kakikata-og.png" },
 };
 const lang = process.argv[2] ?? "en";
 if (!CARDS[lang]) throw new Error(`Unknown language "${lang}" (use: ${Object.keys(CARDS).join(", ")})`);
