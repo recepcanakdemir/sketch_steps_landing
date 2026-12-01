@@ -4,10 +4,16 @@
   article stays a text draft ([`draft.md`](draft.md)) until they are made,
   checked by a person who draws, and their origin is recorded.
 - **Nothing was generated or drawn as a placeholder.**
-- **Detailed visual specifications for L1–L6 (and the proposed L8
-  overview):** [`diagram-specs.md`](diagram-specs.md), awaiting the owner's
-  approval. It proposes PNG for these flat line diagrams, so the `.jpg`
-  names below become `.png` if it is approved.
+- **Production specifications (v2, design approved 2026-12-01):**
+  [`diagram-specs.md`](diagram-specs.md).
+  - The accuracy questions are resolved in
+    [`accuracy-review.md`](accuracy-review.md).
+  - These diagrams are flat line art, so every file below is a **`.png`**,
+    not `.jpg`.
+  - L8 (the combined overview) is approved. L7 is recommended, with the
+    final pairs in the specs §4.
+  - **The specs take precedence over the table below where the two
+    differ.**
 
 ## What already exists, and why it isn't enough
 

@@ -110,10 +110,12 @@ side of the ball. How much of it you see depends on the view:
 - **Front view:** you see the side planes almost edge-on, as narrow curves near
   the outline.
 - **Three-quarter view:** you see one side plane as a clear oval.
-- **Profile:** the side plane faces you almost fully.
+- **Profile:** the side plane faces you as a full circle.
 
 The side plane is your best clue to which way the head is turned. It also
-tells you where the ear goes: the ear sits toward the back of the side plane.
+tells you where the ear goes. Draw a vertical line through the middle of the
+side plane: the ear attaches just behind it, between the brow line and the
+nose line (both explained below).
 
 [DIAGRAM L2: the side plane in front, 3/4 and profile view, with the ear
 position marked]
@@ -128,16 +130,19 @@ it.
 
 #### 4. The brow, nose and chin lines
 
-Three horizontal guidelines cross the center line:
-- **Brow line:** where the eyebrows sit. In classic Loomis diagrams it runs
-  across the middle of the ball.
-- **Nose line:** the bottom of the nose. Classic diagrams put it at the bottom
-  of the ball.
-- **Chin line:** the bottom of the jaw, below the ball.
+Four horizontal guidelines cross the center line:
+- **Brow line:** where the eyebrows sit. Loomis draws it around the middle of
+  the ball, like an equator. The eyes sit just below it.
+- **Hairline:** the top of the forehead, about halfway between the brow line
+  and the top of the ball.
+- **Nose line:** the bottom of the nose. Measure the forehead (hairline to
+  brow line) and mark the same distance below the brow line, on the center
+  line. That puts the nose line inside the ball, above its bottom edge.
+- **Chin line:** the same distance again below the nose line. It falls below
+  the ball.
 
-A fourth line, the **hairline**, marks the top of the forehead. In Loomis's
-proportions, the spaces from hairline to brow, brow to nose, and nose to chin
-are roughly equal: the facial thirds.
+So the spaces from hairline to brow, brow to nose, and nose to chin are
+equal in Loomis's construction: the facial thirds.
 
 [DIAGRAM L3: front view with hairline, brow, nose and chin lines labeled, and
 the three spaces marked as roughly equal]
@@ -148,16 +153,13 @@ Real faces vary, and many tutorials (including ours) move these lines to
 match a particular face. Use the thirds to check your drawing, not as a rule
 it must obey.
 
-> Reviewer: confirm that the brow line across the middle of the ball and the
-> nose line at its bottom match the edition being cited, and keep this
-> consistent with the glossary in `docs/editorial/standards.md` §3.
-
 #### 5. The jaw and chin
 
-From the side planes, draw the jaw down to the chin line. Where the jaw meets
-the side of the head depends on the view. From the front, two lines run from
-the sides of the ball down to the chin. In profile, the jaw runs from below
-the ear forward to the chin.
+The jaw attaches to the side of the head about halfway around the ball, just
+in front of the ear. From the front, the two jaw lines come down from the
+sides of the head, turn at the corners of the jaw and meet at the chin on the
+center line. In profile, the jaw line runs down from in front of the ear to
+the corner of the jaw, then forward to the chin.
 
 [DIAGRAM L4: jaw construction, front and profile]
 
@@ -197,7 +199,8 @@ anything else.
   to look alike. Use the method for structure, then draw the features you
   actually see.
 
-[DIAGRAM L7 (optional): the first two mistakes, each beside its correction]
+[DIAGRAM L7 (recommended, owner to confirm): the flat center line and the
+chin drawn on the ball, each beside its correction]
 
 ### Is the Loomis method good for beginners?
 
@@ -246,7 +249,9 @@ step at a time.
   Loomis article ships first, remove that sentence.
 - **No FAQ schema.** "Is it good for beginners?" and "Is it outdated?" are
   normal H2 sections.
-- **Wording that must be checked against the diagrams once they exist:**
-  - the ear "toward the back of the side plane";
-  - the curve of the guidelines on an upward tilt (arch) and a downward tilt
-    (bowl).
+- **Construction facts:** checked against *Drawing the Head and Hands*
+  (1956), Plates 1–3 and 18, on 2026-12-01; see
+  [`accuracy-review.md`](accuracy-review.md). The side-plane size is a
+  modern teaching convention, not a rule from the book, so the text gives no
+  size. A person who draws still signs off the finished diagrams against this
+  text.
