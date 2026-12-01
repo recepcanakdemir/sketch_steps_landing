@@ -1,6 +1,6 @@
 # Content roadmap
 
-Last updated: 2026-12-01 (UTC): US keyword research recommendations added (not approved).
+Last updated: 2026-12-01 (UTC): US keyword research recommendations added and revised with Semrush data (not approved).
 
 **How keyword evidence is labelled:**
 - **Researched:** backed by a dated source (Google Trends, autocomplete, SERP
@@ -57,18 +57,27 @@ These come from the opportunity matrix in
 **These are research recommendations, not approved publications.**
 - Nothing below is scheduled until the owner approves it.
 - Evidence, sources and limits: `docs/research/US-SEO-KEYWORD-RESEARCH-2026-12.md`
-  and `docs/research/us-seo-keywords-2026-12.csv` (66 keywords), on branch
+  and `docs/research/us-seo-keywords-2026-12.csv` (70 keywords), on branch
   `research/us-seo-keywords-2026-12`.
-- **Evidence used:** Google Autocomplete, Google SERPs and Google Trends (two
-  relative comparison sets). **No search volumes:** Semrush had no API units.
+- **Evidence used:**
+  - Google Autocomplete, Google SERPs and Google Trends (two relative
+    comparison sets).
+  - **Semrush Free (US database), observed 2026-12-01:** looked up by hand by
+    the owner. These are estimates, not exact Google counts. Volume and KD
+    exist only where shown; everything else is unavailable.
+- **Revised on 2026-12-01 with the Semrush data:**
+  - the Loomis explainer moved from #3 to #2;
+  - the photo article moved from #2 to #3 and now targets "how to sketch a
+    face from a photo";
+  - hair and nose are provisional until they are looked up.
 
-| # | Proposed article | Primary query | Proposed URL | Images | Evidence (qualitative) | Status |
-|---|---|---|---|---|---|---|
-| 1 | How to Draw a Realistic Eye in Pencil, Step by Step | how to draw a realistic eye | `/blog/how-to-draw-a-realistic-eye` (English edition of the existing ja entry) | V2 eye set exists; owner must confirm its provenance | Images favor step sheets; RapidFireArt and YouTube lead | Recommendation, not approved |
-| 2 | How to Draw a Portrait from a Photo (pencil) | how to draw a portrait from a photo / how to sketch a face from a photo | `/blog/how-to-draw-a-portrait-from-a-photo` | New V2 set + publishable, rights-cleared photo needed | Best product fit; old or thin pages rank (artbeniwal 2020, annabregman) | Recommendation, not approved |
-| 3 | The Loomis Method, Explained for Beginners | loomis method | `/blog/loomis-method` | New construction diagrams needed | Gives informational Loomis intent one page (the homepage keeps app intent) | Recommendation, not approved |
-| 4 | How to Draw Realistic Hair with Pencil | how to draw realistic hair | `/blog/how-to-draw-realistic-hair` | Hair-focused V2 stages needed | Personal sites rank | Recommendation, not approved |
-| 5 | How to Draw a Realistic Nose | how to draw a realistic nose | `/blog/how-to-draw-a-nose` | V2 nose stages needed | Video-led web results; Images opportunity | Recommendation, not approved |
+| # | Proposed article | Primary query | Semrush US (vol / KD) | Proposed URL | Images | Evidence | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | How to Draw a Realistic Eye in Pencil, Step by Step | how to draw a realistic eye | 2,400 / 26 % | `/blog/how-to-draw-a-realistic-eye` (English edition of the existing ja entry) | V2 eye set exists; owner must confirm its provenance | Images favor step sheets; RapidFireArt and YouTube lead | Recommendation, not approved |
+| 2 | The Loomis Method: How to Construct the Head from Any Angle (was #3) | loomis method | 12,100 / 38 % (+ loomis method drawing 1,300 / 36 %, loomis head method 880 / 37 %, loomis method head 720 / 21 %) | `/blog/loomis-method` | New construction diagrams needed | Largest demand found. Owns informational Loomis intent; the face article keeps the worked steps, "loomis method step by step" (260 / 24 %) and "for beginners" (report §8.0) | Recommendation, not approved |
+| 3 | How to Sketch a Face from a Photo (pencil) (was #2) | how to sketch a face from a photo | 260 / 18 % (+ portrait from a photo 90 / 26 %) | `/blog/how-to-sketch-a-face-from-a-photo` | New V2 set + publishable, rights-cleared photo needed | Best product fit, lowest KD, but small volume; old or thin pages rank (artbeniwal 2020, annabregman) | Recommendation, not approved |
+| 4 | How to Draw Realistic Hair with Pencil | how to draw realistic hair | not looked up | `/blog/how-to-draw-realistic-hair` | Hair-focused V2 stages needed | Personal sites rank. **Provisional:** look it up in Semrush first | Recommendation, not approved |
+| 5 | How to Draw a Realistic Nose | how to draw a realistic nose | not looked up | `/blog/how-to-draw-a-nose` | V2 nose stages needed | Video-led web results; Images opportunity. **Provisional:** look it up in Semrush first | Recommendation, not approved |
 
 **Later candidates:** how to practice drawing faces; face-drawing mistakes
 ("why do my drawings look flat"); 3/4-view face; realistic lips; realistic
@@ -82,8 +91,11 @@ cat face (Animal Drawing style, iPhone/iPad).
 - an app comparison without hands-on testing (standards §4).
 
 **Existing face article:** improvements are proposed in the report (§10):
-larger, article-only images, an overview step sheet, a proportions section and
-internal links. **Not applied:** they need a separate, approved PR.
+- larger, article-only images and an overview step sheet;
+- a proportions section;
+- "realistic" wording (Semrush: "how to draw a realistic face step by step",
+  880 / KD 31 %);
+- internal links. **Not applied:** they need a separate, approved PR.
 
 ### Speculative (English, no keyword research yet)
 
