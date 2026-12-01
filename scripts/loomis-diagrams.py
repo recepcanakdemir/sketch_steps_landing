@@ -230,6 +230,12 @@ class Canvas:
             self.d.ellipse([x - r, y - r, x + r, y + r], fill=color)
 
     def dashed(self, xy, color, base, on=12, off=8):
+        dense = [xy[0]]
+        for a, b in zip(xy, xy[1:]):  # subdivide, so long straight segments are dashed too
+            seg = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5
+            n = max(1, int(seg / (2 * SS))) if seg > 100 * SS else 1  # curves keep their vertices
+            dense += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1)]
+        xy = dense
         on, off = on * self.k * SS, off * self.k * SS
         acc, draw_on, seg = 0.0, True, [xy[0]]
         for a, b in zip(xy, xy[1:]):
@@ -327,10 +333,12 @@ class Panel:
         return 1 if self.v.t > 0 else -1
 
     def outline(self, color=INK, base=6):
+        self.flat(self.outline_pts(), color, base, closed=True)
+
+    def outline_pts(self):
         h = self.head
         if not self.turned():
-            self.flat(hull([self.v.rot(*p)[:2] for p in h.cloud()]), color, base, closed=True)
-            return
+            return hull([self.v.rot(*p)[:2] for p in h.cloud()])
         # Turned head: convex hull, with the far face edge spliced in so its concave parts (under
         # the cheekbone) are kept.
         def key(q):
@@ -354,7 +362,7 @@ class Panel:
             a, b = idx[i], idx[j]
             out += edge[a:b + 1] if a <= b else list(reversed(edge[b:a + 1]))
             i = j + 1
-        self.flat(out, color, base, closed=True)
+        return out
 
     def nose(self, color=INK, base=5):
         """Turned head: the nose as a simple wedge, ridge from the profile line (PROFILE_FACE)."""
@@ -415,6 +423,20 @@ class Panel:
             z = face_z(y, self.head.chin)
             self.line3([(-hw, y, z - 0.02), (0, y, z), (hw, y, z - 0.02)], color, base)
 
+    def profile_pts(self):
+        """Profile: closed head shape (skull arc, jaw, face line), for hiding the neck behind it."""
+        face = [self.v.rot(*(0.0, y, z))[:2] for y, z in spline3(PROFILE_FACE, 8)]
+        a0 = atan2(face[0][1], face[0][0])
+        x1, y1, _ = self.v.rot(0.0, -0.88, -0.47)
+        skull = [(cos(a), sin(a)) for a in frange(a0, atan2(y1, x1), 160)]
+        jaw = [self.v.rot(*p)[:2] for p in self.head.jaw(1)]
+        return skull + jaw + list(reversed(face))
+
+    def hide_behind_head(self):
+        """Fill the head's shape white, so a neck drawn before it shows only below the head."""
+        pts = self.profile_pts() if self.v.t >= radians(89) else self.outline_pts()
+        self.cv.d.polygon([self.px(x, y) for x, y in pts], fill=WHITE)
+
     def profile_contour(self, color=INK, base=6):
         """Profile only: skull arc, face line and the under-jaw line."""
         face = [(0.0, y, z) for y, z in PROFILE_FACE]
@@ -424,6 +446,35 @@ class Panel:
         skull = [(cos(a), sin(a)) for a in frange(a0, atan2(y1, x1), 160)]
         self.flat(skull, color, base)
         self.line3(spline3(face, 8), color, base, visible_only=False)
+
+
+# Neck reference (L5 only). Book basis, Plate 7 ("Action of the head on the neck"): the head turns
+# on a pivot at the top of the spine, "well inside the roundness of the neck and deep under the
+# skull", "a little back of the center line of the neck"; the neck itself stays put. Sizes below are
+# by eye from that plate, not measurements from the book.
+PIVOT = (0.0, -0.70, -0.15)  # under the ear, at about the nose line (by eye, Plate 7)
+NECK_CENTER_Z = -0.05        # the pivot lies a little behind the neck's center line
+NECK_A, NECK_B = 0.50, 0.47  # half-width, half-depth (by eye)
+NECK_LEAN = radians(15)      # the column leans forward: lower down it sits farther back (by eye)
+
+
+def neck_silhouette(p: "Panel", tilt_deg, y_top=-0.45, y_bottom=-2.05):
+    """Two contour lines of a fixed neck column under a head tilted about PIVOT.
+
+    The head model rotates about the ball's center; rotating about PIVOT instead differs only by a
+    shift d = R(PIVOT) - PIVOT, so the fixed neck is drawn shifted by d."""
+    t = radians(tilt_deg)
+    _, py, pz = PIVOT
+    d_y = (py * cos(t) + pz * sin(t)) - py
+    d_z = (-py * sin(t) + pz * cos(t)) - pz
+    level = View(p.v.t * 180 / pi, 0)
+    left, right = [], []
+    for y in frange(y_top, y_bottom, 40):
+        cz = NECK_CENTER_Z - max(0.0, py - y) * sin(NECK_LEAN)
+        ring = [level.rot(NECK_A * cos(a), y + d_y, cz + NECK_B * sin(a) + d_z)[:2] for a in frange(0, 2 * pi, 90)]
+        left.append(min(ring))
+        right.append(max(ring))
+    return left, right
 
 
 def label(cv: Canvas, text, text_xy, target=None, size=None, color=INK, anchor="mm"):
@@ -596,25 +647,31 @@ def L4(labeled):
     return cv
 
 
+L5_NECK = True
+
+
 def L5(labeled):
-    """Same head, 20-degree turn, tilted up and down. Face marks show which way it points; a small
-    side view of the same tilt (same model, View(90, tilt)) shows the orientation directly."""
-    cv = Canvas(2000, 1250)
+    """Tilted up and tilted down, 2 x 2: three-quarter view on top, side view below, same model.
+
+    The neck stays still and the head turns on it (Plate 7), so the tilt reads at a glance. In the
+    side view the brow and nose lines are straight and visibly tilted against a dashed level line."""
+    cv = Canvas(2000, 2300)
+    f = cv.min_font()
     for i, (tilt, title, note) in enumerate(((TILT, "Tilted up", "Lines arch"), (-TILT, "Tilted down", "Lines sag"))):
-        cx = 470 + i * 1000
-        p = Panel(cv, cx, 610, 300, View(20, tilt))
-        full_head(p, concept="guides", features=True, guides=("brow", "nose"))
-        k = Panel(cv, cx + 370, 270, 88, View(90, tilt))  # side-view key
-        cv.dashed([((k.cx - 150) * SS, k.cy * SS), ((k.cx + 125) * SS, k.cy * SS)], LIGHT, 3)  # level reference
-        k.ball(LIGHT, 3)
-        k.guide("brow", CRIMSON, 5)
-        k.guide("nose", CRIMSON, 5)
-        k.profile_contour(INK, 4)
-        k.jaw_lines(INK, 4)
+        cx = 500 + i * 1000
+        for cy, r, turn in ((640, 270, 20), (1560, 230, 90)):
+            p = Panel(cv, cx - (40 if turn == 90 else 0), cy, r, View(turn, tilt))
+            if L5_NECK:
+                left, right = neck_silhouette(p, tilt)
+                p.flat(left, INK, 6)
+                p.flat(right, INK, 6)
+                p.hide_behind_head()
+            if turn == 90:
+                cv.dashed([((cx - 440) * SS, cy * SS), ((cx + 440) * SS, cy * SS)], GRAY, 4, on=24, off=16)  # level
+            full_head(p, concept="guides", features=turn != 90, guides=("brow", "nose"))
         if labeled:
-            f = cv.min_font()
             label(cv, title, (cx, 100), size=f)
-            label(cv, note, (cx, 1165), size=f)
+            label(cv, note, (cx, 2200), size=f)
     cv.poly([(1000 * SS, 60 * SS), (1000 * SS, (cv.h - 60) * SS)], DIVIDER, 3)
     return cv
 
@@ -766,6 +823,13 @@ def main(argv):
             cv = fn(labeled)
             path = cv.save(name if labeled else f"{name}-unlabeled")
             print(f"{key} {path.relative_to(ROOT)} {cv.w}x{cv.h}")
+            if key == "L6hero" and labeled:
+                # Social card candidate (owner, 2026-12-01: the minimally labeled hero). A plain
+                # scale-down: 2400 x 1260 and 1200 x 630 have the same 1.905:1 ratio.
+                og = Image.open(path).resize((1200, 630), Image.LANCZOS)
+                og_path = OUT_DIR / "loomis-method-og.png"
+                og.save(og_path, "PNG", optimize=True)
+                print(f"og {og_path.relative_to(ROOT)} 1200x630")
 
 
 if __name__ == "__main__":

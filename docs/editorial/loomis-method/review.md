@@ -17,6 +17,92 @@ basis: [`accuracy-review.md`](accuracy-review.md).
     problem;
   - passing the automated checks does not make a diagram final.
 
+## Revision 3: owner's second visual review (2026-12-01)
+
+The five points the owner raised are handled as follows. Everything stays
+**pending drawing review**; nothing is approved. L8 is not made.
+
+### 1. L5 neck reference: investigated, added
+
+- **Source checked:** *Drawing the Head and Hands*, **Plate 7, "Action of
+  the head on the neck"** (p. 29), and its text (p. 23). The text says:
+  - the head turns on a pivot at the top of the spine, at the base of the
+    skull;
+  - the pivot is "well inside the roundness of the neck and deep under the
+    skull";
+  - it is "a little back of the center line of the neck";
+  - tipped back, the neck creases at the base of the skull; tipped forward,
+    the Adam's apple drops into the neck.
+- **What was drawn:**
+  - a plain neck column that **stays still**;
+  - the head turns about a pivot under the ear, inside the neck, a little
+    behind its center line. The same model is used; only the neck is
+    shifted to match the pivot.
+  - Two contour lines only: no muscles, crease or Adam's apple.
+- **Why it was kept (compared with and without):**
+  - Without a neck, the tilted-up head read as a bowl and the direction of
+    the tilt was easy to miss.
+  - With it, the head visibly rides up off the neck (tilted up) or drops in
+    front of it (tilted down). That is the book's point about this movement.
+  - The guidelines are unchanged: brow and nose arcs on the head's surface,
+    at the spec's ±20°.
+- **Approximations (by eye from Plate 7, not measurements from the book):**
+  - pivot at (0, −0.70 R, −0.15 R), under the ear at about the nose line;
+  - neck center 0.10 R in front of the pivot;
+  - neck half-width 0.50 R, half-depth 0.47 R;
+  - a 15° forward lean of the column;
+  - the neck ends without a base (no shoulders).
+
+### 2. L5 side views enlarged: new 2 × 2 layout
+
+- **Size:** L5 is now 2000 × 2300 px.
+  - Top row: the three-quarter heads (ball radius 270 px).
+  - Bottom row: side views of the same tilt (ball radius 230 px, up from
+    88 px), each with a dashed level line through the ball's center.
+- **At 321 px phone width,** a side-view ball is about 74 px across (it was
+  about 30 px), plus its neck.
+- **In the side views,** the brow and nose lines are straight and clearly
+  tilted against the level line.
+- Eye marks are left out of the side views, as in the other profile views.
+
+### 3. Social card: the minimally labeled L6 hero
+
+- `loomis-method-og.png` (1200 × 630) is `loomis-method-head-construction-hero.png`
+  scaled down. No other change. The ratio is the same, so there is no crop.
+- **Text on the card:** only "Front", "Three-quarter", "Profile" and the
+  small wordmark. No title and no construction labels.
+- **Status:** a candidate in `assets/blog-source/…/candidates/`, not in
+  `public/`. It is not wired into the article.
+
+### 4. L3 and L7b compared with the reviewed versions (commit `650fa96`)
+
+| Check | Result |
+|---|---|
+| Hairline, brow, eye, nose, mouth and chin levels | **Identical** (same constants; the crimson level lines are the same pixels) |
+| Flat side edges (x = ±0.745 R) above the jaw | Same line. In L3, a pixel diff shows 1 px anti-aliasing shifts along these edges from just above the brow down, because the outline now passes through slightly different points on the same straight edge. **Not a shape change** |
+| Three equal thirds; brackets | **Identical** |
+| Chin: height and flat width (±0.2 R) | **Identical** |
+| Eyes, ears, side planes, center line | **Identical** |
+| Jaw edge between the nose line and the chin (front view) | **Changed**. Half-width in R at each height, before → now: −0.80: 0.70 → 0.72; −0.90: 0.66 → 0.70; **−1.00: 0.60 → 0.66**; −1.10: 0.51 → 0.53; −1.20: 0.36 → 0.38; −1.33: 0.20 → 0.20 |
+| L7b mistake panel | **Identical jaw** (the mistake head uses its own jaw) |
+
+- **Conclusion:** the facial proportions the diagrams teach are preserved.
+  - The only visible change is a slightly fuller lower face with rounder jaw
+    corners: at most 0.06 R wider, at the corner.
+  - It comes from the shared jaw that was reworked for L4.
+- Side-by-side and overlay images are in the review package
+  (`compare-L3-…`, `compare-L7b-…`).
+
+### 5. Anatomical approximations (by eye; for the illustrator)
+
+| Item | Where | Values (units of R) | Book basis |
+|---|---|---|---|
+| **Jaw corner** | All views | Corner at y = −1.0, half-width 0.66; rounded through (0.70, −0.88) → (0.66, −1.0) → (0.56, −1.08); lower jaw line via (0.42, −1.18), (0.28, −1.27) to the chin (0.2, −1.33). In profile, the back of the jaw goes from z = +0.12 at the start to 0.0 above the corner | Start in front of the ear and chin height are book rules (Plates 1–3, 18). Corner height and shape: **by eye** (open point Q3) |
+| **Far cheek (three-quarter contour)** | L2, L5, L6, L6 hero, L7a | Face edge through (0.70, −0.30, 0.66), cheekbone (0.72, −0.44, 0.60), hollow (0.66, −0.74, 0.48), jaw (0.56, −1.08, 0.50), chin (0.2, −1.33, 0.70) | **By eye.** The book draws this contour freehand |
+| **Nose wedge** | Three-quarter views | Ridge = the profile line (y from −0.1 to −2/3; tip at z = 1.16). Wing: one curve from the base center to (0.14, −0.65, 0.91), back up to (0.12, −0.56) | Nose between the brow and nose lines on the center line: book rule. Size, tip depth and wing: **by eye** |
+| **Profile face line** | Profile views | 18 points between the hairline and the chin (`PROFILE_FACE`) | Levels are book rules; the shape is **by eye** |
+| **Neck** | L5 only | See point 1 | Pivot rule: Plate 7 text. Sizes: **by eye** |
+
 ## Revision 2: owner's visual review (2026-12-01)
 
 The owner reviewed the eight candidates.
@@ -162,12 +248,12 @@ change below is a candidate for the illustrator's or reviewer's check.
 8. **Three-quarter face edge and nose wedge** (revision 2) are placed by eye
    within the book's levels; the nose has no nostril or wing detail beyond a
    single curve.
-9. **No neck** anywhere. In L5 this limits how strongly the tilt can be
-   shown.
-10. **L5's side-view keys** are small: about 30 px across at 321 px phone
-    width. Readable as heads, but the reviewer should judge.
+9. **Neck only in L5,** as a plain column (revision 3). No neck elsewhere.
+   No muscles, crease or Adam's apple.
+10. **Resolved in revision 3:** the L5 side views are now about 74 px
+    across at phone width, up from about 30 px.
 
-## Files (candidates, revision 2, 2026-12-01)
+## Files (candidates, revision 3, 2026-12-01)
 
 | File | Pixels | sha256 |
 |---|---|---|
@@ -179,8 +265,8 @@ change below is a candidate for the illustrator's or reviewer's check.
 | `loomis-method-front-view-guidelines-facial-thirds-unlabeled.png` | 1600 × 2000 | `381d75b7847c3cbc9c4a9f98b01aa60107c4ea05b6b1e20aa8b6f6f79b5f9a38` |
 | `loomis-method-jaw-construction-front-and-profile.png` (L4) | 2000 × 1250 | `96c206d98467f8563e6c4e33ccec65721a07eb633e2b6ea26b504aee507a8463` |
 | `loomis-method-jaw-construction-front-and-profile-unlabeled.png` | 2000 × 1250 | `ea9f511940309de3df9f9b73d0b6e0ab63bee866744bfa43ddf2b343d489b0bf` |
-| `loomis-method-head-tilted-up-and-down.png` (L5) | 2000 × 1250 | `398db1e9b67bd466262b4d07d0f31234920496bf7cf356998a229dcf106f2a1c` |
-| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 1250 | `8608adfcfef3f8651b1150a9babf3293994decf51e5b96ca4b236548ea23a656` |
+| `loomis-method-head-tilted-up-and-down.png` (L5) | 2000 × 2300 | `d77b0af012a2bdba49b6d90edbc8cdcd89e0a78b1d7e4e7ca53e7ff8ea99ee78` |
+| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 2300 | `a866258c4a884d14e77a9a4f0ecdf584c750614b0f0150934301518c905345c8` |
 | `loomis-method-head-construction-front-three-quarter-profile.png` (L6) | 2400 × 1500 | `6d42e7d74e7424b8642490f48bef29b3ffe0d173c58753b123e4017bc26a34bb` |
 | `loomis-method-head-construction-front-three-quarter-profile-unlabeled.png` | 2400 × 1500 | `6b676658d5f51fc549291986876e22460d2c8015dbcfa1439d35fe38feaa5876` |
 | `loomis-method-head-construction-hero.png` (L6hero) | 2400 × 1260 | `a210d884f9dd9aa3a2b0a13d9791da762c4662df2270966813603762a2ede0b1` |
@@ -189,6 +275,7 @@ change below is a candidate for the illustrator's or reviewer's check.
 | `loomis-method-mistake-straight-center-line-unlabeled.png` | 2000 × 1250 | `cdf64b97bbba351301cfb50e0cebf14a59f1efa15f6fe94e49dc18294bc558bf` |
 | `loomis-method-mistake-chin-on-the-ball.png` (L7b) | 2000 × 1250 | `c0dbc6f7d2545e61c4c5e9a09ce551dc956a067fbc4bb7c7d4b22ad3574e2d2c` |
 | `loomis-method-mistake-chin-on-the-ball-unlabeled.png` | 2000 × 1250 | `7a64521d6fd8c7819fd5d58ab8e986bb462ea49ec83486df62d062a6c0d6726b` |
+| `loomis-method-og.png` (social card, from L6hero) | 1200 × 630 | `31a50cfedb4d4dd5f1a7046f4467c770e87aaba56476562592f9820e65b83790` |
 
 ## Drawing review (to be filled in by a person who draws)
 
@@ -201,6 +288,7 @@ change below is a candidate for the illustrator's or reviewer's check.
 | L5 tilted up and down | | | **Pending drawing review** | |
 | L6 head construction (main) | | | **Pending drawing review** | |
 | L6hero lead-image variation | | | **Pending drawing review** | |
+| Social card (`loomis-method-og.png`) | | | **Pending drawing review** | |
 | L7a straight center line | | | **Pending drawing review** | |
 | L7b chin on the ball | | | **Pending drawing review** | |
 

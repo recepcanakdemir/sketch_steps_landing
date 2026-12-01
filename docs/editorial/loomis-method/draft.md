@@ -250,8 +250,9 @@ step at a time.
 ### Sources
 
 - Andrew Loomis, *Drawing the Head and Hands* (New York: The Viking Press,
-  1956): foreword, and Plates 1–3 and 18 (the ball, the cross, and the
-  proportions of the head).
+  1956): foreword, Plates 1–3 and 18 (the ball, the cross, and the
+  proportions of the head), and Plate 7 (the action of the head on the
+  neck).
 
 ---
 

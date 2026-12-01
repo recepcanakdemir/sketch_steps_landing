@@ -231,8 +231,8 @@ the ball's top is 1½ units above the brow line).
 |---|---|
 | **Purpose** | The guidelines are circles around a round form, so they curve when the head tilts |
 | **Principle** | §1.6 tilt: 20° turn to the viewer's left; A tilted up 20°, B tilted down 20° |
-| **Elements** | Ball, side plane (fill), center line (gray); **brow, nose and chin arcs in crimson**: ∩ in A, ∪ in B, turning back toward the ear around the side; A shows the underside of the jaw; B shows more of the top of the ball; small gray tilt arrows |
-| **Size** | 2000 × 1250 px |
+| **Elements** | Ball, side plane (fill), center line (gray); **brow, nose and chin arcs in crimson**: ∩ in A, ∪ in B, turning back toward the ear around the side; A shows the underside of the jaw; B shows more of the top of the ball; small gray tilt arrows. **Revision 3 (owner review, 2026-12-01):** 2 × 2 layout, with three-quarter views on top and side views of the same tilt below (dashed level line); face marks; a fixed neck column with the head turning on a pivot inside it (Plate 7); brow and nose arcs only (the chin ellipse floats outside a tilted head). See `review.md` |
+| **Size** | 2000 × 2300 px (revision 3; was 2000 × 1250) |
 | **Labels** | "Tilted up", "Tilted down" (titles); "Lines arch" (A), "Lines sag" (B) |
 | **Brief** | *Two panels of the same head built from a sphere, turned slightly to the viewer's left. Left: tilted up 20°, the brow, nose and chin guidelines are crimson arcs whose middles rise like an arch, and the underside of the jaw shows. Right: tilted down 20°, the arcs sag like a bowl and more of the top of the head shows. Arcs follow a 3D construction. No features, no shading.* |
 | **In the article** | After the list in "Turning and tilting the head". Caption: "Tilt the head up and the guidelines arch; tilt it down and they sag." |
@@ -259,7 +259,8 @@ the ball's top is 1½ units above the brow line).
 - Labels: only "Front", "Three-quarter", "Profile". The `-unlabeled` export
   has no text.
 - Small wordmark bottom right. No title (the article's H1 carries it).
-- Which file feeds the social card is decided after the drawing review.
+- **Social card (owner decision, 2026-12-01):** made from the minimally
+  labeled hero, scaled down only, as `loomis-method-og.png` (1200 × 630).
 
 ---
 

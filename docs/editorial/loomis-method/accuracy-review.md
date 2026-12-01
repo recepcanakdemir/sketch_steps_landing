@@ -13,7 +13,7 @@
 
 | # | Source | Type | Used for |
 |---|---|---|---|
-| S1 | Andrew Loomis, *Drawing the Head and Hands*, The Viking Press, New York, 1956. Read in the Internet Archive scan (`archive.org/details/Andrew_Loomis_Drawing_the_Head_and_Hands`): Plates 1–3 and their text (pp. 21–25), Plates 10–11 (pp. 34–35), Plates 18–19 (pp. 43–44), Plate 26 (p. 55), the foreword (p. 20) | **Primary** | Q1–Q5, Q6 (the book's own account) |
+| S1 | Andrew Loomis, *Drawing the Head and Hands*, The Viking Press, New York, 1956. Read in the Internet Archive scan (`archive.org/details/Andrew_Loomis_Drawing_the_Head_and_Hands`): Plates 1–3 and their text (pp. 21–25), Plates 10–11 (pp. 34–35), Plates 18–19 (pp. 43–44), Plate 26 (p. 55), the foreword (p. 20); Plate 7 (p. 29) and its text (p. 23), read 2026-12-01 for the L5 neck reference | **Primary** | Q1–Q5, Q6 (the book's own account) |
 | S2 | Wikipedia, "Andrew Loomis" (read 2026-12-01) | Secondary, reference | Q6 dates |
 | S3 | RapidFireArt, "How to Draw a Face from the SIDE (Loomis Method)", 2022 | Secondary, tutorial | Q1, Q5 (modern teaching convention) |
 | S4 | Grid Maker Pro, "Loomis method step by step", updated 2026-05-15 | Secondary, tutorial | Q4 (tilt description) |
