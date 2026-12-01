@@ -37,6 +37,15 @@
 - **Not allowed:**
   - AI image generators, as the source or as an underlay;
   - tracing Loomis's plates or any other tutorial's diagrams.
+- **Script-computed candidates (owner decision, 2026-12-01):**
+  `scripts/loomis-diagrams.py` computes every line from §1.6 (a 3D
+  construction, projected) and draws it. No image model, photo, tracing or
+  existing diagram is used.
+  - The owner accepted these files as **candidates for the final
+    illustrations**. They are redrawn by hand only if the drawing review
+    finds a clear educational, anatomical or visual problem.
+  - **Status of every candidate: pending drawing review** (`review.md`).
+    Automated checks alone never make a diagram final.
 - **A layout sketch from any source is fine** for composition only. The
   reference sheet shared on 2026-12-01 is treated this way
   (`accuracy-review.md`, last section).
@@ -55,10 +64,14 @@
 
 | Element | At 2,000 px width | Color |
 |---|---|---|
-| Construction (ball, guidelines) | 3 px solid | Graphite gray `#8C8C8C` |
-| The one concept the diagram teaches | 5 px solid | Crimson `#C81E3C` |
-| Contours (head, jaw, ear) | 5 px | Ink `#2B2B2B` |
-| Hidden edges | 3 px, dashed 12/8 | `#B5B5B5` |
+| Construction (ball, guidelines) | 4 px solid | Graphite gray `#8C8C8C` |
+| The one concept the diagram teaches | 9 px solid | Crimson `#C81E3C` |
+| Contours (head, jaw, ear) | 6 px | Ink `#2B2B2B` |
+| Hidden edges | 4 px, dashed 12/8 | `#B5B5B5` |
+
+- **Widths changed 2026-12-01** from 3 / 5 / 5 px, first for L7, now for
+  every candidate, so the lines stay visible at a 321 px display width
+  (about 0.6 / 0.8 / 1.4 px there). The reviewer confirms.
 | Side-plane fill | flat | `#EDEDED` |
 | Background | flat | White `#FFFFFF` |
 
@@ -70,6 +83,9 @@
 
 - **Font:** M PLUS Rounded 1c Bold (`assets/fonts`). Ink color.
 - **Size:** cap height ≥ 3.2 % of image width (64 px at 2,000 px).
+  - With this font (cap height 0.73 × font size) that is a font size of at
+    least 88 px at 2,000 px, 70 px at 1,600 px and 105 px at 2,400 px.
+    The script sizes every label this way.
 - **Count:** at most 6 labels per diagram, plus view titles.
 - **Wording:** sentence case, glossary terms only: "Cranium ball", "Side
   plane", "Center line", "Hairline", "Brow line", "Nose line", "Chin line",
@@ -86,7 +102,7 @@
 | Item | Spec |
 |---|---|
 | Format | PNG, sRGB (flat line art). `assets.md` names change from `.jpg` to `.png` |
-| Sources | Vector files (and any 3D file) in `assets/blog-source/2026-12-loomis/` |
+| Sources | Vector files (and any 3D file) in `assets/blog-source/2026-12-loomis/`. Script candidates: `assets/blog-source/2026-12-loomis/candidates/`, built by `scripts/loomis-diagrams.py` |
 | Output | `public/blog/loomis-method/` |
 | Record | Per file: author, tool, date, sha256, reviewer → `docs/editorial/loomis-method/review.md` |
 
@@ -133,7 +149,7 @@ the ball's top is 1½ units above the brow line).
 | Element | Position |
 |---|---|
 | Side plane | ellipse centered at (+0.57 R, 0); horizontal semi-axis ≈ 0.43 R, vertical semi-axis 2/3 R |
-| Center line on the ball | an ellipse arc crossing the brow line at x ≈ −0.64 R and the nose line at x ≈ −0.48 R |
+| Center line | over the ball, an ellipse arc from the top to the brow line at x ≈ −0.64 R (= −R·sin 40°); below the brow, down the face plane: nose line x ≈ −0.56 R, chin line x ≈ −0.48 R |
 | Guidelines | horizontal at the heights above (straight at eye level) |
 | Ear | just behind the vertical middle line of the side-plane ellipse, between the brow and nose lines |
 
@@ -274,19 +290,19 @@ the ball's top is 1½ units above the brow line).
   - Each is 2000 × 1250 px, Mistake on the left and Fix on the right.
   - Red ✕ / green ✓ marks drawn as shapes.
   - Labels:
-    - L7a: "Mistake" / "Fix", "Straight center line", "Center line follows
-      the ball";
+    - L7a: "Mistake" / "Fix", "Straight center line", "Curved center
+      line" (shortened 2026-12-01 so it fits at the §1.4 size);
     - L7b: "Chin on the ball", "Chin below the ball".
-  - Labels are 68–84 px (bigger than §1.4's minimum). Lines are 4 / 6 / 9 px
-    for construction / contour / concept. **Proposed for L1–L6 too**, so
-    lines stay visible at a 321 px display width.
+  - Labels follow §1.4 (88 px; the earlier 68 px sub-labels were too small).
+    Lines follow §1.3 (4 / 6 / 9 px).
 - **Files:**
   - `loomis-method-mistake-straight-center-line.png` (L7a);
   - `loomis-method-mistake-chin-on-the-ball.png` (L7b);
   - plus a `-unlabeled` export of each.
-- **Construction drafts exist:** made by `scripts/loomis-l7-mistakes.py`,
-  stored in `assets/blog-source/2026-12-loomis/l7-drafts/`. Provenance, the
-  checks so far and the open drawing review are in
+- **Candidates exist** for L1–L7: made by `scripts/loomis-diagrams.py`
+  (which replaces the earlier `scripts/loomis-l7-mistakes.py`), stored in
+  `assets/blog-source/2026-12-loomis/candidates/`. Provenance, checks,
+  deviations from this spec and the open drawing review are in
   [`review.md`](review.md).
 - **Article:** both images follow the "Common problems" list in
   `draft.md`.

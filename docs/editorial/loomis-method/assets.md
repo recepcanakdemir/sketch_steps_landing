@@ -11,7 +11,8 @@
   - These diagrams are flat line art, so every file below is a **`.png`**,
     not `.jpg`.
   - L8 (the combined overview) and L7a/L7b (mistakes) are approved.
-    Construction drafts of L7a/L7b are recorded in [`review.md`](review.md).
+  - Script-computed **candidates of L1–L7** exist (owner decision,
+    2026-12-01), all **pending drawing review**: see [`review.md`](review.md).
   - **The specs take precedence over the table below where the two
     differ.**
 
@@ -59,15 +60,15 @@
 
 | Id | Diagram | Must show | Proposed file | Priority |
 |---|---|---|---|---|
-| L1 | Ball and side-plane cut | (a) a plain ball; (b) the same ball with the side plane cut off as an oval, in 3/4 view so the cut is readable | `loomis-method-cranium-ball-and-side-plane.jpg` | **Required** |
-| L2 | Side plane by view | The side plane in front view (edge-on curve), 3/4 view (oval) and profile (almost full), with the ear position marked toward the back of the side plane | `loomis-method-side-plane-front-three-quarter-profile.jpg` | **Required** |
-| L3 | Front-view guidelines and thirds | Front view: ball, center line, hairline, brow line, nose line, chin line, jaw; the three spaces marked as roughly equal; labels | `loomis-method-front-view-guidelines-facial-thirds.jpg` | **Required** |
-| L4 | Jaw construction | The jaw from the side planes to the chin line, front and profile | `loomis-method-jaw-construction-front-and-profile.jpg` | **Required** |
-| L5 | Tilt up / tilt down | The same head tilted up (guidelines arch upward) and down (guidelines sag), with curving center line and guidelines | `loomis-method-head-tilted-up-and-down.jpg` | **Required** |
-| L6 | Overview sheet (hero + Images asset) | Front, 3/4 and profile construction side by side, same head, same scale, labeled. Must work as a standalone visual guide | `loomis-method-head-construction-front-three-quarter-profile.jpg` (≥2,000 px wide) | **Required** |
+| L1 | Ball and side-plane cut | (a) a plain ball; (b) the same ball with the side plane cut off as an oval, in 3/4 view so the cut is readable | `loomis-method-cranium-ball-and-side-plane.png` | **Required**. Script candidate, pending drawing review (`review.md`) |
+| L2 | Side plane by view | The side plane in front view (edge-on curve), 3/4 view (oval) and profile (almost full), with the ear position marked toward the back of the side plane | `loomis-method-side-plane-front-three-quarter-profile.png` | **Required**. Script candidate, pending drawing review (`review.md`) |
+| L3 | Front-view guidelines and thirds | Front view: ball, center line, hairline, brow line, nose line, chin line, jaw; the three spaces marked as roughly equal; labels | `loomis-method-front-view-guidelines-facial-thirds.png` | **Required**. Script candidate, pending drawing review (`review.md`) |
+| L4 | Jaw construction | The jaw from the side planes to the chin line, front and profile | `loomis-method-jaw-construction-front-and-profile.png` | **Required**. Script candidate, pending drawing review (`review.md`) |
+| L5 | Tilt up / tilt down | The same head tilted up (guidelines arch upward) and down (guidelines sag), with curving center line and guidelines | `loomis-method-head-tilted-up-and-down.png` | **Required**. Script candidate, pending drawing review (`review.md`) |
+| L6 | Overview sheet (hero + Images asset) | Front, 3/4 and profile construction side by side, same head, same scale, labeled. Must work as a standalone visual guide | `loomis-method-head-construction-front-three-quarter-profile.png` (≥2,000 px wide) | **Required**. Script candidate, pending drawing review (`review.md`) |
 | L6-og | Social card | 1200×630, made from L6 scaled down only, the same way as `scripts/blog-og-ja-v2.mjs` | `loomis-method-og.png` | Required (generated from L6) |
-| L7a | Mistake: straight center line | A straight center line on a turned head vs. one that follows the ball | `loomis-method-mistake-straight-center-line.png` | **Approved** (supplement). Construction draft exists; drawing review open (`review.md`) |
-| L7b | Mistake: chin on the ball | Chin on the ball's outline vs. chin one unit below the nose line, below the ball | `loomis-method-mistake-chin-on-the-ball.png` | **Approved** (supplement). Construction draft exists; drawing review open (`review.md`) |
+| L7a | Mistake: straight center line | A straight center line on a turned head vs. one that follows the ball | `loomis-method-mistake-straight-center-line.png` | **Approved** (supplement). Script candidate, pending drawing review (`review.md`) |
+| L7b | Mistake: chin on the ball | Chin on the ball's outline vs. chin one unit below the nose line, below the ball | `loomis-method-mistake-chin-on-the-ball.png` | **Approved** (supplement). Script candidate, pending drawing review (`review.md`) |
 
 **Captions and alt text:** to be written from the final diagrams. The draft
 has captions only where the content is certain (L6, L3).

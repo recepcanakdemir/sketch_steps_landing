@@ -111,8 +111,8 @@
 
 | # | Blocker | Owner | Notes |
 |---|---|---|---|
-| L1 | **Diagrams L1–L6** produced (vector, per `diagram-specs.md` v2) | Illustrator or team | None exist yet |
-| L2 | **L7 production decision:** the computed construction drafts as final (after review), or redrawn by an illustrator | Owner | Question asked 2026-12-01, not yet answered |
+| L1 | **Diagrams L1–L6** produced per `diagram-specs.md` v2 | Team | Script-computed candidates exist (`scripts/loomis-diagrams.py`), **pending drawing review**. Deviations and limitations listed in `loomis-method/review.md` |
+| L2 | ~~L7 production decision~~ | Owner | **Resolved 2026-12-01:** script candidates are kept for the final illustrations; redrawn only for a clear problem found in the drawing review |
 | L3 | **Drawing review** of every diagram, recorded in `loomis-method/review.md` | Reviewer (to be named) | Includes the open points: jaw-corner height, three-quarter ellipse shapes |
 | L4 | **Credit line** wording, from who actually made the diagrams | Owner | `diagram-specs.md` §4 |
 | L5 | L8 overview and the social card, made from the approved diagrams | Developer | Scripts, scaled down only |
