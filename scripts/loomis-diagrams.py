@@ -46,6 +46,7 @@ WHITE = (255, 255, 255)
 # unit apart. Side-plane circle: radius 2/3 (convention), at x = +-S.
 HAIRLINE, BROW, EYE, NOSE, MOUTH, CHIN = 2 / 3, 0.0, -1 / 6, -2 / 3, -0.9, -4 / 3
 S = sqrt(1 - (2 / 3) ** 2)  # 0.745
+TILT = 20  # L5 tilt in degrees (spec §1.6)
 SIDE_R = 2 / 3
 CAP_RATIO = 0.73  # cap height / font size of M PLUS Rounded 1c Bold (measured)
 
@@ -79,30 +80,49 @@ class Head:
 
     def jaw(self, s):
         c, k = self.chin, self.corner
-        if c == CHIN:  # hugs the side-plane edge, then turns in at the corner (front view convex)
-            pts = [(s * S, -1 / 3, 0.12), (s * 0.73, -0.68, 0.06), (s * 0.60, k, 0.0), (s * 0.2, c, 0.7)]
+        if c == CHIN:
+            # Ramus down the side-plane edge, a rounded corner at about -1.0 R (by eye, Q3), then the
+            # lower border of the jaw rising gently to the chin. Shape points are by eye between the
+            # book's levels; only the start (in front of the ear) and the chin height are book rules.
+            pts = [(s * S, -1 / 3, 0.12), (s * 0.735, -0.62, 0.06), (s * 0.70, -0.88, 0.0),
+                   (s * 0.66, k, 0.02), (s * 0.56, -1.08, 0.18), (s * 0.42, -1.18, 0.40),
+                   (s * 0.28, -1.27, 0.58), (s * 0.2, c, 0.7)]
+            return spline3(pts, 8)
         else:  # L7b mistake: chin on the ball
             pts = [(s * S, -1 / 3, 0.12), (s * 0.70, -0.6, 0.06), (s * 0.55, k, 0.0), (s * 0.2, c, 0.7)]
         return spline3(pts, 16)
 
+    def face_edge(self, s):
+        """Outer edge of the face below the side plane: cheekbone, cheek, jaw, chin (by eye).
+
+        Used for the far contour of a turned head instead of the convex hull, which drew it as one
+        straight line (the "helmet" look). Above the cheekbone the contour is the side-plane edge."""
+        pts = [(s * 0.70, -0.30, 0.66), (s * 0.72, -0.44, 0.60), (s * 0.66, -0.74, 0.48),
+               (s * 0.56, -1.08, 0.50), (s * 0.2, self.chin, 0.7)]
+        return spline3(pts, 10)
+
     def chin_flat(self):
         return [(0.2, self.chin, 0.7), (0.0, self.chin, 0.75), (-0.2, self.chin, 0.7)]
 
-    def cloud(self):
-        """Points whose projected convex hull is the head outline (not profile)."""
+    def cloud(self, turned=False):
+        """Points whose projected convex hull is the head outline (not profile).
+
+        For a turned head the front of the ball below the brow is left out: there the face, not the
+        ball, makes the contour (see face_edge)."""
         pts = []
         for i in range(0, 73):
             th = 2 * pi * i / 72
             for j in range(1, 36):
                 ph = pi * j / 36
                 x, y, z = sin(ph) * cos(th), cos(ph), sin(ph) * sin(th)
-                if abs(x) <= S + 1e-9:
+                if abs(x) <= S + 1e-9 and not (turned and y < 0 and z > 0.3):
                     pts.append((x, y, z))
         for s in (1, -1):
             pts += [(s * S, SIDE_R * sin(a), SIDE_R * cos(a)) for a in frange(0, 2 * pi, 72)]
             pts += self.jaw(s)
-            pts.append((s * 0.667, -0.6, 0.6))  # cheek, face-plane edge
-            pts.append((s * 0.34, self.chin * 0.86, 0.66))  # lower cheek, toward the chin (inside the front jaw)
+            if not turned:
+                pts.append((s * 0.667, -0.6, 0.6))  # cheek, face-plane edge
+                pts.append((s * 0.34, self.chin * 0.86, 0.66))  # lower cheek (inside the front jaw)
         pts += self.chin_flat()
         return pts
 
@@ -300,10 +320,49 @@ class Panel:
         elif hidden_dashed:
             self.cv.dashed(xy + [xy[0]], LIGHT, 4)
 
+    def turned(self):
+        return 0.05 < abs(self.v.t) < radians(89) and self.head.chin == CHIN
+
+    def near(self):
+        return 1 if self.v.t > 0 else -1
+
     def outline(self, color=INK, base=6):
-        cloud = [self.v.rot(*p)[:2] for p in self.head.cloud()]
-        hp = hull(cloud)
-        self.flat(hp, color, base, closed=True)
+        h = self.head
+        if not self.turned():
+            self.flat(hull([self.v.rot(*p)[:2] for p in h.cloud()]), color, base, closed=True)
+            return
+        # Turned head: convex hull, with the far face edge spliced in so its concave parts (under
+        # the cheekbone) are kept.
+        def key(q):
+            return (round(q[0], 5), round(q[1], 5))
+        edge = [self.v.rot(*p)[:2] for p in h.face_edge(-self.near())]
+        tag = {key(q): None for q in (self.v.rot(*p)[:2] for p in h.cloud(turned=True))}
+        tag.update({key(q): i for i, q in enumerate(edge)})
+        hp = hull(list(tag))
+        idx = [tag.get(q) for q in hp]
+        k0 = next(i for i, t in enumerate(idx) if t is None)
+        hp, idx = hp[k0:] + hp[:k0], idx[k0:] + idx[:k0]
+        out, i = [], 0
+        while i < len(hp):
+            if idx[i] is None:
+                out.append(hp[i])
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(hp) and idx[j + 1] is not None:
+                j += 1
+            a, b = idx[i], idx[j]
+            out += edge[a:b + 1] if a <= b else list(reversed(edge[b:a + 1]))
+            i = j + 1
+        self.flat(out, color, base, closed=True)
+
+    def nose(self, color=INK, base=5):
+        """Turned head: the nose as a simple wedge, ridge from the profile line (PROFILE_FACE)."""
+        ridge = [(0.0, y, z) for y, z in PROFILE_FACE if -0.67 <= y <= -0.1]
+        self.line3(spline3(ridge, 6), color, base, visible_only=False)
+        n = self.near()
+        wing = [(0.0, -2 / 3, 0.96), (n * 0.08, -0.69, 0.95), (n * 0.14, -0.65, 0.91), (n * 0.12, -0.56, 0.93)]
+        self.line3(spline3(wing, 6), color, base, visible_only=False)
 
     def jaw_lines(self, color=INK, base=6):
         for s in (1, -1):
@@ -350,6 +409,9 @@ class Panel:
             a = [(s * (1 / 3 + d), EYE, sqrt(max(0, 1 - (1 / 3 + d) ** 2 - EYE ** 2))) for d in (-0.12, 0.12)]
             self.line3(a, color, base)
         for y, hw in ((NOSE, 0.13), (MOUTH if self.head.chin == CHIN else NOSE + (self.head.chin - NOSE) / 3, 0.17)):
+            if y == NOSE and self.turned():
+                self.nose()
+                continue
             z = face_z(y, self.head.chin)
             self.line3([(-hw, y, z - 0.02), (0, y, z), (hw, y, z - 0.02)], color, base)
 
@@ -358,7 +420,8 @@ class Panel:
         face = [(0.0, y, z) for y, z in PROFILE_FACE]
         x0, y0, _ = self.v.rot(*face[0])
         a0 = atan2(y0, x0)
-        skull = [(cos(a), sin(a)) for a in frange(a0, -radians(62), 160)]
+        x1, y1, _ = self.v.rot(0.0, -0.88, -0.47)  # back of the skull, above the neck
+        skull = [(cos(a), sin(a)) for a in frange(a0, atan2(y1, x1), 160)]
         self.flat(skull, color, base)
         self.line3(spline3(face, 8), color, base, visible_only=False)
 
@@ -478,6 +541,8 @@ def L2(labeled):
         p.jaw_lines()
         if v.t > 0:
             p.ears()
+        if p.turned():
+            p.nose()
         panels.append(p)
     if labeled:
         f = cv.min_font()
@@ -532,22 +597,24 @@ def L4(labeled):
 
 
 def L5(labeled):
+    """Same head, 20-degree turn, tilted up and down. Face marks show which way it points; a small
+    side view of the same tilt (same model, View(90, tilt)) shows the orientation directly."""
     cv = Canvas(2000, 1250)
-    out = []
-    for i, (tilt, title, note) in enumerate(((20, "Tilted up", "Lines arch"), (-20, "Tilted down", "Lines sag"))):
-        cx = 500 + i * 1000
-        p = Panel(cv, cx, 560, 320, View(20, tilt))
-        full_head(p, concept="guides", features=False, guides=("brow", "nose"))  # the chin ellipse is wider than the chin and would float outside a tilted head
-        cy_arrow = 560
-        if tilt > 0:
-            curved_arrow(cv, cx + 360, cy_arrow, 80, -60, 40)
-        else:
-            curved_arrow(cv, cx + 360, cy_arrow, 80, 40, -60)
-        out.append(p)
+    for i, (tilt, title, note) in enumerate(((TILT, "Tilted up", "Lines arch"), (-TILT, "Tilted down", "Lines sag"))):
+        cx = 470 + i * 1000
+        p = Panel(cv, cx, 610, 300, View(20, tilt))
+        full_head(p, concept="guides", features=True, guides=("brow", "nose"))
+        k = Panel(cv, cx + 370, 270, 88, View(90, tilt))  # side-view key
+        cv.dashed([((k.cx - 150) * SS, k.cy * SS), ((k.cx + 125) * SS, k.cy * SS)], LIGHT, 3)  # level reference
+        k.ball(LIGHT, 3)
+        k.guide("brow", CRIMSON, 5)
+        k.guide("nose", CRIMSON, 5)
+        k.profile_contour(INK, 4)
+        k.jaw_lines(INK, 4)
         if labeled:
             f = cv.min_font()
-            label(cv, title, (cx, 110), size=f)
-            label(cv, note, (cx, 1150), size=f)
+            label(cv, title, (cx, 100), size=f)
+            label(cv, note, (cx, 1165), size=f)
     cv.poly([(1000 * SS, 60 * SS), (1000 * SS, (cv.h - 60) * SS)], DIVIDER, 3)
     return cv
 
@@ -580,6 +647,28 @@ def L6(labeled):
         if mark_img.height >= h:
             mk = mark_img.resize((round(mark_img.width * h / mark_img.height) * SS, h * SS), Image.LANCZOS)
             cv.img.paste(mk, ((cv.w - 80) * SS - mk.width, (cv.h - 70) * SS - mk.height), mk)
+    return cv
+
+
+def L6hero(labeled):
+    """L6 variation for the article's lead image and social preview: the same three views, larger,
+    only the view names. 2400 x 1260 is 1.905:1, so a 1200 x 630 card is a plain scale-down."""
+    cv = Canvas(2400, 1260)
+    r, cy = 300, 545
+    for y in (HAIRLINE, BROW, NOSE, CHIN):
+        yy = cy - y * r
+        cv.poly([(70 * SS, yy * SS), ((cv.w - 70) * SS, yy * SS)], (226, 226, 226), 3)
+    views = [(470, View(0)), (1185, View(40)), (1935, View(90))]
+    for cx, v in views:
+        full_head(Panel(cv, cx, cy, r, v), concept="side", features=v.t < radians(89))
+    if labeled:
+        f = cv.min_font()
+        for (cx, _), t in zip(views, ("Front", "Three-quarter", "Profile")):
+            label(cv, t, (cx, 1120), size=f)
+    mark_img = Image.open(WORDMARK).convert("RGBA")
+    h = 60
+    mk = mark_img.resize((round(mark_img.width * h / mark_img.height) * SS, h * SS), Image.LANCZOS)
+    cv.img.paste(mk, ((cv.w - 70) * SS - mk.width, (cv.h - 50) * SS - mk.height), mk)
     return cv
 
 
@@ -654,6 +743,7 @@ DIAGRAMS = {
     "L4": ("loomis-method-jaw-construction-front-and-profile", L4),
     "L5": ("loomis-method-head-tilted-up-and-down", L5),
     "L6": ("loomis-method-head-construction-front-three-quarter-profile", L6),
+    "L6hero": ("loomis-method-head-construction-hero", L6hero),
     "L7a": ("loomis-method-mistake-straight-center-line", L7a),
     "L7b": ("loomis-method-mistake-chin-on-the-ball", L7b),
 }

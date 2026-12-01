@@ -251,6 +251,16 @@ the ball's top is 1½ units above the brow line).
 | **In the article** | `heroImage` plus social card. Intro caption: "The same construction in three views…". The unlabeled export is the `og:image` candidate |
 | **Files** | `loomis-method-head-construction-front-three-quarter-profile.png`, `-unlabeled.png`, `loomis-method-og.png` |
 
+**L6 lead-image variation (requested by the owner, 2026-12-01):**
+`loomis-method-head-construction-hero.png`, 2400 × 1260 px (1.905:1, so a
+1200 × 630 social card is a plain scale-down).
+- The same three views as L6, larger, with the same faint guidelines and
+  crimson side planes.
+- Labels: only "Front", "Three-quarter", "Profile". The `-unlabeled` export
+  has no text.
+- Small wordmark bottom right. No title (the article's H1 carries it).
+- Which file feeds the social card is decided after the drawing review.
+
 ---
 
 ## 3. L8: combined overview (approved)

@@ -17,6 +17,32 @@ basis: [`accuracy-review.md`](accuracy-review.md).
     problem;
   - passing the automated checks does not make a diagram final.
 
+## Revision 2: owner's visual review (2026-12-01)
+
+The owner reviewed the eight candidates.
+- **Suitable:** L1 and L3. L7b communicates clearly.
+- **To improve:** L2, L4, L5, L6, L7a, plus a lead-image variation of L6.
+
+These are **visual review findings, not final anatomical judgments**. Every
+change below is a candidate for the illustrator's or reviewer's check.
+
+| Finding | Change in `scripts/loomis-diagrams.py` | Basis | Illustrator check |
+|---|---|---|---|
+| **L2, L6, L7a:** the three-quarter head looks like a geometric helmet | (1) The far contour below the side plane follows a **face edge**: cheekbone, a slight hollow, jaw, chin. Before, the convex hull drew it as one straight line. (2) The **nose** is a simple wedge: its ridge is the profile line already used in profile views; its base sits on the nose line | Construction: the nose between the brow and nose lines, on the center line (Plates 1–3). The face-edge shape and the nose wing are **by eye** | Face-edge points; nose size and wing |
+| **L4:** jaw corner and transition to the chin too simple, especially in profile | The jaw curve now has a **rounded corner** at the same height (−1.0 R) and a lower jaw line rising gently to the chin. In profile the back of the jaw slopes slightly back before the corner. Same start (in front of the ear) and same chin height | Start and chin are book rules; the corner height is by eye (open point Q3), as before. No new measurement is presented as a rule | Corner rounding; slope of the lower jaw line |
+| **L5:** up and down tilts not clear enough (the main correction) | (1) Face marks added: eyes, nose wedge, mouth. The face's direction now shows, and the ear sits lower than the nose when tilted up and higher when tilted down. (2) A **small side view** of the same tilt (same model, profile) beside each head, with a dashed level line, shows the orientation directly. (3) Brow and nose arcs only, both on the head's surface; their depth comes from the projection | Spec §1.6 tilt: 20° turn, ±20° tilt, **unchanged**. A 30° version was tried and rejected: the chin rises above the ball's lower edge, and without a neck the tilted-up head reads as a cup | Whether a neck (not in the approved geometry) should be added; whether the tilt should increase once a neck exists |
+| **L6:** three-quarter clarity, plus a cleaner variation for the lead image and social preview | Three-quarter head improved as for L2. **New `L6hero`** (2400 × 1260 = 1.905:1, so a 1200 × 630 card is a plain scale-down): the three views larger, faint guide lines, crimson side planes, only the view names, small wordmark. The `-unlabeled` export has no text at all | Same geometry as L6 | Choice of labeled or unlabeled for social |
+| **L7a:** check the center line and the difference from the mistake | Checked by computation (40° turn): brow −0.643 R, nose −0.562 R, chin −0.482 R (= spec §1.6); top of the meridian at the ball's pole. Eyes either side of the line, about equally foreshortened; nose and mouth centered on it. In the mistake the near eye (0.21–0.45 R) still lands in the side plane (edge at 0.14 R). The nose wedge now makes the fix's line visibly run down the nose | Spec §1.6 | None beyond the general review |
+
+**Side effects, kept for consistency (one head model):**
+- **L3 and L7b fix:** the shared jaw shape changed in the front views
+  (rounded corners and a slightly wider lower face). The levels, the thirds
+  and the chin position are unchanged. The owner approved the earlier look,
+  so please compare.
+- **L1:** unchanged (same checksum).
+
+**Not made:** L8 and the social card (`loomis-method-og.png`).
+
 ## How they were made
 
 - **Builder:** `scripts/loomis-diagrams.py`, written with AI assistance
@@ -101,7 +127,8 @@ basis: [`accuracy-review.md`](accuracy-review.md).
 
 1. **L5** has no chin arc (the reason is in the table above). The spec lists
    brow, nose and chin arcs. The underside of the jaw shows only as the
-   outline, not as a separate plane.
+   outline, not as a separate plane. Revision 2 adds face marks and a small
+   side view of the same tilt; neither is in the spec.
 2. **L6** labels the four sheet-wide guideline levels at their left ends (they
    cross the front view there). "Side plane" points to the three-quarter
    view, because the front view's side plane is too thin to point at. The
@@ -132,27 +159,36 @@ basis: [`accuracy-review.md`](accuracy-review.md).
    not a rule from the book.
 7. **Front-view side planes** are drawn as narrow ovals (a convention). Edge
    on, a true projection would be a line.
+8. **Three-quarter face edge and nose wedge** (revision 2) are placed by eye
+   within the book's levels; the nose has no nostril or wing detail beyond a
+   single curve.
+9. **No neck** anywhere. In L5 this limits how strongly the tilt can be
+   shown.
+10. **L5's side-view keys** are small: about 30 px across at 321 px phone
+    width. Readable as heads, but the reviewer should judge.
 
-## Files (candidates, 2026-12-01)
+## Files (candidates, revision 2, 2026-12-01)
 
 | File | Pixels | sha256 |
 |---|---|---|
 | `loomis-method-cranium-ball-and-side-plane.png` (L1) | 2000 × 1250 | `5db63b3b4e46d4f297cd1f94f66dcfaaf0e710142816ffaaef98949e8844dc86` |
 | `loomis-method-cranium-ball-and-side-plane-unlabeled.png` | 2000 × 1250 | `7559373f5694edcb72adbe43402a3264609b3aa2b08e2d5238ca1f2fe6da3220` |
-| `loomis-method-side-plane-front-three-quarter-profile.png` (L2) | 2400 × 1300 | `79c3d1380f7931ffeb221352c00c1a484db793a79889bacad0dec3d2e4b32cbb` |
-| `loomis-method-side-plane-front-three-quarter-profile-unlabeled.png` | 2400 × 1300 | `d5ac6ca0632d798e21ecd831d4dc87f747c734e740a874a7bdde4face5846e13` |
-| `loomis-method-front-view-guidelines-facial-thirds.png` (L3) | 1600 × 2000 | `8d94fd7cf5e8cd30056fd13a76b9de2e1fd01d955dfefaa2573c00f168af2ccf` |
-| `loomis-method-front-view-guidelines-facial-thirds-unlabeled.png` | 1600 × 2000 | `a933b1b2c5664d1fe36d94451b50eec5763eb0905dcd7a4b70ac86360d14fef2` |
-| `loomis-method-jaw-construction-front-and-profile.png` (L4) | 2000 × 1250 | `71a00c96a92b7650bbd01aad75c0bf204961e168c689583a9f56419a4bbb83c1` |
-| `loomis-method-jaw-construction-front-and-profile-unlabeled.png` | 2000 × 1250 | `44ae9b7fb5a96984a606257d88fb977a2edf603fad70434a0c1d3c0953e1c333` |
-| `loomis-method-head-tilted-up-and-down.png` (L5) | 2000 × 1250 | `2b062315cb3481b137276ae92a060d00c9f3a012a6b588b106f2f1e4182915ea` |
-| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 1250 | `08b203f9d6a30bcd7b2701b6a3b6206f2da6fc0f3a3a9fa84d619dc73cf6eec0` |
-| `loomis-method-head-construction-front-three-quarter-profile.png` (L6) | 2400 × 1500 | `b9791054e3b7d8fbbda2dfba6c25a5b581de39292b909b1416aafad20d7dd050` |
-| `loomis-method-head-construction-front-three-quarter-profile-unlabeled.png` | 2400 × 1500 | `603515096ee04cdfa14bafb847242ed26cf0e03863cb9b483639876bb3c51ba2` |
-| `loomis-method-mistake-straight-center-line.png` (L7a) | 2000 × 1250 | `74d3fb674ee97e8ec5efd04cf49b2b57bc65ca1b385fc431d61f8ad48d77a868` |
-| `loomis-method-mistake-straight-center-line-unlabeled.png` | 2000 × 1250 | `c4c1c8fec5332ff7e111c190149981a4991713427a14ae737ebec1a016b62062` |
-| `loomis-method-mistake-chin-on-the-ball.png` (L7b) | 2000 × 1250 | `f3c27a6268c2e08e19f5f063243781337bd7d9935445bb267664645e7d27c771` |
-| `loomis-method-mistake-chin-on-the-ball-unlabeled.png` | 2000 × 1250 | `5ecebccbf797bd1693de5f06afd7eb85be7e7c0db72bf9176a92691230089267` |
+| `loomis-method-side-plane-front-three-quarter-profile.png` (L2) | 2400 × 1300 | `eeaceb2901e1b93f332a1d5b5d73a06c08b6a71a3b700a0a013d50e4aefd07c5` |
+| `loomis-method-side-plane-front-three-quarter-profile-unlabeled.png` | 2400 × 1300 | `b0d5447e0607a0bdc39a900fdbf860d14b4a7706662d0d78e09d8835ff0083cc` |
+| `loomis-method-front-view-guidelines-facial-thirds.png` (L3) | 1600 × 2000 | `c2e7700e576d177b52135b89f251cce8bf825818718ebbf1c44627e4abf40a7f` |
+| `loomis-method-front-view-guidelines-facial-thirds-unlabeled.png` | 1600 × 2000 | `381d75b7847c3cbc9c4a9f98b01aa60107c4ea05b6b1e20aa8b6f6f79b5f9a38` |
+| `loomis-method-jaw-construction-front-and-profile.png` (L4) | 2000 × 1250 | `96c206d98467f8563e6c4e33ccec65721a07eb633e2b6ea26b504aee507a8463` |
+| `loomis-method-jaw-construction-front-and-profile-unlabeled.png` | 2000 × 1250 | `ea9f511940309de3df9f9b73d0b6e0ab63bee866744bfa43ddf2b343d489b0bf` |
+| `loomis-method-head-tilted-up-and-down.png` (L5) | 2000 × 1250 | `398db1e9b67bd466262b4d07d0f31234920496bf7cf356998a229dcf106f2a1c` |
+| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 1250 | `8608adfcfef3f8651b1150a9babf3293994decf51e5b96ca4b236548ea23a656` |
+| `loomis-method-head-construction-front-three-quarter-profile.png` (L6) | 2400 × 1500 | `6d42e7d74e7424b8642490f48bef29b3ffe0d173c58753b123e4017bc26a34bb` |
+| `loomis-method-head-construction-front-three-quarter-profile-unlabeled.png` | 2400 × 1500 | `6b676658d5f51fc549291986876e22460d2c8015dbcfa1439d35fe38feaa5876` |
+| `loomis-method-head-construction-hero.png` (L6hero) | 2400 × 1260 | `a210d884f9dd9aa3a2b0a13d9791da762c4662df2270966813603762a2ede0b1` |
+| `loomis-method-head-construction-hero-unlabeled.png` | 2400 × 1260 | `68eee1a4de80cb3e7b0696bb00c9b98b7284b6946078399a1691f29db2db057f` |
+| `loomis-method-mistake-straight-center-line.png` (L7a) | 2000 × 1250 | `8323b8c67f26c33f8afd7f18e3e734fd8ceb173f9fe8daf39ae2a21728bdb44b` |
+| `loomis-method-mistake-straight-center-line-unlabeled.png` | 2000 × 1250 | `cdf64b97bbba351301cfb50e0cebf14a59f1efa15f6fe94e49dc18294bc558bf` |
+| `loomis-method-mistake-chin-on-the-ball.png` (L7b) | 2000 × 1250 | `c0dbc6f7d2545e61c4c5e9a09ce551dc956a067fbc4bb7c7d4b22ad3574e2d2c` |
+| `loomis-method-mistake-chin-on-the-ball-unlabeled.png` | 2000 × 1250 | `7a64521d6fd8c7819fd5d58ab8e986bb462ea49ec83486df62d062a6c0d6726b` |
 
 ## Drawing review (to be filled in by a person who draws)
 
@@ -164,6 +200,7 @@ basis: [`accuracy-review.md`](accuracy-review.md).
 | L4 jaw construction | | | **Pending drawing review** | |
 | L5 tilted up and down | | | **Pending drawing review** | |
 | L6 head construction (main) | | | **Pending drawing review** | |
+| L6hero lead-image variation | | | **Pending drawing review** | |
 | L7a straight center line | | | **Pending drawing review** | |
 | L7b chin on the ball | | | **Pending drawing review** | |
 
