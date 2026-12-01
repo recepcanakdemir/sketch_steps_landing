@@ -4,6 +4,10 @@
   article stays a text draft ([`draft.md`](draft.md)) until they are made,
   checked by a person who draws, and their origin is recorded.
 - **Nothing was generated or drawn as a placeholder.**
+- **Detailed visual specifications for L1–L6 (and the proposed L8
+  overview):** [`diagram-specs.md`](diagram-specs.md), awaiting the owner's
+  approval. It proposes PNG for these flat line diagrams, so the `.jpg`
+  names below become `.png` if it is approved.
 
 ## What already exists, and why it isn't enough
 
