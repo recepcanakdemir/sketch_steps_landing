@@ -3,6 +3,10 @@
 //
 //   node scripts/blog-og-ja-v2.mjs face   # 顔の描き方   -> public/blog/kao-no-kakikata/kao-no-kakikata-og.png
 //   node scripts/blog-og-ja-v2.mjs eye    # リアルな目の描き方 -> public/blog/riaru-na-me-no-kakikata/riaru-na-me-no-kakikata-og.png
+//   node scripts/blog-og-ja-v2.mjs eye-en # English edition  -> public/blog/how-to-draw-a-realistic-eye/how-to-draw-a-realistic-eye-og.png
+//
+// "eye-en" reads the same V2 step files as "eye" (no copies) and writes its
+// card next to the English article's other own images.
 //
 // Four real stages per card, all scaled down by the same factor (never
 // enlarged). Same look as the other blog cards (scripts/blog-og-how-to-draw-
@@ -33,6 +37,20 @@ const CARDS = {
     title: "リアルな目の描き方",
     dir: "public/blog/riaru-na-me-no-kakikata",
     out: "riaru-na-me-no-kakikata-og.png",
+    size: { width: 629, height: 629 },
+    steps: [
+      "realistic-eye-drawing-step-01-iris-circle.jpg",
+      "realistic-eye-drawing-step-03-eyelids.jpg",
+      "realistic-eye-drawing-step-06-first-shading.jpg",
+      "realistic-eye-drawing-step-09-finished.jpg",
+    ],
+  },
+  "eye-en": {
+    title: "How to Draw a Realistic Eye",
+    titleSize: 54,
+    dir: "public/blog/riaru-na-me-no-kakikata",
+    outDir: "public/blog/how-to-draw-a-realistic-eye",
+    out: "how-to-draw-a-realistic-eye-og.png",
     size: { width: 629, height: 629 },
     steps: [
       "realistic-eye-drawing-step-01-iris-circle.jpg",
@@ -101,7 +119,7 @@ const image = new ImageResponse(
     h(
       "div",
       { style: { display: "flex", alignItems: "center", justifyContent: "space-between" } },
-      h("div", { style: { display: "flex", fontSize: 64, fontWeight: 700, color: INK } }, card.title),
+      h("div", { style: { display: "flex", fontSize: card.titleSize ?? 64, fontWeight: 700, color: INK } }, card.title),
       h("img", { src: wordmark, width: 216, height: 72 }),
     ),
     h(
@@ -117,6 +135,6 @@ const image = new ImageResponse(
   },
 );
 
-const out = path.join(root, card.dir, card.out);
+const out = path.join(root, card.outDir ?? card.dir, card.out);
 await writeFile(out, Buffer.from(await image.arrayBuffer()));
 console.log("wrote", path.relative(root, out), `(cards ${width}x${height}, scale ${scale.toFixed(3)})`);

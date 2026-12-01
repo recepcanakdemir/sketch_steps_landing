@@ -96,6 +96,18 @@ The single eye uploads are only 341 px. The panels of the overview
 | `realistic-eye-drawing-steps-overview.jpg` (2000×1998) | upload-41, unchanged |
 | `riaru-na-me-no-kakikata-og.png` (1200×630) | Stages 1, 3, 6 and 9, scaled down, by `node scripts/blog-og-ja-v2.mjs eye` |
 
+### English realistic-eye article: `public/blog/how-to-draw-a-realistic-eye/`
+
+Added on 2026-12-01 (PR for the English article, draft).
+- **The English article reuses the nine step files above.** No copies, so
+  each image keeps one URL.
+- **Only these two files are new.** Both are built from the step crops:
+
+| Published file | Source |
+|---|---|
+| `how-to-draw-a-realistic-eye-9-steps-overview.jpg` (2042×2432) | The nine crops at native size, plus English step labels, a title and the wordmark. Built by `python3 scripts/blog-overview-realistic-eye.py`. Nothing scaled or redrawn |
+| `how-to-draw-a-realistic-eye-og.png` (1200×630) | Stages 1, 3, 6 and 9, scaled down by 0.401. Built by `node scripts/blog-og-ja-v2.mjs eye-en` |
+
 Each crop was checked against its single upload: same stage, same content.
 
 **Delivery:** `next/image` serves AVIF or WebP at the requested width

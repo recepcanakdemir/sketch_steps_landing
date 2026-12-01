@@ -14,6 +14,28 @@ indexable content or crawler access.
 
 ---
 
+## 2026-12-01: English realistic-eye article and Loomis explainer prepared (draft PR, not deployed)
+
+- **Branch:** `feature/us-eye-loomis-articles` (Draft PR). **Nothing is
+  published:** the English eye translation has `status: "draft"`, and the
+  Loomis article is a text draft in `docs/editorial/loomis-method/`.
+- **The live site is unchanged.**
+  - The Japanese eye page renders the same images and has no hreflang
+    alternates until the English version is published.
+  - The sitemap stays at 17 URLs.
+- **New images (not yet referenced by a published page):**
+  - the labeled 9-step eye overview (2042×2432);
+  - the English eye social card (1200×630).
+- **Checked in a temporary local build with the English eye article set to
+  published (not committed):**
+  - `index, follow`, self-canonical;
+  - hreflang en / ja / x-default, reciprocal on the ja page;
+  - BlogPosting image = hero + social card;
+  - og:image and twitter:image = the English card;
+  - 18 sitemap URLs;
+  - check-seo: no issues;
+  - 375 px: no overflow, 11 figures loaded.
+
 ## 2026-11-29: Japanese articles set to published (PR #19, not yet deployed)
 
 - **Branch / PR:** `feature/ja-face-article`, PR #19. It is marked ready for

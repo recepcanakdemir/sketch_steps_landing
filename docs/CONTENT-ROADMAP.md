@@ -1,6 +1,6 @@
 # Content roadmap
 
-Last updated: 2026-11-29 (UTC).
+Last updated: 2026-12-01 (UTC): English eye and Loomis articles in progress (draft PR).
 
 **How keyword evidence is labelled:**
 - **Researched:** backed by a dated source (Google Trends, autocomplete, SERP
@@ -35,6 +35,17 @@ evidence: `docs/research/JAPAN-SEO-GEO-2026-11.md` (branch
 | 2 | リアルな目の描き方：鉛筆で描く手順をステップごとに解説 (`/ja/blog/riaru-na-me-no-kakikata`, Japanese only) | リアルな目の描き方 | Nine Sketch Steps V2 eye stages, accepted by the owner 2026-11-29 | **Set to published in PR #19, awaiting teammate review** (not deployed). Same reviews open. No dedicated eye feature is claimed. Cross-linked with article 1. |
 | 3 | 写真を見て人物画を描く方法：鉛筆で似せるための手順とコツ | 写真を見て顔を描く / 人物画 描き方 鉛筆 | New Sketch Steps V2 stages from a different, rights-cleared photo | Waiting for its own image set (the face and eye images must not be reused). Illustration brief on the research branch. Query to re-validate before writing. |
 
+## In progress: English (US)
+
+Topics chosen by the owner on 2026-12-01. Research: PR #20
+(`docs/research/US-SEO-KEYWORD-RESEARCH-2026-12.md`, on branch
+`research/us-seo-keywords-2026-12`). Branch: `feature/us-eye-loomis-articles`.
+
+| # | Article | URL | Primary query (Semrush US, owner-collected 2026-12-01) | Status |
+|---|---|---|---|---|
+| 1 | How to Draw a Realistic Eye: Step-by-Step Pencil Tutorial | `/blog/how-to-draw-a-realistic-eye` (English version of the existing ja entry) | how to draw a realistic eye (2,400 / KD 26 %) | Written with all images, `status: "draft"`. **Open:** the owner must confirm the V2 eye set's source photo and rights; drawing review; English edit (`docs/editorial/how-to-draw-a-realistic-eye/review-en.md`) |
+| 2 | What Is the Loomis Method? A Beginner's Guide to Head Construction | `/blog/loomis-method` | loomis method (12,100 / KD 38 %) | Text draft only (`docs/editorial/loomis-method/draft.md`). **Blocked:** six required construction diagrams don't exist yet (`docs/editorial/loomis-method/assets.md`) |
+
 ## Potential future content
 
 ### Researched (Spanish market, qualitative, 23 Nov 2026)
@@ -60,8 +71,6 @@ writing.
 | Topic | Possible URL | Why it fits | What's missing |
 |---|---|---|---|
 | How to draw a portrait from a photo | `/blog/how-to-draw-a-portrait-from-a-photo` | The app's core capability (photo → guide) | Keyword data; original stage images from a rights-cleared photo |
-| Loomis method beginner guide | `/blog/loomis-method` | Explains the method behind the app | Keyword data; must not duplicate the face article |
-| How to draw eyes step by step | `/blog/how-to-draw-eyes` | Portrait sub-skill | Keyword data; original stage images |
 | Drawing apps comparison | `/blog/best-drawing-apps-for-beginners` (example) | Commercial intent | Keyword data; hands-on testing of each app; a fair, verifiable comparison (no invented features or prices) |
 | More animal tutorials (like the turkey) | `/blog/how-to-draw-a-<animal>` | Sketch Steps generates animal stages (iPhone/iPad) | Keyword or seasonal evidence per animal |
 

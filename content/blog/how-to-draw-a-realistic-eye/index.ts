@@ -1,7 +1,13 @@
 import type { Article, BlogImage } from "@/lib/blog/types";
 
+import en from "./en";
+import { STEP_DIR, stepImage } from "./images";
+
 /**
- * リアルな目の描き方 (Japanese only). Published together with the Japanese face
+ * Realistic eye: Japanese version (published 2026-11-29) and English version
+ * (./en.ts, draft until approved). The shared step images are in ./images.ts.
+ *
+ * リアルな目の描き方 (Japanese). Published together with the Japanese face
  * article (content/blog/how-to-draw-a-face/ja.ts); the two link to each other
  * in their 「練習のしかた」 sections. Topic approved 2026-11-29
  * (docs/research/JAPAN-SEO-GEO-2026-11.md, article 2).
@@ -16,7 +22,8 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * differences visible in the images (zoom at steps 4 and 8, highlight shape
  * from step 6, the small change from step 8 to step 9).
  *
- * Japanese only, so no hreflang (no other language version of this article).
+ * hreflang: none while the English version is a draft; en <-> ja once it is
+ * published (same entry, so the alternates are reciprocal automatically).
  * Product rule: Sketch Steps has no dedicated eye-generation feature; the
  * article never says or implies it does.
  *
@@ -27,37 +34,8 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * later day, update it to that day.
  */
 
-const DIR = "/blog/riaru-na-me-no-kakikata";
-const FILES = [
-  "iris-circle",
-  "eye-shape-guides",
-  "eyelids",
-  "iris-pupil",
-  "catchlight",
-  "first-shading",
-  "iris-texture-lashes",
-  "dark-lashes-brow",
-  "finished",
-] as const;
-/** Intrinsic sizes of the cropped files (629 or 630 px). */
-const SIZES: [number, number][] = [
-  [629, 629],
-  [630, 629],
-  [629, 629],
-  [629, 630],
-  [630, 630],
-  [629, 630],
-  [629, 629],
-  [630, 629],
-  [629, 629],
-];
-
-const step = (n: number, alt: string): BlogImage => ({
-  src: `${DIR}/realistic-eye-drawing-step-${String(n).padStart(2, "0")}-${FILES[n - 1]}.jpg`,
-  alt,
-  width: SIZES[n - 1][0],
-  height: SIZES[n - 1][1],
-});
+const DIR = STEP_DIR;
+const step = stepImage;
 
 const images = {
   s1: step(1, "リアルな目の描き方のステップ1：黒目の位置を示す薄い円と、円の中心で交わる傾いた横線と縦線"),
@@ -289,6 +267,7 @@ const article: Article = {
         { type: "appCta" },
       ],
     },
+    en,
   },
 };
 
