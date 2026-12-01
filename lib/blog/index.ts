@@ -324,6 +324,17 @@ export function indexableBlogLocales(): Locale[] {
   return LIVE_LOCALES.filter((locale) => getBlogEntries(locale).some(isIndexable));
 }
 
+/**
+ * Link to an article from outside the blog (e.g. the homepage FAQ): the
+ * href of its published, indexable translation in this language, or
+ * undefined. Never points to a draft or fixture, so callers can declare a
+ * link before the article is published and it appears only once it is.
+ */
+export function publishedArticleHref(locale: Locale, articleId: string): string | undefined {
+  return getBlogEntries(locale).find((entry) => entry.article.id === articleId && isIndexable(entry))
+    ?.href;
+}
+
 /** True when the locale's blog has anything to show (links to the blog are shown then). */
 export function hasBlogEntries(locale: Locale): boolean {
   return getBlogEntries(locale).length > 0;

@@ -8,7 +8,7 @@ import { LanguageSwitcher } from "@/components/home/language-switcher";
 import { PhoneFrame, SectionHeading, focusRing } from "@/components/home/primitives";
 import { StoreBadges } from "@/components/home/store-buttons";
 import { DEFAULT_LOCALE, localizePath, type Locale } from "@/i18n/config";
-import { BLOG_PATH, hasBlogEntries } from "@/lib/blog";
+import { BLOG_PATH, hasBlogEntries, publishedArticleHref } from "@/lib/blog";
 import { PRIVACY_POLICY_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,11 @@ const GALLERY_SCREENS = [
 ];
 
 type GalleryItem = { caption: string; alt: string };
-type FaqItem = { question: string; answer: string };
+/**
+ * `article` + `more`: optional link to a blog article (by article id) shown
+ * under the answer, only while that article is published in this language.
+ */
+type FaqItem = { question: string; answer: string; article?: string; more?: string };
 
 export async function ScreenGallery() {
   const t = await getTranslations("Home.gallery");
@@ -71,6 +75,7 @@ export async function ScreenGallery() {
  */
 export async function Faq() {
   const t = await getTranslations("Home.faq");
+  const locale = (await getLocale()) as Locale;
   const items = t.raw("items") as FaqItem[];
 
   return (
@@ -102,6 +107,17 @@ export async function Faq() {
               </summary>
               <p className="pb-6 pr-12 text-[15px] leading-7 text-ink-soft">
                 {item.answer}
+                {(() => {
+                  const href = item.article && item.more ? publishedArticleHref(locale, item.article) : undefined;
+                  return href ? (
+                    <>
+                      {" "}
+                      <Link href={href} className="font-semibold text-crimson underline underline-offset-4 hover:text-ink">
+                        {item.more}
+                      </Link>
+                    </>
+                  ) : null;
+                })()}
               </p>
             </details>
           ))}

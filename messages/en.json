@@ -166,7 +166,9 @@
       "items": [
         {
           "question": "What is the Loomis Method?",
-          "answer": "The Loomis Method is a portrait drawing framework that starts with a simplified head shape, then adds center lines, facial landmarks, and proportions so the face can be drawn with structure instead of guesswork."
+          "answer": "The Loomis Method is a portrait drawing framework that starts with a simplified head shape, then adds center lines, facial landmarks, and proportions so the face can be drawn with structure instead of guesswork.",
+          "article": "loomis-method",
+          "more": "Read the full guide to the Loomis method."
         },
         {
           "question": "What can I learn to draw with Sketch Steps?",

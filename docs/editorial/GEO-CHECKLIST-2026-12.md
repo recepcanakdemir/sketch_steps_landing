@@ -85,7 +85,7 @@ and AI Mode), without writing for machines instead of readers.
 | From → to | Status |
 |---|---|
 | Homepage → blog | **Verified:** the header and footer link `/blog`. The homepage **does not link the face tutorial** or any article |
-| Homepage FAQ "What is the Loomis Method?" → Loomis explainer | **Recommended**, after the explainer is published. It's a homepage change and needs owner approval (already listed in `loomis-method/assets.md`) |
+| Homepage FAQ "What is the Loomis Method?" → Loomis explainer | **Prepared, gated.** The link renders only once the explainer is published, so the homepage is unchanged today. Built and tested both ways (`US-ARTICLES-PUBLISH-PLAN-2026-12.md` §1.1) |
 | Face tutorial → eye article | **Repo:** automatic through "Related articles" (same category) once the eye article is published. A sentence link in the text is optional, as a separate edit to the live article |
 | Face tutorial → Loomis explainer | **Recommended** ("why these lines work, and other angles"), as a separate approved edit to the live article |
 | Eye article → face tutorial | **Repo:** in the text ("How to practice") and in `related` |
@@ -107,13 +107,16 @@ and AI Mode), without writing for machines instead of readers.
   - a dedicated eye feature;
   - ratings, awards or reviews;
   - prices;
-  - Android.
-- **One fact to confirm:** the live homepage (FAQ and `SoftwareApplication`)
-  says Sketch Steps is available for Android on Google Play. Our standing
-  instruction is not to describe Android as released.
-  - Neither article mentions Android, but the shared CTA shows a Google
-    Play badge, as it does on every live article.
-  - **Owner:** confirm which statement is current. Nothing was changed here.
+  - any Android-specific or iOS-specific feature.
+- **Android: resolved 2026-12-01.**
+  - The owner confirmed the Android app was published on Google Play.
+  - **Verified:** the listing `com.sketchsteps.app` is public with an Install
+    button, and the homepage link resolves to it.
+  - The homepage's Android claims match the listing (details in
+    `docs/SEO-GEO-STATUS.md` §6, item 1).
+  - The Google Play badge in the shared CTA is correct.
+  - The articles still make no platform-specific claims. Feature parity is
+    not assumed.
 
 ## 6. Original content opportunities (requirement 11)
 
@@ -234,11 +237,11 @@ already in place or are dashboards outside the site.
 - [ ] Eye and Loomis: drawing review and English edit by people
 - [ ] Loomis: diagrams L1–L6 (and L7, L8) made and reviewed
 - [ ] Loomis: moved into code; JSON-LD and server-rendered HTML re-verified
-- [ ] Owner: Android statement on the homepage vs. the standing instruction (§5)
+- [x] Android availability verified on Google Play; homepage claims consistent (§5)
 
 **After publication**
 - [ ] Search Console and Bing: inspect both URLs, request indexing
-- [ ] Approved edits: face tutorial → Loomis link; homepage FAQ → Loomis link
+- [ ] Apply the prepared face-tutorial link edits (publish plan §1.2–1.3); the homepage FAQ link appears automatically
 - [ ] Monthly routine in §7.2, with a dated log
 - [ ] Separately: fix `www` HTTPS (308 to apex)
 

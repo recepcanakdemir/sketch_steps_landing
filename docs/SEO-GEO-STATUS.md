@@ -130,7 +130,34 @@ This is a deliberate business decision, not a technical issue.
 
 ## 6. Known limitations and open questions
 
-1. **Android differences:**
+1. **Android availability and differences:**
+   - **Released (verified 2026-12-01).**
+     - The Google Play listing `com.sketchsteps.app` ("Sketch Steps: AI
+       Loomis Draw") is public with an Install button (en-US). No
+       "not available" notice appears for GB, DE or TR.
+     - Listing last updated Oct 20, 2026.
+     - The homepage's Google Play link (`?id=com.sketchsteps.app`) returns
+       200 and opens that listing.
+   - **Homepage Android claims checked against that listing (2026-12-01), all
+     consistent:**
+     - photo → step-by-step Loomis tutorials (portrait photos);
+     - the tracing studio with Draw with Camera and Draw on Screen;
+     - ready-made templates (animals, anime, cars, fruits and vegetables,
+       portraits);
+     - AI tracing styles (pencil sketch, line art, charcoal, colored pencil,
+       cartoon, watercolor);
+     - 14 languages;
+     - no account to start, with Google sign-in only for purchases;
+     - subscription or coins for AI generation.
+     - *Naming:* the listing doesn't use the name "Trace AI" for the Android
+       styles; the homepage describes the function, which matches.
+   - **Not verified for Android** (so not claimed):
+     - the Animal Drawing style;
+     - free ready-made tutorials;
+     - the list of the 14 languages;
+     - the minimum Android version;
+     - anything about the coming new Android version.
+     - Ratings and download counts on the listing page were **not** used.
    - The Play listing mentions portrait photos only. Is the Animal Drawing
      style on Android?
    - It doesn't mention free tutorials, gives 14 languages without a list, and
@@ -173,4 +200,4 @@ This is a deliberate business decision, not a technical issue.
 | 4 | Native review of es, fr, de and ja homepage copy; native Spanish article review | Reviewers |
 | 5 | Drawing-accuracy review of the face article | Reviewer |
 | 6 | AI referral measurement without new tracking: Vercel Analytics referrer view, GSC Generative AI report, Bing AI Performance | Owner |
-| 7 | Android release: update the platform-specific copy (section 6, item 1) | Developer |
+| 7 | Current Android app verified released (2026-12-01). When the **new** Android version ships: update the platform-specific copy (section 6, item 1) | Developer |

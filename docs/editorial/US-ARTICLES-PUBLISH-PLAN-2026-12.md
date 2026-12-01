@@ -1,0 +1,130 @@
+# English eye and Loomis articles: internal links and publishing blockers
+
+- **Date:** 2026-12-01.
+- **Status:** prepared on Draft PR #21. Nothing is published, merged or
+  deployed.
+- **Related files:**
+  - the GEO review: `GEO-CHECKLIST-2026-12.md`;
+  - the image SEO review: `IMAGE-SEO-CHECKLIST-2026-12.md`.
+
+## 1. Internal links (approved for preparation by the owner, 2026-12-01)
+
+**Why most links wait for publication:** the build rejects in-text
+`/blog/…` links to unpublished articles (`lib/blog/index.ts`). So:
+- the homepage link is implemented now and appears **automatically** once
+  its target is published;
+- the two edits to the live face tutorial are written out below, to apply
+  in the commit that publishes their target.
+
+### 1.1 Homepage FAQ → Loomis explainer (implemented, gated)
+
+- **Code:**
+  - `lib/blog/index.ts` → `publishedArticleHref(locale, articleId)`. It
+    returns the link only for a **published, indexable** translation, never
+    a draft or fixture.
+  - `components/home/closing-sections.tsx`: a FAQ item may name an
+    `article` and a `more` text. The link is rendered after the answer only
+    while that article is published in the page's language.
+  - `messages/en.json`, FAQ "What is the Loomis Method?":
+    `"article": "loomis-method"`, `"more": "Read the full guide to the Loomis
+    method."`
+  - No other language gets the link. The explainer is English-only.
+- **Today:** the article isn't published, so **the homepage renders exactly
+  as before** (built and checked: no link text on `/`, `/es`, `/de`, `/fr`,
+  `/ja`).
+- **Tested** by temporarily pointing the item at the published face tutorial
+  and rebuilding:
+  - the link rendered on `/` only, as a normal `<a href="/blog/how-to-draw-a-face">`
+    in the server HTML;
+  - then reverted.
+- **On the day the Loomis article is published,** the link appears with no
+  further change.
+- **This is still a homepage code change.** It is in the PR for review like
+  everything else.
+
+### 1.2 Face tutorial → realistic eye (apply when the eye article is published)
+
+- **File:** `content/blog/how-to-draw-a-face/index.ts`, English, **Step 6**.
+- **Where:** after the paragraph that begins "Now the eyes go in, along the
+  eye-level guideline…", add one paragraph:
+
+> For a close-up of the eye itself, from the iris circle to the lashes, see
+> [how to draw a realistic eye](/blog/how-to-draw-a-realistic-eye).
+
+- **Without this edit,** the face tutorial's "Related articles" block already
+  lists the eye article automatically (same category, `portraits`).
+- **The in-text link is the stronger signal:** it sits where a reader asks
+  "how do I draw the eye properly?".
+
+### 1.3 Face tutorial → Loomis explainer (apply when the Loomis article is published)
+
+- **File:** same, English, section **"The Loomis method in a nutshell"**.
+- **Where:** after its last paragraph ("Why bother? Because proportions are
+  easiest to fix…"), add:
+
+> For the whole construction, including the side planes, the jaw and how to
+> draw the head at an angle, see [what the Loomis method is and how it
+> works](/blog/loomis-method).
+
+### 1.4 Already in place
+
+| Link | Where |
+|---|---|
+| Eye → face tutorial | Eye article, "How to practice", plus `related` |
+| Loomis → face tutorial, Loomis → eye | Loomis draft, "See the method in a full drawing" |
+| Blog index → both | Automatic on publication |
+| Header and footer → blog | Every page |
+
+### 1.5 Notes for the live-article edits (1.2 and 1.3)
+
+- They are edits to a live article. Set the face tutorial's `updatedAt` to
+  the deploy date, following the site's convention for content changes.
+- Check that the face tutorial's Loomis wording matches the explainer. It
+  does today:
+  - brow line across the middle of the ball;
+  - thirds;
+  - eyes about halfway between the top of the skull and the chin.
+
+## 2. Android (resolved 2026-12-01)
+
+- **Verified:** the Google Play listing `com.sketchsteps.app` is public with
+  an Install button.
+- The homepage's Android claims match the listing.
+- **Record:** `docs/SEO-GEO-STATUS.md` §6, item 1. `CLAUDE.md` §1 is updated.
+- No homepage change was needed or made.
+- Feature parity is not assumed.
+
+## 3. Remaining blockers before publishing
+
+### How to Draw a Realistic Eye (English)
+
+| # | Blocker | Owner | Notes |
+|---|---|---|---|
+| E1 | **Source photo and publication rights** of the V2 eye stages | Owner | Also applies to the live Japanese page |
+| E2 | **Drawing-accuracy review** by a person who draws | Reviewer (to be named) | Includes the step-2 "eye socket" reading |
+| E3 | **English edit** by a person | Editor (to be named) | Standards §1 |
+| E4 | Publish: `status: "published"`, `publishedAt` = deploy date (UTC); tsc, ESLint, build, `check-seo.py` (18 URLs) | Developer | `how-to-draw-a-realistic-eye/review-en.md` |
+| E5 | Teammate review and merge of PR #21 | Teammate | — |
+| — | Optional, not blocking: higher-resolution step images | Owner | Image SEO issue 2 |
+
+### What Is the Loomis Method? (English)
+
+| # | Blocker | Owner | Notes |
+|---|---|---|---|
+| L1 | **Diagrams L1–L6** produced (vector, per `diagram-specs.md` v2) | Illustrator or team | None exist yet |
+| L2 | **L7 production decision:** the computed construction drafts as final (after review), or redrawn by an illustrator | Owner | Question asked 2026-12-01, not yet answered |
+| L3 | **Drawing review** of every diagram, recorded in `loomis-method/review.md` | Reviewer (to be named) | Includes the open points: jaw-corner height, three-quarter ellipse shapes |
+| L4 | **Credit line** wording, from who actually made the diagrams | Owner | `diagram-specs.md` §4 |
+| L5 | L8 overview and the social card, made from the approved diagrams | Developer | Scripts, scaled down only |
+| L6 | **Move the text into code** (`content/blog/loomis-method`), with alt text and captions written from the final diagrams; then re-verify server-rendered HTML, JSON-LD, hreflang and the sitemap | Developer | — |
+| L7 | **English edit** by a person | Editor | — |
+| L8 | **The eye article published first** (the Loomis text links to it), or that sentence removed | — | The build enforces this |
+| L9 | Teammate review and merge | Teammate | — |
+
+### After publishing (not blockers)
+
+- Apply link edits 1.2 and 1.3. The homepage link (1.1) appears by itself.
+- Search Console and Bing: inspect both URLs and request indexing.
+- Start the monthly measurement routine (`GEO-CHECKLIST-2026-12.md` §7.2).
+- Site-wide, separate from these articles: fix `www` HTTPS (308 to the
+  apex).
