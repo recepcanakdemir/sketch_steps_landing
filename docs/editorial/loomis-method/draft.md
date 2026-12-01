@@ -73,19 +73,19 @@ head turned or tilted in any direction.
 *Caption: The same construction in three views. The ball, the side plane and
 the guidelines turn together with the head.*
 
-### Where the method comes from
+### Who was Andrew Loomis?
 
-The method is named after Andrew Loomis (1892–1959), an American illustrator
-who taught drawing through a series of instruction books. His approach to the
-head is laid out in *Drawing the Head and Hands* (1956) and, more briefly, in
-*Fun with a Pencil* (1939). Art teachers and online courses still use his
-construction today, often in simplified or adapted forms. So two Loomis
-tutorials may not match each other line for line.
+The Loomis method is named after Andrew Loomis (1892–1959), an American
+illustrator who taught drawing through a series of instruction books. He
+describes the head construction most fully in *Drawing the Head and Hands*
+(1956). In that book's foreword, he says he first built his book *Fun with a
+Pencil* (1939) on the same plan. Art teachers and online courses still use
+his construction today, often in simplified or adapted forms. So two Loomis
+tutorials may not match each other line for line. This guide follows the
+measurements in *Drawing the Head and Hands* and says where common teaching
+versions differ.
 
-> Reviewer: confirm the dates and book titles against a citable source
-> before publishing (standards §2: no unsourced facts).
-
-### The idea in one sentence
+### Why the Loomis method works
 
 Proportion mistakes are easiest to fix while the head is still a ball and a
 few light lines. The Loomis method makes you decide the size, angle and
@@ -149,6 +149,12 @@ the three spaces marked as roughly equal]
 *Caption: The facial thirds are a starting point. Measure the real face you're
 drawing and adjust.*
 
+Many tutorials place the hairline and the nose line at the top and bottom
+of the side-plane circle. That's a teaching shortcut, not a rule from the
+book. It gives the same result only when the circle is drawn that size,
+about two-thirds of the ball's width. If your circle is bigger or smaller,
+measure the thirds along the center line instead.
+
 Real faces vary, and many tutorials (including ours) move these lines to
 match a particular face. Use the thirds to check your drawing, not as a rule
 it must obey.
@@ -163,7 +169,7 @@ the corner of the jaw, then forward to the chin.
 
 [DIAGRAM L4: jaw construction, front and profile]
 
-### Turning and tilting the head
+### How to draw the head at an angle
 
 This is where the method earns its keep. Because every guideline is drawn on
 a ball, you turn the head by turning the ball. All the lines follow.
@@ -183,7 +189,7 @@ Try drawing three balls side by side: one facing you, one turned partway,
 one in profile. Put the side plane and the center line on each before you add
 anything else.
 
-### Common problems and how to fix them
+### Common Loomis method mistakes
 
 - **A flat center line on a turned head.** If the head is turned, the center
   line curves with the ball. A straight line makes the face look pasted onto
@@ -240,6 +246,12 @@ starts with Loomis construction lines and builds up to a finished sketch, one
 step at a time.
 
 [appCta]
+
+### Sources
+
+- Andrew Loomis, *Drawing the Head and Hands* (New York: The Viking Press,
+  1956): foreword, and Plates 1–3 and 18 (the ball, the cross, and the
+  proportions of the head).
 
 ---
 
