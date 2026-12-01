@@ -258,9 +258,10 @@ the ball's top is 1½ units above the brow line).
 
 ## 4. Decisions on L7 and the credit line
 
-**L7, common mistakes: recommended, for the owner to confirm.** Both mistakes
-below follow directly from the book's rules and from geometry, so they can be
-drawn accurately.
+**L7, common mistakes: approved by the owner on 2026-12-01.**
+- It **supplements** L1–L6 and replaces none of them.
+- Both mistakes follow directly from the book's rules and from geometry, so
+  they can be drawn accurately.
 
 | Pair | Mistake | Fix |
 |---|---|---|
@@ -269,11 +270,26 @@ drawn accurately.
 
 - **Not included:** "side plane on the wrong side". It is harder to show
   without a reference photo and adds less.
-- **Size and layout:** 2000 × 1250 px; red ✕ / green ✓ marks; labels
-  "Mistake", "Fix".
-- **File:** `loomis-method-common-mistakes-center-line-chin.png`.
-- **Article:** the L7 marker in `draft.md` follows the mistakes "A flat
-  center line…" and "The ball drawn as the whole head".
+- **Two images, one per pair** (changed 2026-12-01 for phone legibility).
+  - Each is 2000 × 1250 px, Mistake on the left and Fix on the right.
+  - Red ✕ / green ✓ marks drawn as shapes.
+  - Labels:
+    - L7a: "Mistake" / "Fix", "Straight center line", "Center line follows
+      the ball";
+    - L7b: "Chin on the ball", "Chin below the ball".
+  - Labels are 68–84 px (bigger than §1.4's minimum). Lines are 4 / 6 / 9 px
+    for construction / contour / concept. **Proposed for L1–L6 too**, so
+    lines stay visible at a 321 px display width.
+- **Files:**
+  - `loomis-method-mistake-straight-center-line.png` (L7a);
+  - `loomis-method-mistake-chin-on-the-ball.png` (L7b);
+  - plus a `-unlabeled` export of each.
+- **Construction drafts exist:** made by `scripts/loomis-l7-mistakes.py`,
+  stored in `assets/blog-source/2026-12-loomis/l7-drafts/`. Provenance, the
+  checks so far and the open drawing review are in
+  [`review.md`](review.md).
+- **Article:** both images follow the "Common problems" list in
+  `draft.md`.
 
 **Credit line:**
 - **"Illustrations by Sketch Steps Team"** goes on L6 and L8 only if every

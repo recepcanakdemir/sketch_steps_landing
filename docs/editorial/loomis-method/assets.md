@@ -10,8 +10,8 @@
     [`accuracy-review.md`](accuracy-review.md).
   - These diagrams are flat line art, so every file below is a **`.png`**,
     not `.jpg`.
-  - L8 (the combined overview) is approved. L7 is recommended, with the
-    final pairs in the specs §4.
+  - L8 (the combined overview) and L7a/L7b (mistakes) are approved.
+    Construction drafts of L7a/L7b are recorded in [`review.md`](review.md).
   - **The specs take precedence over the table below where the two
     differ.**
 
@@ -66,7 +66,8 @@
 | L5 | Tilt up / tilt down | The same head tilted up (guidelines arch upward) and down (guidelines sag), with curving center line and guidelines | `loomis-method-head-tilted-up-and-down.jpg` | **Required** |
 | L6 | Overview sheet (hero + Images asset) | Front, 3/4 and profile construction side by side, same head, same scale, labeled. Must work as a standalone visual guide | `loomis-method-head-construction-front-three-quarter-profile.jpg` (≥2,000 px wide) | **Required** |
 | L6-og | Social card | 1200×630, made from L6 scaled down only, the same way as `scripts/blog-og-ja-v2.mjs` | `loomis-method-og.png` | Required (generated from L6) |
-| L7 | Common mistakes | (a) a straight center line on a turned head vs. a curved one; (b) the side plane on the wrong side vs. correct | `loomis-method-common-mistakes-center-line-side-plane.jpg` | Optional |
+| L7a | Mistake: straight center line | A straight center line on a turned head vs. one that follows the ball | `loomis-method-mistake-straight-center-line.png` | **Approved** (supplement). Construction draft exists; drawing review open (`review.md`) |
+| L7b | Mistake: chin on the ball | Chin on the ball's outline vs. chin one unit below the nose line, below the ball | `loomis-method-mistake-chin-on-the-ball.png` | **Approved** (supplement). Construction draft exists; drawing review open (`review.md`) |
 
 **Captions and alt text:** to be written from the final diagrams. The draft
 has captions only where the content is certain (L6, L3).

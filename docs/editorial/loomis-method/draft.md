@@ -199,8 +199,14 @@ anything else.
   to look alike. Use the method for structure, then draw the features you
   actually see.
 
-[DIAGRAM L7 (recommended, owner to confirm): the flat center line and the
-chin drawn on the ball, each beside its correction]
+[DIAGRAM L7a: straight center line vs. a center line that follows the ball,
+three-quarter view]
+*Caption (draft): On a turned head, the center line curves over the ball.
+Drawn straight down the middle, it pulls the features off the face.*
+
+[DIAGRAM L7b: chin on the ball vs. chin below the ball, front view]
+*Caption (draft): The chin sits one unit below the nose line, below the ball.
+Closing the jaw on the ball makes the lower face too short.*
 
 ### Is the Loomis method good for beginners?
 
