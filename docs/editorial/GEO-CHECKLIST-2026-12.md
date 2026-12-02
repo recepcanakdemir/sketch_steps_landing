@@ -233,12 +233,12 @@ already in place or are dashboards outside the site.
 - [x] Loomis: construction rules corrected against the book (earlier commit)
 
 **Open before publication**
-- [ ] Eye: owner confirms the source photo and its rights
-- [ ] Eye and Loomis: drawing review and English edit by people
+- [x] Eye: owner confirmed the illustrations' rights (2026-12-02); source photo still undocumented, flagged
+- [x] Eye and Loomis: illustrations approved by the owner; final editorial review (AI-assisted) 2026-12-02
 - [x] Loomis: diagrams L1–L8 made; visual design approved and frozen (2026-12-02)
-- [ ] Loomis: drawing-accuracy review of the diagrams (open)
+- [x] Loomis: diagrams approved by the owner (2026-12-02)
 - [x] Loomis: moved into code; JSON-LD, server-rendered HTML and sitemap verified (temporary published build, 2026-12-02)
-- [ ] Loomis: add the realistic-eye link once the eye article is live (publish plan §1.6)
+- [x] Loomis ↔ eye ↔ face links in place; hreflang en↔ja for the eye article verified in the production build (2026-12-02)
 - [x] Android availability verified on Google Play; homepage claims consistent (§5)
 
 **After publication**

@@ -1,7 +1,7 @@
 import type { Article, BlogImage } from "@/lib/blog/types";
 
 /**
- * What is the Loomis method? (English explainer, US market). DRAFT.
+ * What is the Loomis method? (English explainer, US market).
  *
  * Research: docs/research/US-SEO-KEYWORD-RESEARCH-2026-12.md (PR #20),
  * Article 2 and §8.0 (query ownership: the face tutorial keeps "loomis method
@@ -15,14 +15,12 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * model (no image generator, photo or tracing), and the overview built from
  * them by scripts/loomis-overview.py. Visual design approved and frozen by
  * the owner on 2026-12-02 (assets/blog-source/2026-12-loomis/frozen.sha256).
- * The drawing-accuracy review by a person who draws is STILL OPEN:
+ * Illustrations reviewed and approved by the owner on 2026-12-02:
  * docs/editorial/loomis-method/review.md.
  *
- * Draft only: registered in content/blog/drafts.ts for a local preview
- * (BLOG_DRAFT_PREVIEW=1), never built on Vercel or CI. To publish, move the
- * entry to content/blog/index.ts, set status "published" and publishedAt to
- * the UTC date of the deploy, and add the realistic-eye link once that
- * article is published (docs/editorial/US-ARTICLES-PUBLISH-PLAN-2026-12.md).
+ * Published, approved by the owner on 2026-12-02. publishedAt = UTC date of
+ * the production deploy. If the merge happens on a later day, update it to
+ * that day.
  */
 
 const DIR = "/blog/loomis-method";
@@ -111,7 +109,8 @@ const article: Article = {
         "What the Loomis method is and how it works: the cranium ball, side planes, center line, brow, nose and chin lines, and how to turn the head to any angle.",
       excerpt:
         "The cranium ball, the side planes and a few guidelines: how Andrew Loomis's head construction works, and how it helps you draw a head from any angle.",
-      status: "draft",
+      status: "published",
+      publishedAt: "2026-12-02",
       heroImage: images.hero,
       socialImage: {
         src: `${DIR}/loomis-method-og.png`,
@@ -303,7 +302,7 @@ const article: Article = {
         { type: "heading", level: 2, text: "See the method in a full drawing" },
         {
           type: "paragraph",
-          text: "The construction above is the first part of a portrait. To see it carried through to a finished pencil drawing, follow [how to draw a face step by step](/blog/how-to-draw-a-face). It starts with the same ball, center line and side planes and ends with shading.",
+          text: "The construction above is the first part of a portrait. To see it carried through to a finished pencil drawing, follow [how to draw a face step by step](/blog/how-to-draw-a-face). It starts with the same ball, center line and side planes and ends with shading. When you know [how to draw a realistic eye](/blog/how-to-draw-a-realistic-eye), you can place it into the construction.",
         },
         {
           type: "paragraph",

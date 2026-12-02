@@ -49,7 +49,7 @@ const article: Article = {
         "Nine pencil stages, from a single circle to a finished portrait, with what to draw at each stage and how to catch the usual mistakes.",
       status: "published",
       publishedAt: "2026-11-18",
-      updatedAt: "2026-11-25",
+      updatedAt: "2026-12-02",
       heroImage: {
         ...images.s9,
         alt: "Finished pencil sketch of a smiling young man with wavy hair, the last of nine drawing stages",
@@ -103,6 +103,10 @@ const article: Article = {
         {
           type: "paragraph",
           text: "Why bother? Because proportions are easiest to fix while the drawing is still a few light lines. Moving a circle takes seconds. Moving a finished eye means redrawing it.",
+        },
+        {
+          type: "paragraph",
+          text: "For the whole construction, including the side planes, the jaw and how to draw the head at an angle, see [what the Loomis method is and how it works](/blog/loomis-method).",
         },
 
         { type: "heading", level: 2, text: "How to draw a face step by step" },
@@ -207,6 +211,10 @@ const article: Article = {
         {
           type: "paragraph",
           text: "Now the eyes go in, along the eye-level guideline just below the eyebrows. Each one gets an upper lid, an iris and a pupil. Look at how the upper lid covers the top of the iris. Drawing the full circle of the iris can make eyes look like they're staring.",
+        },
+        {
+          type: "paragraph",
+          text: "For a close-up of the eye itself, from the iris circle to the lashes, see [how to draw a realistic eye](/blog/how-to-draw-a-realistic-eye).",
         },
         {
           type: "paragraph",

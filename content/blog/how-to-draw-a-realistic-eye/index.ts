@@ -5,7 +5,7 @@ import { STEP_DIR, stepImage } from "./images";
 
 /**
  * Realistic eye: Japanese version (published 2026-11-29) and English version
- * (./en.ts, draft until approved). The shared step images are in ./images.ts.
+ * (./en.ts, published 2026-12-02). The shared step images are in ./images.ts.
  *
  * リアルな目の描き方 (Japanese). Published together with the Japanese face
  * article (content/blog/how-to-draw-a-face/ja.ts); the two link to each other
@@ -22,8 +22,8 @@ import { STEP_DIR, stepImage } from "./images";
  * differences visible in the images (zoom at steps 4 and 8, highlight shape
  * from step 6, the small change from step 8 to step 9).
  *
- * hreflang: none while the English version is a draft; en <-> ja once it is
- * published (same entry, so the alternates are reciprocal automatically).
+ * hreflang: en <-> ja (same entry, so the alternates are reciprocal
+ * automatically).
  * Product rule: Sketch Steps has no dedicated eye-generation feature; the
  * article never says or implies it does.
  *

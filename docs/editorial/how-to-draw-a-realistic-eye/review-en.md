@@ -1,8 +1,9 @@
 # Review notes: How to Draw a Realistic Eye (English)
 
-- **Status:** **draft** (`status: "draft"` in
-  `content/blog/how-to-draw-a-realistic-eye/en.ts`).
-  - Merging the PR publishes nothing.
+- **Status:** **published in code** (`status: "published"`, `publishedAt:
+  "2026-12-02"`), approved by the owner on 2026-12-02. It goes live when the
+  teammate merges PR #21. If the merge is on a later day, set `publishedAt`
+  to that day.
   - The Japanese version, in the same entry, stays live and unchanged.
 - **Research:** `docs/research/US-SEO-KEYWORD-RESEARCH-2026-12.md` (PR #20),
   Article 1.
@@ -14,10 +15,11 @@
 |---|---|---|---|
 | Writing to the images, SEO and image SEO (AI-assisted) | — | 2026-12-01 | Done |
 | Image provenance check (from repository records) | — | 2026-12-01 | Done; see below. **The source photo is not confirmed** |
-| Owner: source photo and rights of the V2 eye set | Owner | | **Open** |
-| Drawing-accuracy review (standards §3) | _to be named_ | | **Open** |
-| English edit by a person (standards §1) | _to be named_ | | **Open** |
-| Publication approval and merge | Teammate | | **Pending** |
+| Owner: rights of the V2 eye set | Owner | 2026-12-02 | **Confirmed for the illustrations:** the owner states they belong to the team and may be published. **Flagged, not assumed:** no record says whether the set was generated from a photo, and if so whose; that remains undocumented (see below) |
+| Drawing-accuracy review (standards §3) | Owner | 2026-12-02 | **Approved** (owner's own review of the illustrations) |
+| Final English editorial review | Claude (AI-assisted), for the owner | 2026-12-02 | **Done:** grammar, clarity, accuracy against the nine stages; one link to the Loomis explainer added. No separate native human edit is recorded |
+| Publication approval | Owner | 2026-12-02 | **Approved** |
+| Code review and merge | Teammate | | **Pending** |
 
 ## Image provenance (checked 2026-12-01)
 
@@ -40,6 +42,12 @@
 - whether the set was generated from a photo, and if so, whose photo it is
   and whether it may be published;
 - whether that V2 version is released.
+
+**Owner statement, 2026-12-02:** the illustrations belong to the team and
+the team has the rights to publish them. This covers the stage images. It
+does not document a source photo, so that point stays flagged until the
+owner adds a line here (for example "generated from our own photo" or "no
+photo used").
 
 The Japanese article has been live with the same images since 2026-11-29.
 That doesn't settle the open question; it only means the question applies to

@@ -95,7 +95,6 @@ Measured in a local draft-preview build and in a temporary published build
 
 ## Loomis explainer: remaining issues
 
-1. **Drawing-accuracy review** of every diagram (blocker L3 in the publish
-   plan).
-2. **Credit line** on L6/L8 waits for that review (`diagram-specs.md` §4).
+1. ~~Drawing-accuracy review~~: approved by the owner, 2026-12-02.
+2. **Credit line** on L6/L8: not added (optional).
 3. **After publication:** Search Console, Performance → Search type "Image".

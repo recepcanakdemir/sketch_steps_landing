@@ -2,8 +2,10 @@
 
 - **Date:** 2026-12-01; updated 2026-12-02 (Loomis diagrams frozen, L8
   made, article in code).
-- **Status:** prepared on Draft PR #21. Nothing is published, merged or
-  deployed. Both articles are `status: "draft"` in code.
+- **Status (2026-12-02):** both articles approved by the owner and set to
+  `status: "published"`, `publishedAt: "2026-12-02"` on PR #21. They go
+  live when the teammate merges (Vercel deploys main). Links 1.1–1.3 and 1.6
+  are in place.
 - **Related files:**
   - the GEO review: `GEO-CHECKLIST-2026-12.md`;
   - the image SEO review: `IMAGE-SEO-CHECKLIST-2026-12.md`.
@@ -137,7 +139,23 @@
 | L8 | **The eye article published first**, then add its link (§1.6) | — | The sentence is left out of the code for now, so Loomis no longer depends on the eye article to build |
 | L9 | Teammate review and merge | Teammate | — |
 
-### 3.1 Ready for editorial and publication review (2026-12-02)
+### 3.0 Publication approval (2026-12-02)
+
+The owner approved both articles for publication, reviewed and approved all
+illustrations, and confirmed the team's rights to them. Status of every
+blocker:
+
+| # | Status |
+|---|---|
+| E1 rights | Illustrations confirmed by the owner. **Flagged:** the eye set's source photo (if one was used) is still undocumented (`review-en.md`) |
+| E2, L3 drawing review | Approved by the owner (own review) |
+| E3, L7 English edit | Final AI-assisted editorial review done 2026-12-02; no separate native human edit recorded |
+| E4 publish steps | Done: status, `publishedAt`, Loomis moved from `drafts.ts` to `index.ts` |
+| L4 credit line | Not added; optional later |
+| L8 eye first + §1.6 | Both publish together; the eye link is in the Loomis text |
+| E5, L9 merge | **Teammate.** If the merge is not on 2026-12-02 (UTC), set both `publishedAt` (and the face tutorial's `updatedAt`) to the merge day |
+
+### 3.1 Ready for editorial and publication review (2026-12-02, earlier)
 
 | | Realistic eye (English) | Loomis method (English) |
 |---|---|---|

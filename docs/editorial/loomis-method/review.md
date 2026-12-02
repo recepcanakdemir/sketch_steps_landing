@@ -4,10 +4,10 @@ There is one row per file. **No file is approved until its drawing-review row
 is filled in.** Specs: [`diagram-specs.md`](diagram-specs.md). Accuracy
 basis: [`accuracy-review.md`](accuracy-review.md).
 
-## Status: visual design frozen (2026-12-02); every diagram is **pending drawing review**
+## Status: approved by the owner (2026-12-02) and published with the article
 
-- The visual design is frozen (below); the files are not final until the
-  drawing review.
+- The visual design is frozen (below) and the owner approved every file on
+  2026-12-02 (table at the end).
   - Masters: `assets/blog-source/2026-12-loomis/candidates/`.
   - Since 2026-12-02 the labeled files, the L6 hero, L8 and the social card
     are also in `public/blog/loomis-method/`, used by the draft article. They
@@ -349,16 +349,21 @@ change below is a candidate for the illustrator's or reviewer's check.
 
 | Diagram | Reviewer | Date | Result | Changes asked |
 |---|---|---|---|---|
-| L1 cranium ball and side plane | | | **Pending drawing review** | |
-| L2 side plane by view | | | **Pending drawing review** | |
-| L3 front-view thirds | | | **Pending drawing review** | |
-| L4 jaw construction | | | **Pending drawing review** | |
-| L5 tilted up and down | | | **Pending drawing review** | |
-| L6 head construction (main) | | | **Pending drawing review** | |
-| L6hero lead-image variation | | | **Pending drawing review** | |
-| Social card (`loomis-method-og.png`) | | | **Pending drawing review** | |
-| L7a straight center line | | | **Pending drawing review** | |
-| L7b chin on the ball | | | **Pending drawing review** | |
-| L8 combined overview | | | **Pending drawing review** (rebuilt if any panel changes) | |
+| L1 cranium ball and side plane | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L2 side plane by view | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L3 front-view thirds | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L4 jaw construction | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L5 tilted up and down | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L6 head construction (main) | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L6hero lead-image variation | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| Social card (`loomis-method-og.png`) | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L7a straight center line | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L7b chin on the ball | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
+| L8 combined overview | Owner | 2026-12-02 | **Approved** (owner's own review) | None |
 
-The credit line (`diagram-specs.md` §4) is decided after this review.
+- **Reviewer:** the owner reviewed and approved every illustration on
+  2026-12-02 and confirmed that they belong to the team and may be
+  published. No outside illustrator was involved.
+- **Credit line** (`diagram-specs.md` §4): not added. The images ship as
+  approved; "Illustrations by Sketch Steps Team" can be added to L6/L8 later
+  (new checksums, rebuilt L8).

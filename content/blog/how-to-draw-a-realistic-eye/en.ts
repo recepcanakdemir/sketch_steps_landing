@@ -22,9 +22,9 @@ import { stepImage } from "./images";
  * Product rule: Sketch Steps has no dedicated eye-generation feature; the
  * article never says or implies it does.
  *
- * Status: draft. Publish only after the open items in
- * docs/editorial/how-to-draw-a-realistic-eye/review-en.md are closed; then set
- * status "published" and publishedAt to the UTC date of the deploy.
+ * Status: published, approved by the owner on 2026-12-02 (review-en.md).
+ * publishedAt = UTC date of the production deploy. If the merge happens on a
+ * later day, update it to that day.
  */
 
 const DIR = "/blog/how-to-draw-a-realistic-eye";
@@ -56,7 +56,8 @@ const en: ArticleTranslation = {
     "Learn how to draw a realistic eye in pencil step by step: iris guide, eyelids, iris and pupil, catchlight, lashes and shading, with an image for every stage.",
   excerpt:
     "Nine pencil stages, from a circle and two guide lines to a finished, shaded eye, with what to draw at each stage and how to spot the usual mistakes.",
-  status: "draft",
+  status: "published",
+  publishedAt: "2026-12-02",
   heroImage: {
     ...images.s9,
     alt: "Finished realistic pencil drawing of an eye with a dark eyebrow, long lashes, a textured iris and a bright catchlight",
@@ -280,7 +281,7 @@ const en: ArticleTranslation = {
     },
     {
       type: "paragraph",
-      text: "Then work through all nine stages, comparing your drawing with the image after each one. That way you catch mistakes while they're still easy to fix. To place two eyes in a whole face, see [how to draw a face step by step](/blog/how-to-draw-a-face).",
+      text: "Then work through all nine stages, comparing your drawing with the image after each one. That way you catch mistakes while they're still easy to fix. To place two eyes in a whole face, see [how to draw a face step by step](/blog/how-to-draw-a-face). [The Loomis method](/blog/loomis-method) explains where the eyes sit on the head: just below the brow line.",
     },
     {
       type: "paragraph",
