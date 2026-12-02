@@ -1,8 +1,16 @@
 # Draft: What Is the Loomis Method? A Beginner's Guide to Head Construction
 
-- **Status:** **text draft only.** It is not in `content/blog/` and is never
-  built. The article can't go into the blog until its diagrams exist and a
-  person who draws has approved them. Required diagrams: [`assets.md`](assets.md).
+- **Status (2026-12-02):** **moved into code** as a draft:
+  `content/blog/loomis-method/index.ts`, registered in
+  `content/blog/drafts.ts` (local preview only). **Edit the code file from
+  now on**; this file keeps the history and the editor notes.
+  - Differences from the text below: the L6 sheet moved to the start of "The
+    parts of the Loomis head" (the hero is the L6 hero); a short "The method
+    at a glance" section with L8 was added (spec §3); the realistic-eye
+    sentence is left out until that article is live (publish plan §1.6);
+    captions were written for every diagram.
+  - Diagrams: visual design frozen 2026-12-02; drawing review still open
+    ([`review.md`](review.md)).
 - **Research:** `docs/research/US-SEO-KEYWORD-RESEARCH-2026-12.md` (PR #20),
   Article 2 and §8.0 (query ownership).
 - **Topic:** chosen by the owner on 2026-12-01.

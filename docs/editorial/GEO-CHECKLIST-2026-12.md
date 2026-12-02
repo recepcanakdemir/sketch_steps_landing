@@ -2,8 +2,8 @@
 
 **Scope:**
 - `/blog/how-to-draw-a-realistic-eye`: English draft, in code.
-- `/blog/loomis-method`: text draft in `docs/editorial/loomis-method/draft.md`,
-  not in code yet.
+- `/blog/loomis-method`: English draft, in code since 2026-12-02
+  (`content/blog/loomis-method/index.ts`).
 - How both relate to the homepage and the live face tutorial.
 
 **Goal:** make the pages clear, accurate and easy to quote for AI-powered
@@ -29,7 +29,7 @@ and AI Mode), without writing for machines instead of readers.
 |---|---|---|
 | robots.txt allows every crawler | **Verified** | Live `https://sketchsteps.app/robots.txt`: `User-Agent: * / Allow: /`, plus the sitemap. Source `app/robots.ts`. **Not changed** |
 | AI and search user agents aren't blocked | **Verified (limited)** | GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot and bingbot user agents all got **200** on `/`, `/blog/how-to-draw-a-face` and `/ja/blog/riaru-na-me-no-kakikata`. `/blog/how-to-draw-a-realistic-eye` returned **404**, which is expected while it's a draft. *Limit:* this tests the user-agent string only. It can't show whether a firewall treats the real crawler IPs differently |
-| Educational content is in server-rendered HTML | **Verified** for the live face tutorial (curl, no JavaScript: H1, all H2s, JSON-LD present). **Verified** for the eye article in a temporary published build (`IMAGE-SEO-CHECKLIST-2026-12.md` #8: all text and 11 images in the HTML). **Repo** for Loomis: the same static blog system, once it's in code |
+| Educational content is in server-rendered HTML | **Verified** for the live face tutorial (curl, no JavaScript: H1, all H2s, JSON-LD present). **Verified** for the eye article in a temporary published build (`IMAGE-SEO-CHECKLIST-2026-12.md` #8: all text and 11 images in the HTML). **Verified** for Loomis on 2026-12-02 in a temporary published build: H1, all 10 H2s, 5 H3s, every diagram and its alt text are in the static HTML |
 | Drafts are not indexable | **Repo** | Drafts render only with `BLOG_DRAFT_PREVIEW=1` (local). They're absent from the sitemap and hreflang |
 | `www.sketchsteps.app` | **Verified broken** | HTTPS fails (certificate doesn't cover www; curl exit 60). Known since November (`docs/SEO-GEO-STATUS.md`, P1). A link or citation to `www…` fails. Fix in Vercel: 308 to the apex. **Not part of this PR** |
 | Google's position on AI features | **Verified (docs)** | Google's "AI features and your website" page says AI Overviews and AI Mode have no extra technical requirements beyond normal Search eligibility (indexed, eligible for a snippet). Their traffic is counted in Search Console's Web totals |
@@ -39,7 +39,7 @@ and AI Mode), without writing for machines instead of readers.
 | Page | Types | Accurate? |
 |---|---|---|
 | Eye article (temporary published build) | BlogPosting, BreadcrumbList, Organization | **Verified** 2026-12-01. `headline` = H1; `image` = hero + social card; `inLanguage` en; author "Sketch Steps Team" (Organization); `datePublished` set at publication; hreflang en/ja/x-default reciprocal |
-| Loomis article | the same system | **Repo**. Same generator (`lib/blog/seo.ts`). Verify after it's in code |
+| Loomis article (temporary published build) | BlogPosting, BreadcrumbList, Organization | **Verified** 2026-12-02. `headline` = H1; `image` = hero + social card; `inLanguage` en; `datePublished` set at publication; English only, so no hreflang alternates. Draft build: noindex, no sitemap entry |
 | Face tutorial (live) | Organization, BlogPosting, BreadcrumbList | **Verified** (live curl) |
 | Homepage (live) | Organization, WebSite, WebPage, SoftwareApplication | **Verified** (live curl). See §5 for one fact to confirm |
 
@@ -235,8 +235,10 @@ already in place or are dashboards outside the site.
 **Open before publication**
 - [ ] Eye: owner confirms the source photo and its rights
 - [ ] Eye and Loomis: drawing review and English edit by people
-- [ ] Loomis: diagrams L1–L6 (and L7, L8) made and reviewed
-- [ ] Loomis: moved into code; JSON-LD and server-rendered HTML re-verified
+- [x] Loomis: diagrams L1–L8 made; visual design approved and frozen (2026-12-02)
+- [ ] Loomis: drawing-accuracy review of the diagrams (open)
+- [x] Loomis: moved into code; JSON-LD, server-rendered HTML and sitemap verified (temporary published build, 2026-12-02)
+- [ ] Loomis: add the realistic-eye link once the eye article is live (publish plan §1.6)
 - [x] Android availability verified on Google Play; homepage claims consistent (§5)
 
 **After publication**

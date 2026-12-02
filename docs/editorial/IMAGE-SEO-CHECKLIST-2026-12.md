@@ -3,7 +3,7 @@
 **Scope:**
 - the English realistic-eye article (`/blog/how-to-draw-a-realistic-eye`,
   draft);
-- the Loomis explainer (`/blog/loomis-method`, text draft).
+- the Loomis explainer (`/blog/loomis-method`, draft in code since 2026-12-02).
 
 **What these checks are:**
 - **Measurements:** from a temporary local production build with the eye
@@ -22,7 +22,10 @@
 | Eye overview, English, labeled | `public/blog/how-to-draw-a-realistic-eye/how-to-draw-a-realistic-eye-9-steps-overview.jpg` | **2042×2432** | 523 KB | English article; standalone guide |
 | Eye social card, English | `public/blog/how-to-draw-a-realistic-eye/how-to-draw-a-realistic-eye-og.png` | 1200×630 | 365 KB | og:image, twitter:image, BlogPosting.image |
 | Eye single uploads (not used) | `assets/blog-source/2026-11-ja-v2/upload-40…49.jpg` | 341–342 px | | Too small. The crops above are the sharpest originals available |
-| Loomis diagrams L1–L6 | — | — | — | **Don't exist** (`docs/editorial/loomis-method/assets.md`) |
+| Loomis L1–L6, L7a, L7b | `public/blog/loomis-method/loomis-method-*.png` | 1600–2400 px wide (L3 1600×2000, L5 2000×2300) | 130–370 KB | In-article diagrams |
+| Loomis hero (L6 hero) | `public/blog/loomis-method/loomis-method-head-construction-hero.png` | 2400×1260 | 258 KB | Hero, BlogPosting.image |
+| Loomis overview (L8) | `public/blog/loomis-method/loomis-method-at-a-glance-overview.png` | **2400×3000** | 750 KB | Standalone guide, linked at full size |
+| Loomis social card | `public/blog/loomis-method/loomis-method-og.png` | 1200×630 | 133 KB | og:image, twitter:image, BlogPosting.image |
 
 ## Realistic eye: completed checks
 
@@ -68,13 +71,31 @@
 6. **After publication:** check Search Console, Performance → Search type
    "Image", for this URL.
 
-## Loomis explainer: status
+## Loomis explainer: completed checks (2026-12-02)
 
-| Check | Status |
+Measured in a local draft-preview build and in a temporary published build
+(both articles set to published, not committed).
+
+| Check | Result |
 |---|---|
-| Original, accurate head-construction diagrams | **Not met.** None exists. Six required diagrams (L1–L6) and one optional (L7) are specified in `docs/editorial/loomis-method/assets.md`. Nothing generated or used as a placeholder |
-| Overview / standalone guide | Specified as L6 (front, 3/4 and profile, labeled, ≥2,000 px) |
-| Filenames | Proposed (`loomis-method-…` in `public/blog/loomis-method/`) |
-| Alt text and captions | To be written from the final diagrams. Two captions drafted where the content is certain |
-| Rendering, structured data, sitemap | Same blog system as the eye article. To be verified when the diagrams exist |
-| Desktop and mobile | Not possible without images |
+| Original, accurate diagrams | **Made.** Computed by `scripts/loomis-diagrams.py` from one head model; no image generator, photo or tracing. Visual design approved and frozen by the owner (2026-12-02, `assets/blog-source/2026-12-loomis/frozen.sha256`). **Drawing-accuracy review still open** (`loomis-method/review.md`) |
+| Standalone guide | L8 overview, 2400×3000, from the six frozen diagrams; caption links the full-size file |
+| Format | PNG (flat line art, sRGB); every file at least 1,600 px on the long side; nothing upscaled |
+| Filenames | Descriptive, lowercase, hyphenated (`loomis-method-…`), in `public/blog/loomis-method/` |
+| Alt text | Written from the final diagrams: what each shows, not keyword lists. All 10 article images plus the social card have alt text; `check-seo.py`: every `<img>` has alt |
+| Captions | One per diagram, under the image, saying what to notice |
+| Placement | Each diagram next to the text it explains; hero = L6 hero; L8 in "The method at a glance", before "See the method in a full drawing" (spec §3) |
+| Rendering | Served through `next/image` (AVIF/WebP), intrinsic width and height set (no layout shift); hero `priority`, the rest lazy-loaded |
+| Desktop | 1024 px viewport: wide diagrams 754 px, portrait ones capped at 640 px high (L3 512 px, L5 557 px, L8 512 px); all load; no horizontal overflow |
+| Mobile | 375 px viewport: every diagram 321 px wide, all load, no horizontal overflow. Smallest label text is in L8's portrait panels (by design: the full-size link) |
+| Structured data | BlogPosting `image` = hero + social card; `headline` = H1; BreadcrumbList. No FAQPage |
+| Social tags | og:image and twitter:image = `loomis-method-og.png` (1200×630) |
+| Sitemap / indexing | Published build: URL in the sitemap with `lastmod`, `index, follow`, self-canonical. Draft build: noindex, not in the sitemap |
+| Image sitemap | Not added (as for the eye article); images are discovered from the page |
+
+## Loomis explainer: remaining issues
+
+1. **Drawing-accuracy review** of every diagram (blocker L3 in the publish
+   plan).
+2. **Credit line** on L6/L8 waits for that review (`diagram-specs.md` §4).
+3. **After publication:** Search Console, Performance → Search type "Image".

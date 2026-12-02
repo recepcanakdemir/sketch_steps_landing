@@ -276,6 +276,7 @@ class Panel:
     def __init__(self, cv: Canvas, cx, cy, r, view: View, head: Head = None):
         self.cv, self.cx, self.cy, self.r, self.v = cv, cx, cy, r, view
         self.head = head or Head()
+        self.skull_end = None  # profile: where the skull outline stops (screen units); default above the neck
 
     def px(self, x, y):
         return ((self.cx + x * self.r) * SS, (self.cy - y * self.r) * SS)
@@ -427,7 +428,7 @@ class Panel:
         """Profile: closed head shape (skull arc, jaw, face line), for hiding the neck behind it."""
         face = [self.v.rot(*(0.0, y, z))[:2] for y, z in spline3(PROFILE_FACE, 8)]
         a0 = atan2(face[0][1], face[0][0])
-        x1, y1, _ = self.v.rot(0.0, -0.88, -0.47)
+        x1, y1 = self.skull_end or self.v.rot(0.0, -0.88, -0.47)[:2]
         skull = [(cos(a), sin(a)) for a in frange(a0, atan2(y1, x1), 160)]
         jaw = [self.v.rot(*p)[:2] for p in self.head.jaw(1)]
         return skull + jaw + list(reversed(face))
@@ -442,7 +443,7 @@ class Panel:
         face = [(0.0, y, z) for y, z in PROFILE_FACE]
         x0, y0, _ = self.v.rot(*face[0])
         a0 = atan2(y0, x0)
-        x1, y1, _ = self.v.rot(0.0, -0.88, -0.47)  # back of the skull, above the neck
+        x1, y1 = self.skull_end or self.v.rot(0.0, -0.88, -0.47)[:2]  # back of the skull, above the neck
         skull = [(cos(a), sin(a)) for a in frange(a0, atan2(y1, x1), 160)]
         self.flat(skull, color, base)
         self.line3(spline3(face, 8), color, base, visible_only=False)
@@ -663,6 +664,8 @@ def L5(labeled):
             p = Panel(cv, cx - (40 if turn == 90 else 0), cy, r, View(turn, tilt))
             if L5_NECK:
                 left, right = neck_silhouette(p, tilt)
+                if turn == 90:  # the skull's outline runs into the back of the neck (no gap)
+                    p.skull_end = next(q for q in right if q[0] ** 2 + q[1] ** 2 >= 1.0)
                 p.flat(left, INK, 6)
                 p.flat(right, INK, 6)
                 p.hide_behind_head()

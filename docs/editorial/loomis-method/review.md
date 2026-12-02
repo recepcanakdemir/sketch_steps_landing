@@ -4,11 +4,14 @@ There is one row per file. **No file is approved until its drawing-review row
 is filled in.** Specs: [`diagram-specs.md`](diagram-specs.md). Accuracy
 basis: [`accuracy-review.md`](accuracy-review.md).
 
-## Status: every diagram is **pending drawing review**
+## Status: visual design frozen (2026-12-02); every diagram is **pending drawing review**
 
-- The files are candidates, not final.
-  - They live in `assets/blog-source/2026-12-loomis/candidates/`, not in
-    `public/`, so the site doesn't deploy them.
+- The visual design is frozen (below); the files are not final until the
+  drawing review.
+  - Masters: `assets/blog-source/2026-12-loomis/candidates/`.
+  - Since 2026-12-02 the labeled files, the L6 hero, L8 and the social card
+    are also in `public/blog/loomis-method/`, used by the draft article. They
+    become reachable only when PR #21 is merged.
   - Nothing is published.
 - **Owner decision (2026-12-01):**
   - keep the script-generated L7a/L7b as candidates for the final
@@ -16,6 +19,70 @@ basis: [`accuracy-review.md`](accuracy-review.md).
   - redraw by hand only for a clear educational, anatomical or visual
     problem;
   - passing the automated checks does not make a diagram final.
+
+## Design freeze (2026-12-02)
+
+**Owner's third visual review (2026-12-02):** the owner approved the **visual
+design and presentation** of L1, L2, L3, L4, L6, L7a, L7b, the L6 hero and the
+social card. This is a visual approval only.
+- **The drawing-accuracy review by a person who draws is still outstanding**
+  for every file. The table at the end stays "Pending drawing review".
+- The owner raised one concern, about L5 (below).
+
+### L5 check: head-to-neck transition and pivot
+
+The owner found the neck join mechanical, especially in the tilted-up head, and
+asked whether the side-view neck orientation fits the head-pivot explanation.
+Checked by computation and by eye, against Plate 7 (p. 29) and its text
+(p. 23):
+
+| Check | Result |
+|---|---|
+| Pivot inside the neck in all four L5 views | **Yes.** Pivot x / neck span, in R: up 3/4 −0.03 / −0.56…0.43; up side −0.10 / −0.67…0.27; down 3/4 0.13 / −0.40…0.59; down side 0.38 / −0.19…0.75 |
+| Neck orientation in the side views | **Consistent.** The neck is the same still column in both tilts (15° forward lean); only the head turns about the pivot, as the book says |
+| Tilted-up 3/4: chin corner lines up with the neck's left edge | A coincidence of that angle (−0.57 vs. −0.54 R), geometrically correct; not changed |
+| **Tilted-up side view: the skull outline stopped short of the back of the neck** | **Genuine defect.** A gap in the contour let the gray ball show between the skull and the neck, which made the join look mechanical. The book has the neck meet the base of the skull |
+
+- **Correction (minimal):** in the two L5 side views the skull's outline now
+  runs on to the point where the back of the neck meets the ball. Code:
+  `Panel.skull_end`, set from `neck_silhouette` in `L5`.
+- **Unchanged:** the 3/4 views (pixel-identical), the guidelines, the pivot,
+  the neck and every other file (checksums identical).
+- **Not changed, by design:** a simple column, no muscles, crease or Adam's
+  apple. A fuller neck is a matter for the drawing review, not a defect.
+- **Before/after:** review package `loomis-diagram-review-v3/17-l5-neck-join-before-after.png`.
+- L5's visual design is frozen with this one correction; the owner confirms it
+  with the L8 review.
+
+### What "frozen" means
+
+- The approved designs are fixed by checksum in
+  `assets/blog-source/2026-12-loomis/frozen.sha256` (labeled, unlabeled and
+  the social card).
+- `scripts/loomis-overview.py` (L8) stops if any of its six inputs differs
+  from the frozen file.
+- A later change to a frozen file needs a reason (the drawing review, or a
+  genuine educational or anatomical problem), a new checksum here and the
+  owner's look.
+- Freezing is **not** the drawing review. It records the visual design that
+  the drawing review will check.
+
+### L8: combined overview (made 2026-12-02)
+
+- `loomis-method-at-a-glance-overview.png`, 2400 × 3000 (spec §3).
+- **Built by** `scripts/loomis-overview.py` from the six frozen, labeled
+  L1–L6 files. Each is **scaled down only** (LANCZOS) into its panel; nothing
+  is redrawn or cropped.
+- **Added:** the sheet title, a numbered one-line title per panel (the
+  article's section names) and the wordmark.
+- **Deviations from spec §3:**
+  - made before the drawing review, at the owner's request (2026-12-02); it
+    is rebuilt if any panel changes;
+  - **no credit line**, because the credit wording waits for the drawing
+    review (§4).
+- **Limitation:** the portrait panels (L3, L5) are small in the 2 × 3 grid;
+  their labels are about 25 px high in the 2400 px file. The article links
+  the full-size file, and each diagram also appears full size in the text.
 
 ## Revision 3: owner's second visual review (2026-12-01)
 
@@ -253,7 +320,7 @@ change below is a candidate for the illustrator's or reviewer's check.
 10. **Resolved in revision 3:** the L5 side views are now about 74 px
     across at phone width, up from about 30 px.
 
-## Files (candidates, revision 3, 2026-12-01)
+## Files (frozen designs, 2026-12-02; same as `frozen.sha256`, plus L8)
 
 | File | Pixels | sha256 |
 |---|---|---|
@@ -265,8 +332,8 @@ change below is a candidate for the illustrator's or reviewer's check.
 | `loomis-method-front-view-guidelines-facial-thirds-unlabeled.png` | 1600 × 2000 | `381d75b7847c3cbc9c4a9f98b01aa60107c4ea05b6b1e20aa8b6f6f79b5f9a38` |
 | `loomis-method-jaw-construction-front-and-profile.png` (L4) | 2000 × 1250 | `96c206d98467f8563e6c4e33ccec65721a07eb633e2b6ea26b504aee507a8463` |
 | `loomis-method-jaw-construction-front-and-profile-unlabeled.png` | 2000 × 1250 | `ea9f511940309de3df9f9b73d0b6e0ab63bee866744bfa43ddf2b343d489b0bf` |
-| `loomis-method-head-tilted-up-and-down.png` (L5) | 2000 × 2300 | `d77b0af012a2bdba49b6d90edbc8cdcd89e0a78b1d7e4e7ca53e7ff8ea99ee78` |
-| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 2300 | `a866258c4a884d14e77a9a4f0ecdf584c750614b0f0150934301518c905345c8` |
+| `loomis-method-head-tilted-up-and-down.png` (L5, neck join corrected 2026-12-02) | 2000 × 2300 | `d500dfe573407475df8b4941994667a8ec0293e07fab193f55f0999580efcb95` |
+| `loomis-method-head-tilted-up-and-down-unlabeled.png` | 2000 × 2300 | `b8464b3c5b221aa6e993fd957c8b37373892801f01ecd143810697400943fd2c` |
 | `loomis-method-head-construction-front-three-quarter-profile.png` (L6) | 2400 × 1500 | `6d42e7d74e7424b8642490f48bef29b3ffe0d173c58753b123e4017bc26a34bb` |
 | `loomis-method-head-construction-front-three-quarter-profile-unlabeled.png` | 2400 × 1500 | `6b676658d5f51fc549291986876e22460d2c8015dbcfa1439d35fe38feaa5876` |
 | `loomis-method-head-construction-hero.png` (L6hero) | 2400 × 1260 | `a210d884f9dd9aa3a2b0a13d9791da762c4662df2270966813603762a2ede0b1` |
@@ -276,6 +343,7 @@ change below is a candidate for the illustrator's or reviewer's check.
 | `loomis-method-mistake-chin-on-the-ball.png` (L7b) | 2000 × 1250 | `c0dbc6f7d2545e61c4c5e9a09ce551dc956a067fbc4bb7c7d4b22ad3574e2d2c` |
 | `loomis-method-mistake-chin-on-the-ball-unlabeled.png` | 2000 × 1250 | `7a64521d6fd8c7819fd5d58ab8e986bb462ea49ec83486df62d062a6c0d6726b` |
 | `loomis-method-og.png` (social card, from L6hero) | 1200 × 630 | `31a50cfedb4d4dd5f1a7046f4467c770e87aaba56476562592f9820e65b83790` |
+| `loomis-method-at-a-glance-overview.png` (L8, from the frozen L1–L6) | 2400 × 3000 | `90986e0e2840a1fe523fa0440df62311892078310094020efa2150f0795b8508` |
 
 ## Drawing review (to be filled in by a person who draws)
 
@@ -291,5 +359,6 @@ change below is a candidate for the illustrator's or reviewer's check.
 | Social card (`loomis-method-og.png`) | | | **Pending drawing review** | |
 | L7a straight center line | | | **Pending drawing review** | |
 | L7b chin on the ball | | | **Pending drawing review** | |
+| L8 combined overview | | | **Pending drawing review** (rebuilt if any panel changes) | |
 
 The credit line (`diagram-specs.md` §4) is decided after this review.

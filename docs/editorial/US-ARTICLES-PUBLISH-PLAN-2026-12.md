@@ -1,8 +1,9 @@
 # English eye and Loomis articles: internal links and publishing blockers
 
-- **Date:** 2026-12-01.
+- **Date:** 2026-12-01; updated 2026-12-02 (Loomis diagrams frozen, L8
+  made, article in code).
 - **Status:** prepared on Draft PR #21. Nothing is published, merged or
-  deployed.
+  deployed. Both articles are `status: "draft"` in code.
 - **Related files:**
   - the GEO review: `GEO-CHECKLIST-2026-12.md`;
   - the image SEO review: `IMAGE-SEO-CHECKLIST-2026-12.md`.
@@ -85,6 +86,21 @@
   - thirds;
   - eyes about halfway between the top of the skull and the chin.
 
+### 1.6 Loomis explainer → realistic eye (apply when the eye article is live)
+
+- **Why it isn't in the code now:** the build rejects links to unpublished
+  articles, and the English eye article is a draft. The sentence is in
+  `loomis-method/draft.md` but left out of `content/blog/loomis-method/index.ts`.
+- **File:** `content/blog/loomis-method/index.ts`, section "See the method
+  in a full drawing", end of the first paragraph ("…and ends with shading."),
+  add:
+
+> When you know [how to draw a realistic eye](/blog/how-to-draw-a-realistic-eye),
+> you can place it into the construction.
+
+- If the eye article is live before the Loomis article is published, add it
+  in the same change that publishes Loomis.
+
 ## 2. Android (resolved 2026-12-01)
 
 - **Verified:** the Google Play listing `com.sketchsteps.app` is public with
@@ -111,15 +127,36 @@
 
 | # | Blocker | Owner | Notes |
 |---|---|---|---|
-| L1 | **Diagrams L1–L6** produced per `diagram-specs.md` v2 | Team | Script-computed candidates exist (`scripts/loomis-diagrams.py`), **pending drawing review**. Deviations and limitations listed in `loomis-method/review.md` |
+| L1 | ~~Diagrams L1–L6 produced~~ | Team | **Done 2026-12-02:** visual design of L1–L7b, the L6 hero and the social card approved by the owner and frozen by checksum (`assets/blog-source/2026-12-loomis/frozen.sha256`); L5 checked and its neck join corrected. Drawing review still open (L3) |
 | L2 | ~~L7 production decision~~ | Owner | **Resolved 2026-12-01:** script candidates are kept for the final illustrations; redrawn only for a clear problem found in the drawing review |
-| L3 | **Drawing review** of every diagram, recorded in `loomis-method/review.md` | Reviewer (to be named) | Includes the open points: jaw-corner height, three-quarter ellipse shapes |
+| L3 | **Drawing review** of every diagram (L1–L8, social card), recorded in `loomis-method/review.md` | Reviewer (to be named) | Includes the documented approximations: jaw corner, far cheek, nose wedge, profile face line, neck. A change after review means a new frozen checksum and a rebuilt L8 |
 | L4 | **Credit line** wording, from who actually made the diagrams | Owner | `diagram-specs.md` §4 |
-| L5 | L8 overview and the social card, made from the approved diagrams | Developer | Scripts, scaled down only |
-| L6 | **Move the text into code** (`content/blog/loomis-method`), with alt text and captions written from the final diagrams; then re-verify server-rendered HTML, JSON-LD, hreflang and the sitemap | Developer | — |
+| L5 | ~~L8 overview and the social card~~ | Developer | **Done 2026-12-02:** `scripts/loomis-overview.py` (scaled down only, checks the frozen checksums) and the og card from the L6 hero |
+| L6 | ~~Move the text into code~~ | Developer | **Done 2026-12-02:** `content/blog/loomis-method/index.ts` (draft, in `drafts.ts`), images in `public/blog/loomis-method/`, alt text and captions from the final diagrams. Verified: tsc, ESLint, production build, `check-seo.py`, draft preview on desktop and mobile, and a temporary published build (HTML, JSON-LD, sitemap) |
 | L7 | **English edit** by a person | Editor | — |
-| L8 | **The eye article published first** (the Loomis text links to it), or that sentence removed | — | The build enforces this |
+| L8 | **The eye article published first**, then add its link (§1.6) | — | The sentence is left out of the code for now, so Loomis no longer depends on the eye article to build |
 | L9 | Teammate review and merge | Teammate | — |
+
+### 3.1 Ready for editorial and publication review (2026-12-02)
+
+| | Realistic eye (English) | Loomis method (English) |
+|---|---|---|
+| Text to review | `content/blog/how-to-draw-a-realistic-eye/en.ts` | `content/blog/loomis-method/index.ts` (the code is now the working copy; `loomis-method/draft.md` keeps the editor notes) |
+| Read it rendered | Local draft preview (below) at `/blog/how-to-draw-a-realistic-eye` | Local draft preview at `/blog/loomis-method` |
+| Images | Nine V2 stages, overview, social card: in place | L1–L8, hero, social card: in place; visual design frozen |
+| Automated checks (2026-12-02) | tsc, ESLint, build, `check-seo.py`: pass | Same: pass; desktop and mobile checked |
+| Still open, people | E1 photo rights (owner), E2 drawing review, E3 English edit | L3 drawing review, L4 credit line, L7 English edit |
+| Still open, process | E4 publish steps, E5 merge | L8 eye first + §1.6 link, publish steps (`status`, `publishedAt`, move from `drafts.ts` to `index.ts`), L9 merge |
+
+**Local draft preview** (never on Vercel or CI):
+
+```bash
+BLOG_DRAFT_PREVIEW=1 npx next build && BLOG_DRAFT_PREVIEW=1 npx next start -p 3000
+```
+
+**Reviewers, please record results** in
+`how-to-draw-a-realistic-eye/review-en.md` and `loomis-method/review.md`. A
+row stays open until it has a name, a date and a result.
 
 ### After publishing (not blockers)
 
