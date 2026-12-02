@@ -37,10 +37,16 @@ know goes into these docs, not only into a chat.
    itself.
 2. **Never invent** ratings, reviews, prices, download counts, testimonials,
    social profiles, supported languages or features.
-3. **iOS and Android differ today.** Describe the current state per platform
-   ("on iPhone and iPad…").
-   - A new Android version is coming. Don't describe its features before
-     release, and don't call features permanently iOS-only.
+3. **Android is released; iOS and Android differ today.**
+   - The Android app is publicly available on Google Play (`com.sketchsteps.app`).
+     Verified 2026-12-01: the listing is public with an Install button (US; no
+     "not available" notice for GB/DE/TR), and the homepage store link
+     resolves to it. Record: `docs/SEO-GEO-STATUS.md` §6, item 1.
+   - Describe features per platform ("on iPhone and iPad…"). Never assume
+     parity: an Android feature is stated only if the current Play listing or
+     the owner confirms it.
+   - A new Android version is coming. Don't describe its features before it
+     ships, and don't call features permanently iOS-only.
 4. **No speculative GEO markup.** No `llms.txt`, no FAQPage schema, no
    AI-only pages or hidden text.
 
@@ -240,7 +246,7 @@ PRs for anything newer.
 | Bing Webmaster Tools: verification and URL/sitemap submission | Owner | `docs/DEPLOYMENT-CHECKLIST.md` §6 |
 | No drawing-accuracy review of the face article (en/es) yet; no native Spanish review | Reviewers to be named | `docs/editorial/how-to-draw-a-face/review.md` |
 | Translated homepage copy (es/fr/de/ja) not native-reviewed | Reviewers to be named | `docs/SEO-GEO-STATUS.md` |
-| Android feature differences, to update when the new Android version ships | Owner + developer | `docs/SEO-GEO-STATUS.md` |
+| Android feature differences, to update when the new Android version ships (current version verified released 2026-12-01) | Owner + developer | `docs/SEO-GEO-STATUS.md` |
 | Search Console / Bing configuration not verified from the repo | Owner | `docs/SEO-GEO-STATUS.md` |
 
 ## 11. Documentation index

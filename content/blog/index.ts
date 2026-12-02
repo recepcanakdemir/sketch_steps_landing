@@ -3,6 +3,7 @@ import type { Article } from "@/lib/blog/types";
 import howToDrawAFace from "./how-to-draw-a-face";
 import howToDrawATurkey from "./how-to-draw-a-turkey";
 import howToDrawARealisticEye from "./how-to-draw-a-realistic-eye";
+import loomisMethod from "./loomis-method";
 
 /**
  * Published blog articles. To add one:
@@ -14,4 +15,4 @@ import howToDrawARealisticEye from "./how-to-draw-a-realistic-eye";
  * The build checks every article (required fields, dates, slugs, image files,
  * related ids) and fails with a clear message if something is wrong.
  */
-export const ARTICLES: Article[] = [howToDrawAFace, howToDrawATurkey, howToDrawARealisticEye];
+export const ARTICLES: Article[] = [howToDrawAFace, howToDrawATurkey, howToDrawARealisticEye, loomisMethod];
