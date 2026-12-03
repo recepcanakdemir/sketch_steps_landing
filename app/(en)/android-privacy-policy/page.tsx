@@ -569,8 +569,9 @@ export default function AndroidPrivacyPolicyPage() {
               <li>Under Account, select Delete Account.</li>
               <li>Review and confirm the deletion.</li>
               <li>
-                Reauthenticate with the Google account currently connected to
-                Sketch Steps.
+                If your account is connected to Google, reauthenticate with
+                that Google account. An account made at purchase without
+                Google needs no reauthentication.
               </li>
             </ol>
             <p className={textStyles}>
@@ -590,7 +591,10 @@ export default function AndroidPrivacyPolicyPage() {
               >
                 {SUPPORT_EMAIL}
               </a>{" "}
-              from the Google email address associated with your account.
+              from the Google email address associated with your account. If
+              your account is not connected to Google, include your Support ID
+              (Settings → Support ID) or your Google Play order number (starts
+              with GPA.) instead.
             </p>
             <p className={textStyles}>
               Account deletion removes or de-identifies the associated:
