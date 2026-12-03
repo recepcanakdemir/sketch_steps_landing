@@ -24,7 +24,7 @@ const deletionSteps = [
   "Go to Settings",
   "Under Account, tap Delete Account",
   "Review the information and confirm deletion",
-  "Reauthenticate with your current Google account",
+  "If you connected Google, confirm with that Google account (an account made at purchase without Google needs no confirmation)",
 ];
 
 const deletedData = [
@@ -151,6 +151,12 @@ export default function AccountDeletionPage() {
               Sign in with the Google account you use in Sketch Steps, confirm,
               and your account is deleted right away, exactly as it would be
               from the app.
+            </p>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-muted sm:text-base">
+              Bought without connecting Google? That account has no sign-in, so
+              email {SUPPORT_EMAIL} with your Support ID (Settings → Support ID)
+              or your Google Play order number (starts with GPA.) and we will
+              delete it.
             </p>
             <AccountDeletionPanel supportMailto={SUPPORT_MAILTO} />
           </section>

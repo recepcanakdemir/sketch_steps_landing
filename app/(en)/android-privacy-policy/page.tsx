@@ -116,7 +116,7 @@ export default function AndroidPrivacyPolicyPage() {
               Sketch Steps Android Privacy Policy
             </h1>
             <p className="mt-5 text-base font-medium text-muted sm:text-lg">
-              Last updated: October 16, 2026
+              Last updated: December 3, 2026
             </p>
           </div>
         </section>
@@ -162,11 +162,27 @@ export default function AndroidPrivacyPolicyPage() {
           <PolicySection number="3" title="Information We Collect">
             <Subheading>Account and profile information</Subheading>
             <p className={textStyles}>
-              You can use the Android application without signing in. We ask
-              you to sign in with Google only when you make a purchase, restore
-              purchases, or choose to sign in from Settings. Before you sign
-              in, the app uses an anonymous identifier generated on your
-              device. When you sign in, we may receive and process:
+              You can use the Android application without signing in. Before
+              any purchase, the app uses an anonymous identifier generated on
+              your device.
+            </p>
+            <p className={textStyles}>
+              In version 2.0 and later, when you first make a purchase or
+              restore purchases, the app creates an anonymous Sketch Steps
+              account so your coins and subscription have an owner. This
+              account has a Supabase authentication user ID and no name or
+              email address. You can connect it to your Google account at any
+              time (Settings → Back up with Google, or after a purchase) so
+              that your purchases can be restored on another device; you can
+              also sign in with Google from Settings. If the Google account you
+              choose already has a Sketch Steps account, the app switches to
+              that account and moves the coin packs bought with the anonymous
+              account to it. Earlier versions asked you to sign in with Google
+              when you made a purchase or restored purchases.
+            </p>
+            <p className={textStyles}>
+              When you connect or sign in with Google, we may receive and
+              process:
             </p>
             <ul className={listStyles}>
               <li>Your Google account name</li>
@@ -184,8 +200,15 @@ export default function AndroidPrivacyPolicyPage() {
 
             <Subheading>Onboarding and personalization information</Subheading>
             <p className={textStyles}>
-              We collect the answers you choose to provide during onboarding,
-              including:
+              In version 2.0 and later, onboarding asks only how you discovered
+              Sketch Steps. Your answer is kept on your device and added to
+              product analytics events (PostHog) and to your purchase profile
+              at RevenueCat, so we can see which channels bring people who
+              use and buy the app. It is not used for advertising.
+            </p>
+            <p className={textStyles}>
+              Earlier versions collected the answers you chose to provide
+              during onboarding, including:
             </p>
             <ul className={listStyles}>
               <li>How you discovered Sketch Steps</li>
@@ -546,8 +569,9 @@ export default function AndroidPrivacyPolicyPage() {
               <li>Under Account, select Delete Account.</li>
               <li>Review and confirm the deletion.</li>
               <li>
-                Reauthenticate with the Google account currently connected to
-                Sketch Steps.
+                If your account is connected to Google, reauthenticate with
+                that Google account. An account made at purchase without
+                Google needs no reauthentication.
               </li>
             </ol>
             <p className={textStyles}>
@@ -567,7 +591,10 @@ export default function AndroidPrivacyPolicyPage() {
               >
                 {SUPPORT_EMAIL}
               </a>{" "}
-              from the Google email address associated with your account.
+              from the Google email address associated with your account. If
+              your account is not connected to Google, include your Support ID
+              (Settings → Support ID) or your Google Play order number (starts
+              with GPA.) instead.
             </p>
             <p className={textStyles}>
               Account deletion removes or de-identifies the associated:
