@@ -52,6 +52,21 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Clickjacking protection: other sites may not frame these pages.
+          // Same-origin framing stays allowed. Only frame-ancestors is set:
+          // a full CSP (script-src etc.) would need inline-script hashes for
+          // GA4, JSON-LD and the locale redirect, and is out of scope here.
+          // App WebViews and in-app browsers load pages top-level, so they
+          // are not affected.
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'",
+          },
+          // Same rule for older browsers without frame-ancestors support.
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
         ],
       },
     ];

@@ -165,7 +165,7 @@ export async function BlogArticlePage({ entry }: { entry: BlogEntry }) {
             <Link
               href={`${blogHref}#${article.category}`}
               className={cn(
-                "inline-flex rounded-full bg-blush px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-crimson",
+                "inline-flex rounded-full bg-blush px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-crimson-ink",
                 focusRing,
               )}
             >

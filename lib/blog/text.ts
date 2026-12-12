@@ -82,3 +82,23 @@ export function headingId(text: string, index: number): string {
     .replace(/^-+|-+$/g, "");
   return slug || `section-${index + 1}`;
 }
+
+/**
+ * Anchor ids for every heading in a body, keyed by block index. Ids must be
+ * unique on the page: a Japanese heading keeps only its digits ("9つの
+ * ステップ" and "ステップ9" both slug to "9"), so a repeated id gets "-2",
+ * "-3", ... The first heading keeps its id, so existing anchors don't move.
+ */
+export function headingIds(body: Block[]): Map<number, string> {
+  const ids = new Map<number, string>();
+  const used = new Set<string>();
+  body.forEach((block, index) => {
+    if (block.type !== "heading") return;
+    const base = block.id ?? headingId(block.text, index);
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    ids.set(index, id);
+  });
+  return ids;
+}

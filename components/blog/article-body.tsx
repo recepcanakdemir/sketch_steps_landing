@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { BlogCta } from "@/components/blog/blog-shell";
 import { InlineText } from "@/components/blog/inline-text";
-import { headingId } from "@/lib/blog/text";
+import { headingIds } from "@/lib/blog/text";
 import type { Block, BlogImage } from "@/lib/blog/types";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
  */
 export async function ArticleBody({ blocks }: { blocks: Block[] }) {
   const t = await getTranslations("Blog.article");
+  const ids = headingIds(blocks);
 
   return (
     <div className="text-[17px] leading-8 text-ink/90 sm:text-lg sm:leading-[1.8]">
@@ -26,7 +27,7 @@ export async function ArticleBody({ blocks }: { blocks: Block[] }) {
               </p>
             );
           case "heading": {
-            const id = block.id ?? headingId(block.text, index);
+            const id = ids.get(index);
             return block.level === 2 ? (
               <h2
                 key={index}

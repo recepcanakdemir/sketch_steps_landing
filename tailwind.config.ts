@@ -31,11 +31,15 @@ const config: Config = {
         background: "#FFFFFF",
         foreground: "#111111",
         muted: "#666666",
-        accent: "#E43844",
+        // Was #E43844 (4.24:1 on white, under WCAG AA for the small link
+        // text it is used for). The 2.0 brand crimson passes on white and on
+        // the pale pink panels (4.94:1 / 4.59:1).
+        accent: "#D62845",
         border: "#EDEDED",
         // Sketch Steps 2.0 palette, sampled from the app UI.
         ink: { DEFAULT: "#27150A", soft: "#826351" },
-        crimson: { DEFAULT: "#D62845", deep: "#C53A49", shadow: "#89242F" },
+        // ink: small crimson text on blush, where DEFAULT is 4.15:1 (AA needs 4.5).
+        crimson: { DEFAULT: "#D62845", deep: "#C53A49", shadow: "#89242F", ink: "#BF2A39" },
         sun: { DEFAULT: "#FFC83D", deep: "#D99A0B" },
         cream: "#FFFAF4",
         sand: "#F6E3D2",
