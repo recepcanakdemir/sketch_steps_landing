@@ -105,11 +105,37 @@ export function blogIndexStructuredData(
   copy: { title: string; description: string } & Crumbs,
 ) {
   const url = blogUrl(locale);
+  // A listing page: a CollectionPage whose main entity is an ItemList of the
+  // articles (position, URL and title only). Each article's full BlogPosting
+  // (author, dates, images) lives on its own page; repeating partial
+  // BlogPosting objects here made validators report missing fields.
   return {
     "@context": "https://schema.org",
     "@graph": [
       organization,
       {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: copy.title,
+        description: copy.description,
+        inLanguage: locale,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#blog` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: getBlogEntries(locale)
+            .filter(isIndexable)
+            .map((entry, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: absoluteUrl(entry.href),
+              name: entry.translation.title,
+            })),
+        },
+      },
+      {
+        // Kept: every article's BlogPosting points here with isPartOf.
         "@type": "Blog",
         "@id": `${url}#blog`,
         url,
@@ -118,16 +144,6 @@ export function blogIndexStructuredData(
         inLanguage: locale,
         isPartOf: { "@id": WEBSITE_ID },
         publisher: { "@id": ORGANIZATION_ID },
-        blogPost: getBlogEntries(locale)
-          .filter(isIndexable)
-          .map((entry) => ({
-            "@type": "BlogPosting",
-            headline: entry.translation.title,
-            url: absoluteUrl(entry.href),
-            ...(entry.translation.publishedAt
-              ? { datePublished: entry.translation.publishedAt }
-              : {}),
-          })),
       },
       breadcrumbs([
         { name: copy.home, url: homeUrl(locale) },
