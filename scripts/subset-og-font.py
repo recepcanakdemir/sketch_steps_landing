@@ -11,7 +11,7 @@ script keeps in the font's name table.
 The subset covers ASCII, Latin-1 (accented letters, ñ, ¿ ¡: used by
 the Spanish blog social card), Japanese punctuation, full-width forms, all kana and
 every character in messages/ja.json plus BLOG_CARD_TITLES (Japanese
-blog social card titles). lib/social-image.tsx refuses to render
+blog social card titles) and DIAGRAM_LABELS_JA (Japanese Loomis diagram labels). lib/social-image.tsx refuses to render
 text containing a character outside coverage.txt, so after adding new kanji
 to the Japanese share-image copy, run (after `npm run build`):
 
@@ -58,6 +58,15 @@ def message_chars():
 # are not all in messages/ja.json, so they are listed here explicitly.
 BLOG_CARD_TITLES = "顔の描き方 リアルな目の描き方"
 
+# Japanese labels of the Loomis diagrams (scripts/loomis-diagrams.py LABELS_JA,
+# scripts/loomis-overview.py). Both scripts stop if a character is missing.
+DIAGRAM_LABELS_JA = (
+    "頭蓋の球 側面 正面 斜め 横顔 耳 髪の生え際 眉の線 鼻の線 あごの線 あごの輪郭 "
+    "上を向いた頭 下を向いた頭 線は山なりに曲がる 線は下にたわむ ルーミス式：頭のアタリ "
+    "失敗例 修正例 中心線がまっすぐ 中心線を球に沿って曲げる あご先が球の下端にある "
+    "あご先は球より下に ひと目でわかるルーミス式 眉・鼻・あごの線 頭の傾き 正面・斜め・横顔"
+)
+
 
 def required_codepoints():
     cps = set(range(0x20, 0x7F))  # ASCII
@@ -68,6 +77,7 @@ def required_codepoints():
     cps |= {0x00A0, 0x00A9, 0x2014, 0x2026, 0x2018, 0x2019, 0x201C, 0x201D, 0x30FB}
     cps |= {ord(c) for c in message_chars() if c not in "\n"}
     cps |= {ord(c) for c in BLOG_CARD_TITLES}
+    cps |= {ord(c) for c in DIAGRAM_LABELS_JA}
     return cps
 
 

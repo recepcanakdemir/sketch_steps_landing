@@ -1,6 +1,11 @@
 """Build L8, "The Loomis Method at a Glance", from the six labeled Loomis diagrams.
 
     python3 scripts/loomis-overview.py
+    python3 scripts/loomis-overview.py --lang ja   # loomis-shiki-at-a-glance-overview.png
+
+With --lang ja the panels are the Japanese-labeled loomis-shiki-* diagrams
+(scripts/loomis-diagrams.py --lang ja) and the title and captions are Japanese.
+The frozen check applies to the English panels only.
 
 Input: the labeled L1-L6 files made by scripts/loomis-diagrams.py, in
 assets/blog-source/2026-12-loomis/candidates/. The script first checks each
@@ -19,6 +24,7 @@ Requires Pillow. Text uses the committed M PLUS Rounded 1c subset.
 """
 
 import hashlib
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -39,6 +45,8 @@ PANELS = [
     ("loomis-method-head-construction-front-three-quarter-profile", "Front, three-quarter, profile"),
 ]
 TITLE = "The Loomis Method at a Glance"
+CAPTIONS_JA = ["頭蓋の球", "側面", "眉・鼻・あごの線", "あごとエラ", "頭の傾き", "正面・斜め・横顔"]
+TITLE_JA = "ひと目でわかるルーミス式"
 
 W, H = 2400, 3000
 MARGIN, GAP, PAD = 64, 40, 20
@@ -77,15 +85,23 @@ def check_frozen(names):
             raise SystemExit(f"{name} differs from the frozen design (frozen.sha256)")
 
 
-def main():
-    check_coverage([TITLE, "0123456789", *(t for _, t in PANELS)])
-    check_frozen([f"{n}.png" for n, _ in PANELS])
+def main(argv):
+    lang = argv[argv.index("--lang") + 1] if "--lang" in argv else "en"
+    if lang not in ("en", "ja"):
+        raise SystemExit("--lang must be en or ja")
+    if lang == "ja":
+        panels = [(n.replace("loomis-method", "loomis-shiki", 1), c) for (n, _), c in zip(PANELS, CAPTIONS_JA)]
+        title, out = TITLE_JA, SRC / "loomis-shiki-at-a-glance-overview.png"
+    else:
+        panels, title, out = PANELS, TITLE, OUT
+        check_frozen([f"{n}.png" for n, _ in PANELS])
+    check_coverage([title, "0123456789", *(t for _, t in panels)])
     sheet = Image.new("RGB", (W, H), WHITE)
     d = ImageDraw.Draw(sheet)
-    d.text((W // 2, MARGIN + (TITLE_H - MARGIN) // 2), TITLE, font=font(96), fill=INK, anchor="mm")
+    d.text((W // 2, MARGIN + (TITLE_H - MARGIN) // 2), title, font=font(96), fill=INK, anchor="mm")
 
     num_font, cap_font, r = font(44), font(58), 34
-    for i, (name, caption) in enumerate(PANELS):
+    for i, (name, caption) in enumerate(panels):
         row, col = divmod(i, 2)
         x = MARGIN + col * (CELL_W + GAP)
         y = TITLE_H + row * (CELL_H + CAPTION_H + GAP)
@@ -108,9 +124,9 @@ def main():
     mark = mark.resize((round(mark.width * mh / mark.height), mh), Image.LANCZOS)
     sheet.paste(mark, ((W - mark.width) // 2, H - FOOTER_H + (FOOTER_H - mh) // 2 - 10), mark)
 
-    sheet.save(OUT, "PNG", optimize=True)
-    print(f"{OUT.relative_to(ROOT)} {W}x{H} (cells {CELL_W}x{CELL_H})")
+    sheet.save(out, "PNG", optimize=True)
+    print(f"{out.relative_to(ROOT)} {W}x{H} (cells {CELL_W}x{CELL_H})")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

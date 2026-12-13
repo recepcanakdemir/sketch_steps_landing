@@ -1,5 +1,7 @@
 import type { Article, BlogImage } from "@/lib/blog/types";
 
+import ja from "./ja";
+
 /**
  * What is the Loomis method? (English explainer, US market).
  *
@@ -21,6 +23,8 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * Published, approved by the owner on 2026-12-02. publishedAt = UTC date of
  * the production deploy. If the merge happens on a later day, update it to
  * that day.
+ *
+ * Japanese (ja): localized adaptation with Japanese-labeled diagrams (./ja.ts).
  */
 
 const DIR = "/blog/loomis-method";
@@ -319,6 +323,7 @@ const article: Article = {
         },
       ],
     },
+    ja,
   },
 };
 
