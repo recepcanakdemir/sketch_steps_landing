@@ -2,9 +2,13 @@
 
     python3 scripts/loomis-diagrams.py            # all diagrams
     python3 scripts/loomis-diagrams.py L3 L7a     # some
+    python3 scripts/loomis-diagrams.py --lang ja  # Japanese labels (loomis-shiki-*.png)
 
 Output (candidates, NOT published, pending the drawing review):
     assets/blog-source/2026-12-loomis/candidates/<name>.png and <name>-unlabeled.png
+With --lang ja: the same drawings with Japanese labels (LABELS_JA), named
+loomis-shiki-*.png; no unlabeled copies (they would equal the English ones).
+The geometry is shared, so the English files must still match frozen.sha256.
 
 Method: every line is computed from the construction geometry in
 docs/editorial/loomis-method/diagram-specs.md §1.6 (from Andrew Loomis,
@@ -49,6 +53,42 @@ S = sqrt(1 - (2 / 3) ** 2)  # 0.745
 TILT = 20  # L5 tilt in degrees (spec §1.6)
 SIDE_R = 2 / 3
 CAP_RATIO = 0.73  # cap height / font size of M PLUS Rounded 1c Bold (measured)
+
+# Label language. Japanese labels keep the English font size: kanji are about 1.2x the
+# Latin cap height (measured), which keeps dense characters such as 線 and 頭 legible
+# when the diagram is scaled down on a phone.
+LANG = "en"
+LABELS_JA = {
+    "Cranium ball": "頭蓋の球",
+    "Side plane": "側面",
+    "Front": "正面",
+    "Three-quarter": "斜め",
+    "Profile": "横顔",
+    "Ear": "耳",
+    "Hairline": "髪の生え際",
+    "Brow line": "眉の線",
+    "Nose line": "鼻の線",
+    "Chin line": "あごの線",
+    "Jaw line": "あごの輪郭",
+    "Tilted up": "上を向いた頭",
+    "Tilted down": "下を向いた頭",
+    "Lines arch": "線は山なりに曲がる",
+    "Lines sag": "線は下にたわむ",
+    "The Loomis Method: Head Construction": "ルーミス式：頭のアタリ",
+    "Mistake": "失敗例",
+    "Fix": "修正例",
+}
+# Two-line captions under the mistake diagrams, (mistake, fix), per language.
+MISTAKE_WORDS = {
+    "L7a": {"en": (("Straight", "center line"), ("Curved", "center line")),
+            "ja": (("中心線が", "まっすぐ"), ("中心線を", "球に沿って曲げる"))},
+    "L7b": {"en": (("Chin on", "the ball"), ("Chin below", "the ball")),
+            "ja": (("あご先が", "球の下端にある"), ("あご先は", "球より下に"))},
+}
+
+
+def tr(s: str) -> str:
+    return LABELS_JA.get(s, s) if LANG == "ja" else s
 
 
 def face_z(y: float, chin: float = CHIN) -> float:
@@ -257,7 +297,7 @@ class Canvas:
         return ceil(0.032 * self.w / CAP_RATIO)
 
     def text(self, xy, s, size, color=INK, anchor="mm"):
-        self.d.text((xy[0] * SS, xy[1] * SS), s, font=self.font(size), fill=color, anchor=anchor)
+        self.d.text((xy[0] * SS, xy[1] * SS), tr(s), font=self.font(size), fill=color, anchor=anchor)
 
     def text_width(self, s, size):
         b = self.font(size).getbbox(s)
@@ -641,8 +681,10 @@ def L4(labeled):
     full_head(b, concept="jaw", features=False)
     if labeled:
         f = cv.min_font()
-        label(cv, "Jaw line", (190, 1130), target=a.pt((-0.62, -0.9, 0.0)), size=f, anchor="mm")
-        label(cv, "Chin line", (700, 1130), target=a.pt((0.0, CHIN, 0.75)), size=f, anchor="mm")
+        # Japanese "あごの輪郭" is wider than "Jaw line": move it in from the left edge.
+        xj, xc = (280, 770) if LANG == "ja" else (190, 700)
+        label(cv, "Jaw line", (xj, 1130), target=a.pt((-0.62, -0.9, 0.0)), size=f, anchor="mm")
+        label(cv, "Chin line", (xc, 1130), target=a.pt((0.0, CHIN, 0.75)), size=f, anchor="mm")
         label(cv, "Jaw line", (1330, 1130), target=b.pt((0.4, -1.12, 0.35)), size=f, anchor="mm")
         label(cv, "Ear", (1880, 1130), target=b.pt((S + 0.2, -0.5, -0.3)), size=f, anchor="mm")
     return cv
@@ -757,7 +799,7 @@ def L7a(labeled):
         if labeled:
             f = cv.min_font()
             cv.text((x0 + 90 + 72, 105), "Fix" if ok else "Mistake", round(f * 1.1), GREEN if ok else CRIMSON, "lm")
-            words = ("Curved", "center line") if ok else ("Straight", "center line")
+            words = MISTAKE_WORDS["L7a"][LANG][1 if ok else 0]
             for j, w in enumerate(words):
                 cv.text((x0 + 500, 1062 + j * 100), w, f)
     cv.poly([(1000 * SS, 60 * SS), (1000 * SS, (cv.h - 60) * SS)], DIVIDER, 3)
@@ -789,7 +831,7 @@ def L7b(labeled):
         if labeled:
             f = cv.min_font()
             cv.text((x0 + 90 + 72, 105), "Fix" if ok else "Mistake", round(f * 1.1), GREEN if ok else CRIMSON, "lm")
-            words = ("Chin below", "the ball") if ok else ("Chin on", "the ball")
+            words = MISTAKE_WORDS["L7b"][LANG][1 if ok else 0]
             for j, w in enumerate(words):
                 cv.text((x0 + 500, 1062 + j * 100), w, f)
     cv.poly([(1000 * SS, 60 * SS), (1000 * SS, (cv.h - 60) * SS)], DIVIDER, 3)
@@ -817,12 +859,28 @@ LABEL_TEXTS = [
 
 
 def main(argv):
-    check_coverage(LABEL_TEXTS)
+    global LANG
+    if "--lang" in argv:
+        i = argv.index("--lang")
+        LANG = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+        if LANG not in ("en", "ja"):
+            raise SystemExit("--lang must be en or ja")
+    missing = [t for t in LABEL_TEXTS if t not in LABELS_JA and not t.isascii()] if LANG == "ja" else []
+    texts = [tr(t) for t in LABEL_TEXTS] + [w for pair in MISTAKE_WORDS.values() for side in pair[LANG] for w in side]
+    check_coverage(texts + missing)
+    if LANG == "ja":
+        untranslated = [t for t in LABEL_TEXTS if t not in LABELS_JA and t != "1/3"
+                        and t not in {w for pair in MISTAKE_WORDS.values() for side in pair["en"] for w in side}]
+        if untranslated:
+            raise SystemExit(f"No Japanese label for: {untranslated}")
+    prefix = "loomis-method" if LANG == "en" else "loomis-shiki"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     keys = argv or list(DIAGRAMS)
     for key in keys:
         name, fn = DIAGRAMS[key]
-        for labeled in (True, False):
+        name = name.replace("loomis-method", prefix, 1)
+        for labeled in (True, False) if LANG == "en" else (True,):
             cv = fn(labeled)
             path = cv.save(name if labeled else f"{name}-unlabeled")
             print(f"{key} {path.relative_to(ROOT)} {cv.w}x{cv.h}")
@@ -830,7 +888,7 @@ def main(argv):
                 # Social card candidate (owner, 2026-12-01: the minimally labeled hero). A plain
                 # scale-down: 2400 x 1260 and 1200 x 630 have the same 1.905:1 ratio.
                 og = Image.open(path).resize((1200, 630), Image.LANCZOS)
-                og_path = OUT_DIR / "loomis-method-og.png"
+                og_path = OUT_DIR / f"{prefix}-og.png"
                 og.save(og_path, "PNG", optimize=True)
                 print(f"og {og_path.relative_to(ROOT)} 1200x630")
 
