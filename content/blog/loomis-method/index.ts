@@ -312,7 +312,6 @@ const article: Article = {
           type: "paragraph",
           text: "Sketch Steps applies the same idea to your own photos: each portrait tutorial starts with Loomis construction lines and builds up to a finished sketch, one step at a time.",
         },
-        { type: "appCta" },
 
         { type: "heading", level: 2, text: "Sources" },
         {
