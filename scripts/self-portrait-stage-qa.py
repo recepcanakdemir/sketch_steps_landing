@@ -24,8 +24,9 @@ Expected ranges (the script prints PASS/CHECK, it never decides alone):
   stage 4: tone <= 3%, lines only, no hair/beard texture
   stage 5: tone <= 6%
   stage 6: 2-3 value plateaus (paper, one shadow tone, optional hair tone); IoU with stage 8 >= 0.55
-  stage 7: 4-6 plateaus, darkest 1% >= 45 (no black); correlation with stage 8 >= 0.80;
-           fine texture <= 0.70 of stage 8
+  stage 7: 4-6 plateaus, darkest 1% >= 45 (no black); correlation with stage 8 0.80-0.95
+           (above 0.95 = a lighter copy of stage 8, not an unfinished stage); fine texture <= 0.70
+           of stage 8; global brightness shift alone does not count
   stage 8: darkest 1% <= 50
   darkness must increase 4 < 5 < 6 < 7 < 8
 """
@@ -143,6 +144,7 @@ def main(argv):
             r["shadow_iou_vs_8"] = round(float((m & m8).sum() / max((m | m8).sum(), 1)), 3)
         if k == 7:
             r["corr_vs_8"] = round(float(np.corrcoef(s.ravel(), s8.ravel())[0, 1]), 3)
+            r["copy_of_8"] = r["corr_vs_8"] > 0.95  # True = rejected: lighter copy, not simplified
         if k in (6, 7):  # fine texture left, relative to stage 8 (expected <= 0.70 for 7, <= 0.45 for 6)
             def fine(x):
                 g = np.asarray(Image.fromarray(x.astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), float)

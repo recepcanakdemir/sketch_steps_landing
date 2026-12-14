@@ -484,3 +484,44 @@ Stage 6 is derived from the approved stage 7 in the same way.
 
 **Prompt addition:**
 "This must look clearly less finished than the input: replace every individual hair, eyelash, stubble mark and skin texture with smooth blended pencil tone; group the hair into a few large masses; no squiggly or worm-like texture; keep five distinct value steps."
+
+## Stage 7 brief v2 (owner, 2026-12-14)
+
+**Decision:** stage 7 candidate 1 is rejected. The target is a **visibly unfinished academic pencil drawing** before fine detailing, not a lighter version of stage 8.
+
+**Input:** only the 1600×2000 stage 8 master (`3c437faf…`), which stays unchanged.
+
+**Must have:**
+- identical identity, proportions and framing;
+- **4–6 large hair masses** and no individual strands;
+- beard and mustache as **soft tonal masses**;
+- smooth graphite shading with no pores and no individual stubble;
+- simplified eyes, with no lash detail and no iris texture;
+- about **five clearly distinguishable graphite values**;
+- light from the viewer's left;
+- no squiggly texture, letters or stray marks;
+- a clearly unfinished look next to stage 8.
+
+**Not allowed:** posterization, thresholding, or a global brightness or contrast change.
+
+**QA, added:** `corr_vs_8` must be between 0.80 and 0.95. `copy_of_8` = true (above 0.95) means a lighter copy and is rejected automatically; candidate 1 scored 0.985.
+
+### Full prompt (stage 8 master attached)
+
+```
+Redraw this graphite portrait as an earlier, visibly unfinished stage of the same academic pencil
+drawing, before any fine detailing. Keep exactly the same person, face proportions, pose, framing,
+T-shirt and the light from the viewer's left; do not move or redraw any feature.
+Simplify, do not just lighten:
+- hair: 4 to 6 large curl masses, each one smooth blended tone with a few broad stroke directions;
+  no individual strands, no flyaway hairs;
+- beard and mustache: soft-edged tonal masses, no individual hairs or stubble dots;
+- skin: smooth blended graphite planes, no pores, no grain, no squiggly or worm-like texture;
+- eyes: shaped with simple tones, iris as one mid-dark value with a small catchlight,
+  no individual eyelashes, no iris pattern;
+- values: about five clearly separate graphite steps (paper, light, half-tone, shadow, dark gray),
+  no pure black;
+- background and shirt: broad even hatching, the soft wall shadow on the right kept.
+It must look clearly less finished than the input, like an academic drawing halfway through.
+No posterization, no flat digital fills, no text, letters, symbols, signature or watermark.
+```
