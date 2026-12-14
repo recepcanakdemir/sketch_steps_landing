@@ -191,3 +191,64 @@ Measured by eye on a 50 px grid at 2× zoom; accuracy is about ±5 px. All value
 3. Check identity against the reference: hair shape, beard outline, face shape.
 4. Check that the light comes from the viewer's left in 6–8.
 5. Add notes to the review checklist above. The human drawing review is still open.
+
+## Candidate review, stages 4–8 (2026-12-14): all five rejected
+
+Five AI-generated pencil candidates (OpenAI image generation) were supplied. None was integrated, and the files are not committed.
+
+Candidates are lettered in the order supplied. The files are on the owner's Desktop:
+
+| | File | sha256 prefix |
+|---|---|---|
+| A | D5E64448-F969-4E2D-AE09-4FEA84AEC19A.png | 0b44d7476e59 |
+| B | E40F1EBF-3A4B-453F-90BB-2792DBDAA6C1.png | e6031b5afbe2 |
+| C | 21FE00FE-417F-4BE3-BE24-C488B699585A.png | 0d6e5fce49c7 |
+| D | EAC3A842-4F9F-42CC-87BC-C731C1752CBE.png | 575b1b1f75c8 |
+| E | D5F59916-5331-458C-83AD-5563DE9226E4.png | c6ad97a76d7d |
+
+### Measured
+
+| | Size | Framing shift vs reference | Face brightness, image left / right | Darkest 1% | Area darker than 80 |
+|---|---|---|---|---|---|
+| A | 1122×1402 | 0.3% / 0.3% | 203 / 145 | 63 | 3.9% |
+| B | 1122×1402 | 0.3% / 0.0% | 232 / 229 | 91 | 0.5% |
+| C | 1122×1402 | 0.0% / 0.3% | 168 / 95 | 33 | 20.7% |
+| D | 1122×1402 | 0.7% / 1.0% | 237 / 236 | 128 | 0.0% |
+| E | 1122×1402 | 0.3% / 0.7% | 163 / 89 | 24 | 27.3% |
+
+**What passes in all five:**
+- **Framing:** within the 1.5% limit.
+- **Stage 3 lines:** eye line, eye corners, nose base, mouth line and ear marks fall on the drawn features in every candidate (see `candidates-stage3-lines-overlay.png`).
+- **Mirroring:** the moles are on the image-left cheek, as in the mirrored reference.
+- **Light:** the shaded candidates (A, C, E) are lit from the viewer's left.
+
+### Findings
+
+1. **Resolution: all fail.** Every candidate is 1122×1402, below the 1600 px minimum.
+2. **Artifact: A, C and E fail.** A letter-like glyph pattern sits on the lower lip of all three (visible at 3× in `candidates-eyes-lips-detail.png`). The spec allows no text, and the pattern also reads as a defect.
+3. **Texture: A, C and E.** The skin in A, C and E has a swirled, painterly noise texture rather than graphite strokes, which reads as a filter over the photo. This is acceptable only if it isn't visible at article size. Prefer visible pencil hatching.
+4. **Identity: B and D drift.**
+   - Eyes: light irises, rounder eyes, and in D larger, open lids. The reference has dark, heavy-lidded eyes.
+   - Hair: tighter, defined ringlets, lifted off the forehead with no fringe. The reference's hair is looser and falls onto the forehead.
+   - The beard shape and the face are otherwise consistent.
+5. **Missing stages.** None of the five is a stage 4 (features only: no hair, beard or contour). None is a stage 6 (one flat shadow tone).
+6. **Too detailed for their stage.** B and D are line drawings with stubble texture, single curls, iris detail and moles, which is too much for stage 5 ("line only, no texture"). A is already a fully textured portrait, which is too much for stage 7.
+7. **Too similar.**
+   - B and D are near-duplicates; they differ mainly in line weight.
+   - C and E are near-duplicates; E is darker and copies the photo's wall-shadow shape.
+   - With A, three of the five candidates are finished portraits.
+8. **Progression.** The values jump from line-only (B, D: nothing darker than 80) straight to full renderings (A, C, E). There is no flat-tone step or midtone step, which is the part that teaches shading.
+
+### Verdict per stage
+
+| Stage | Candidate | Result | Action |
+|---|---|---|---|
+| 4 Features | none | **Fail: missing** | Generate |
+| 5 Hair and contours | D (closest), B | **Fail** | Regenerate. Use D as the starting point, but: no stubble texture (beard as an outline only), hair as 4–6 outlined masses with the forehead fringe from the reference, dark heavy-lidded eyes drawn as outlines, iris not detailed |
+| 6 Base shadows | none | **Fail: missing** | Generate from the new stage 5: one flat light tone on the image-right side of the face, eye sockets, under the nose, under the lip, under the chin and on the shadow side of the hair. Hair and beard get one flat mid tone. No texture. |
+| 7 Refined shading | A (closest) | **Fail** | Regenerate from stage 6: 4–5 values, no black, no pore or single-hair texture, hair as value groups. Fix the lip artifact. |
+| 8 Finished portrait | **C (best)**, E | **Fail as delivered** | Keep C as the target look. Regenerate or repair it at 1600 px or more without the lip artifact, and with a soft or no wall shadow (C's is acceptable, E's photo blob is not). E is rejected as a duplicate. |
+
+### Recommended generation order
+
+Generate each stage from the previous stage, not from the reference: 4 → 5 → 6 → 7 → 8. Each step only adds. Ask for 1600×2000 output, or 1280×1600 at minimum. State "no text, letters or symbols anywhere" in every prompt, and check the lips at full size before delivery.
