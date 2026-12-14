@@ -18,35 +18,80 @@
 | Not covered | Full pencil rendering of every feature. That is linked instead: face article (9 stages), eye article. |
 | Slug | `how-to-draw-a-self-portrait`. This targets the larger query; "From a Photo" is in the title. |
 
-## Illustrations
+## Illustrations (revision 2, after the owner's artwork review on 2026-12-14)
 
-All of them are computed by `scripts/self-portrait-diagrams.py` from the head model in `scripts/loomis-diagrams.py`, which the owner approved on 2026-12-02. The Loomis script is imported, not changed, and its frozen outputs are untouched. No image generator, photo, tracing or third-party reference was used, and no reference photo of a person is published.
+All diagrams now come from **one 3D portrait bust**, `scripts/portrait_head.py`, rendered by `scripts/self-portrait-diagrams.py`.
+- **Landmarks.** The bust is built on the Loomis landmarks: ball = unit sphere, brow line 0, eye line -1/6, bottom of the nose -2/3, chin -4/3, ears from the brow line to the nose line.
+- **Anatomy.** It models a cranium, brow ridge, cheekbones, face mass, masseter, jaw, chin, nose (bridge, tip, wings), lips, eye openings with eyeballs, ears, hair, neck, trapezius, shoulders and a crew-neck shirt.
+- **What is computed.** Ray marching gives outlines and overlaps, hidden lines, the form shadow (from the surface normals) and the cast shadows (by tracing toward the light). Feature lines are 3D curves on the surface, hidden where the model covers them.
+- **Loomis overlays.** The ball, side plane and guidelines come from the Loomis script's own functions with the same projection, so they line up. The Loomis script is imported, not changed: all 19 frozen outputs match `frozen.sha256`.
+- **Sources.** No image generator, photo, tracing or third-party reference was used.
+- **What the images are.** They are diagrams of a computed model. They are not drawings of a real person and not pencil renderings, and the article does not present them as either.
 
 | # | File | Shows | How it is made |
 |---|---|---|---|
-| Hero | `how-to-draw-a-self-portrait-from-a-photo-hero.png` (2400×1260) | Three stages on one three-quarter head | Model, turn 30°, tilt 4° |
+| Hero | `how-to-draw-a-self-portrait-from-a-photo-hero.png` (2400×1260) | 1. Build the head, 2. Place the features, 3. Map the shadows, on one bust | Bust, turn 30°, tilt 4° (orthographic) |
 | Social | `how-to-draw-a-self-portrait-og.png` (1200×630) | Hero, scaled down | |
-| SP1 | `self-portrait-photo-setup-window-light-camera-distance.png` | Top-down photo setup | Schematic plan |
-| SP2 | `self-portrait-mistake-arms-length-selfie-distortion.png` | Arm's-length selfie vs. about 5 ft | **Computed perspective** (pinhole camera), both heads scaled to the same height. Assumption: ball radius R = 8.5 cm, so arm's length is d = 5 R and 5 ft is d = 19 R. |
-| SP3 | `self-portrait-mistake-camera-below-eye-level.png` | Camera below vs. at eye level | Orthographic tilt of 18°, standing in for a low camera |
-| SP4 | `self-portrait-find-head-angle-center-line-brow-line.png` | Center/brow lines; ball inside the hair | Model |
-| SP5 | `self-portrait-face-proportions-check-front-view.png` | Halfway, five eyes, nose, mouth, ear | Model plus feature guidelines (see below) |
-| SP6 | `self-portrait-block-in-hair-neck-shoulders.png` | Hair mass, neck, shoulder lines | Model plus hair, neck and shoulders |
-| SP7 | `self-portrait-shadow-shapes-light-and-shadow.png` | Light, shadow, cast shadows | Hair shadow computed from surface normals. Face shadow shapes **by eye** on the model. |
-| SP8 | `self-portrait-mistake-eyes-too-high.png` | Eyes too high vs. halfway | Model; the mistake squashes the cranium |
+| SP1 | `self-portrait-photo-setup-window-light-camera-distance.png` | Top-down photo setup | Schematic plan (unchanged) |
+| SP2 | `self-portrait-mistake-arms-length-selfie-distortion.png` | Arm's-length selfie vs. about 5 ft | **Computed perspective** (pinhole camera), both heads scaled to the same height. Assumption: R = 8.5 cm, so arm's length is d = 5 R and 5 ft is d = 19 R. |
+| SP3 | `self-portrait-mistake-camera-below-eye-level.png` | Camera low and close vs. at eye level | **Now a computed perspective**, replacing the earlier orthographic tilt. Mistake: camera 24° below the head, d = 6 R. Fix: eye level, d = 19 R. |
+| SP4 | `self-portrait-find-head-angle-center-line-brow-line.png` | Center/brow lines on the surface; ball inside the hair | Bust; center line traced on the face (it follows the nose and lips) |
+| SP5 | `self-portrait-face-proportions-check-front-view.png` | Halfway, five eyes, nose, mouth, ear | Bust, front view. Marks use measured bust landmarks (see below). |
+| SP6 | `self-portrait-block-in-hair-neck-shoulders.png` | Hair mass, neck, neckline, shoulders | Bust; the red lines are the edges of the hair and body |
+| SP7 | `self-portrait-shadow-shapes-light-and-shadow.png` | Light, shadow, cast shadows | **Computed** form and cast shadows, replacing the earlier shapes placed by eye. Specks smaller than about 12 px removed. |
+| SP8 | `self-portrait-mistake-eyes-too-high.png` | Eyes too high vs. halfway | Bust; the mistake squashes everything above the brow to 62% |
 | Overview | `how-to-draw-a-self-portrait-from-a-photo-overview.png` (2400×3000) | Six numbered panels | SP1, SP2, SP4–SP7, scaled down only |
 
-**Feature guidelines used in the model** (stated as approximate in the text):
-- the eye line is halfway between the top of the skull and the chin;
-- the face is five eye-widths across at the eye line;
-- the nose wings sit below the inner eye corners;
-- the mouth corners sit below the pupils;
-- the ears run from the brow line to the nose line.
+**Landmarks measured on the bust:**
+- inner eye corners at x = ±0.15 and outer corners at ±0.44;
+- nose wings out to ±0.17;
+- mouth corners at ±0.29, with the pupils at ±0.30;
+- top of the skull at 1.02 and chin at -1.34, so the eye line at -0.165 is halfway;
+- ears from about 0.0 to -0.68.
 
-**Hair and neck:**
-- Hair: short hair on the cranium, grown by 0.08 R, with the hairline at the Loomis hairline. It is a design choice, kept gender-neutral and simple.
-- Neck: `neck_silhouette` from the Loomis script.
-- Shoulders: by eye.
+**By eye** (average adult anatomy, not measured from people):
+- the sizes of the cheekbones, jaw, lips, ears, neck and shoulders;
+- the hair (short, side-parted, thin at the hairline and fuller on top) and the flow of the hair strokes.
+
+**Before/after comparisons** of the hero, SP3, SP4, SP5, SP6 and SP7 were sent to the owner (not committed).
+
+## Still missing: real reference and pencil stages (blocker for the requested 8-stage demonstration)
+
+The owner asked for a sequence on one rights-cleared reference photo: photo → Loomis construction → proportions → features → hair and contours → initial shading → refined shading → finished pencil portrait. A search of the repo on 2026-12-14 found nothing usable:
+
+| Candidate | Why it can't be used |
+|---|---|
+| `public/images/v2/demo/portrait-photo.webp` + `portrait-step-1…9.jpg` (homepage demo) | Photo origin and rights not recorded. Steps are 292×394 px, too small. It is an arm's-length selfie, which contradicts step 1 of the article. Already used on the homepage and in the face article. |
+| `assets/blog-source/2026-11-ja-v2/` face set | No reference photo; source photo and rights unconfirmed (its README says so). 615×811 px. Reserved for the Japanese articles. |
+| `public/images/drawing_effects/original_photo.jpeg`, `public/images/tutorialexample/` | No provenance. Not a step sequence, or too small (309×384). |
+
+**Missing artwork:**
+1. One reference photo of a consenting adult, with a written release for web publication. Take it the way the article says: about 5 ft away, camera at eye level, window light from one side, plain wall, three-quarter view, neutral expression. Full resolution.
+2. Eight stages of one drawing from that photo, each at least 1600 px on the long side, with the same framing in every stage.
+
+**Recommended route:** a team member photographs themselves (or a consenting colleague) following step 1, and someone on the team draws the eight stages by hand, scanning or photographing each stage under the same light. This is the only route that honestly shows "refined shading" and a "finished pencil portrait".
+
+**Alternative:** Sketch Steps output (Realistic Paper Portrait) from the same photo. The owner would need to confirm:
+- an export of at least 1600 px;
+- how the app's 9 steps map to the 8 requested stages;
+- that the article labels the stages as generated by the app, not drawn by hand. The face article sets the precedent for this.
+
+Until one of these exists, the computed diagrams stay. The article does not claim a finished pencil portrait.
+
+## Visual quality checklist (each revision)
+
+- [x] One bust and one identity across every head image (same model, same hair, same features).
+- [x] Features land on the stated guidelines (measured above).
+- [x] No line runs through a surface that hides it (hidden-line test against the depth buffer).
+- [x] The far eye and far cheek sit behind the nose bridge and cheekbone in 3/4 view.
+- [x] Ears sit between the brow and nose lines and are hidden at arm's length (SP2, computed).
+- [x] The hairline is thin at the skin, with volume on top. The hair is not a uniform shell.
+- [x] Shadows are computed, and the cast shadows fall under the nose, lip and jaw.
+- [x] Perspective claims match the render. SP3's "chin looks larger" now holds, because the camera is closer and lower.
+- [x] Labels don't cross the drawing's key lines, and no label overlaps another.
+- [x] Labels are legible at 375 px. Checked in the local build; hero stage labels are the smallest.
+- [x] Loomis frozen outputs unchanged.
+- [ ] Review by someone who draws (not done; see below).
 
 ## Checks done (automated or by Claude Code)
 
@@ -71,12 +116,11 @@ All of them are computed by `scripts/self-portrait-diagrams.py` from the head mo
 
 ## Open: needs a person (do not tick on their behalf)
 
-- [ ] **Drawing-accuracy review** of SP1–SP8 and the text by someone who draws. Points to look at:
-  - SP7 face shadow shapes are by eye;
-  - the hair shape;
-  - SP3 uses a tilt to stand in for a lower camera;
+- [ ] **Drawing-accuracy review** of the revised SP1–SP8, the hero and the text by someone who draws. Points to look at:
+  - the bust's anatomy (by eye between the Loomis landmarks);
+  - the hair shape and strokes;
   - the feature guidelines.
-- [ ] **Owner approval of the visual style.** It extends the frozen Loomis style with hair, a neck and gray value fills.
+- [ ] **Owner approval of the revised artwork** (revision 2: 3D bust, computed shadows and perspective).
 - [ ] **Materials line:** "paper, a pencil and an eraser" is deliberately generic, because no team drawing was made for this article (standards §2).
 - [ ] **AI disclosure:** owner decision (standards §2).
 - [ ] **publishedAt:** set to 2026-12-14. If the merge happens on a later UTC day, change it to that day before merging.

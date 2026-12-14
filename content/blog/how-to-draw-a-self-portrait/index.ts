@@ -10,10 +10,12 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * Data pack: TRENDS-DATA-PACK-US-2026-12.md (owner's research folder).
  * Brief and review notes: docs/editorial/how-to-draw-a-self-portrait/.
  *
- * Images: diagrams computed by scripts/self-portrait-diagrams.py from the
- * Loomis head model in scripts/loomis-diagrams.py (no image generator, photo
- * or tracing). The camera-distance diagram uses a computed perspective
- * projection. No reference photo of a person is used or published.
+ * Images: diagrams computed by scripts/self-portrait-diagrams.py from one 3D
+ * portrait bust (scripts/portrait_head.py) built on the Loomis landmarks of
+ * scripts/loomis-diagrams.py: outlines, hidden lines, form and cast shadows
+ * and both camera comparisons are computed (no image generator, photo or
+ * tracing). They are diagrams of a model, not pencil drawings of a person.
+ * No reference photo of a person is used or published.
  *
  * Scheduled for 2026-12-14. publishedAt = UTC date of the production deploy:
  * if the merge happens on a later day, update it to that day.
@@ -33,7 +35,7 @@ const images = {
     "how-to-draw-a-self-portrait-from-a-photo-hero",
     2400,
     1260,
-    "Three stages of a self portrait on the same three-quarter head: a red center line and brow line on the face, then a red cranium ball and side plane fitted inside the hair, then the face with its shadow side and cast shadows shaded gray",
+    "Three stages on the same three-quarter head and shoulders: a red cranium ball, side plane, center line and brow line over a faint outline; then the head drawn in lines with the eyes, nose, mouth, ears and hair placed; then the same drawing with the shadow side and the cast shadows under the nose, lip and jaw shaded gray",
   ),
   setup: png(
     "self-portrait-photo-setup-window-light-camera-distance",
@@ -51,31 +53,31 @@ const images = {
     "self-portrait-mistake-camera-below-eye-level",
     2000,
     1300,
-    "The same three-quarter head photographed from two heights. Marked as a mistake, a camera below eye level: the red brow and nose lines arch upward and the chin looks large. Marked as the fix, a camera at eye level: the brow and nose lines run straight across",
+    "The same three-quarter head from two camera positions, computed with a real camera perspective. Marked as a mistake, a camera below eye level and close: the underside of the jaw shows, the chin looks large and the red brow and nose lines arch upward. Marked as the fix, a camera at eye level: the brow and nose lines run straight across",
   ),
   angle: png(
     "self-portrait-find-head-angle-center-line-brow-line",
     2000,
     1300,
-    "Two copies of a three-quarter head with short hair. On the left, the center line runs in red from the top of the head down the nose to the chin, and the brow line runs in red through both eyebrows. On the right, a red cranium ball sits inside the hair outline, with the oval side plane in red in front of the ear",
+    "Two copies of a three-quarter head with short hair. On the left, the center line runs in red from the hairline down the bridge of the nose and through the lips to the chin, and the brow line runs in red along the eyebrows. On the right, over a light gray head, a red cranium ball sits inside the hair outline, with the oval side plane in red in front of the ear",
   ),
   proportions: png(
     "self-portrait-face-proportions-check-front-view",
     1600,
     2000,
-    "Front view of a face with proportion checks: brackets show the eye line halfway between the top of the skull, drawn dashed inside the hair, and the chin; the eye line is divided into five equal eye-widths; dashed lines drop from the inner eye corners to the sides of the nose and from the pupils to the corners of the mouth; dashed lines show the ear between the brow line and the bottom of the nose",
+    "Front view of a face with proportion checks: brackets show the eye line halfway between the top of the skull, drawn dashed inside the hair, and the chin; the eye line is divided into five equal eye-widths; dashed lines drop from the inner eye corners to the sides of the nose and from the pupils to the corners of the mouth; dashed lines show the ear between the brow line and the bottom of the nose. Labels: Ear, Nose, Mouth",
   ),
   blockIn: png(
     "self-portrait-block-in-hair-neck-shoulders",
     1600,
     2000,
-    "A three-quarter head over light gray construction lines, with the hair mass, the neck and the shoulder lines blocked in in red: the hair as one shape around the skull with the hairline across the forehead, two neck lines from under the jaw and behind the ear, and shoulder lines sloping down from the neck",
+    "A three-quarter head and shoulders over light gray construction lines, with the hair mass, the neck and the shoulders blocked in in red: the hair as one shape around the skull with the hairline across the forehead, two neck lines from under the jaw and behind the ear, the neckline of the shirt and the shoulder lines sloping down from the neck",
   ),
   shadows: png(
     "self-portrait-shadow-shapes-light-and-shadow",
     1600,
     2000,
-    "A three-quarter head lit from the viewer's left. The side of the head and the cheek on the right, the eye socket on that side and part of the hair are shaded light gray as the shadow; the cast shadows under the nose, under the lower lip and under the jaw on the neck are a darker gray",
+    "A three-quarter head and shoulders lit from the viewer's left. The side of the face and the cheek on the right, the side of the nose, part of the hair and the far side of the neck are shaded light gray as the shadow; the cast shadows under the nose, under the lower lip and under the jaw on the neck are a darker gray",
   ),
   eyesHigh: png(
     "self-portrait-mistake-eyes-too-high",
@@ -93,7 +95,7 @@ const images = {
     "how-to-draw-a-self-portrait-og",
     1200,
     630,
-    "How to draw a self portrait from a photo: find the angle, build the head, map the shadows",
+    "How to draw a self portrait from a photo: build the head, place the features, map the shadows",
   ),
 };
 
@@ -161,7 +163,7 @@ const article: Article = {
           type: "image",
           image: images.height,
           caption:
-            "A camera below eye level (left) bends the brow and nose lines upward. At eye level (right) they run straight across the face.",
+            "Computed with a real camera perspective: a camera held low and close (left) shows the underside of the jaw and bends the brow and nose lines upward. At eye level (right) they run straight across the face.",
         },
         { type: "heading", level: 3, text: "Use window light from one side" },
         {
@@ -257,7 +259,7 @@ const article: Article = {
           type: "image",
           image: images.shadows,
           caption:
-            "Light from the left: the shadow side (light gray) and the darker cast shadows under the nose, the lower lip and the jaw.",
+            "Light from the left, with the shadows computed on a 3D model: the shadow side (light gray) and the darker cast shadows under the nose, the lower lip and the jaw.",
         },
 
         { type: "heading", level: 2, text: "Step 7: Refine the features and build up the tones" },
