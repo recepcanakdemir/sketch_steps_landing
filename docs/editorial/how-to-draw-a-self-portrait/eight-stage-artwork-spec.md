@@ -560,3 +560,33 @@ No posterization, no flat digital fills, no text, letters, symbols, signature or
 ### QA correction (my error, fixed)
 
 The candidate-1 "copy guard" (broad-value correlation above 0.95) was wrong. A good stage 7 keeps the same shadow shapes, so its broad correlation also stays near 0.98: candidate 2 scored 0.984 and would have been rejected for the wrong reason. It is replaced by the hair detail-band correlation (above 0.30 = copy), which separates the two candidates (0.413 vs 0.125). Broad correlation is now only a lower bound (≥ 0.80, shadow shapes kept).
+
+## Stage 7 candidate 3 (2026-12-14): FAIL, artificial texture remains
+
+- **File:** `candidates/stage-7-candidate-3.png`, sha256 `58f51ebc04329774…`, 1122×1402.
+- **Not upscaled.**
+- **Stage 8:** still frozen (`3c437faf…`).
+
+| Check | Result |
+|---|---|
+| Framing / stage 3 | PASS. Shift is 0.25% / 0.25% against the reference and 0.25% against stage 8. Geometry is unchanged. |
+| Identity | PASS |
+| Light | PASS. The face is 189 on the image left and 127 on the right; the wall shadow is on the right. |
+| Hair masses with a curly silhouette | PASS. About 5–6 masses with curly edges restored; silhouette IoU with stage 8 is 0.91. |
+| Beard and mustache as tonal masses | PASS |
+| Eyes simplified | PASS |
+| Values | PASS. 4 plateaus; darkest 1% is 74. |
+| Copy guard | PASS. Hair-detail correlation is 0.052. |
+| Visible hatching that follows the forms | Improved. Stroke-direction coherence went up from 0.21–0.41 (candidate 2) to 0.32–0.59. Diagonal hatching is visible on the forehead, cheeks, neck and wall. |
+| Texture ratio | **FAIL: 0.728**; the limit is 0.70 or less. |
+| Artificial texture | **FAIL.** At 100%, and clearly at 3×, a dense pattern of small curly, glyph-like marks sits under the hatching on the forehead, cheeks, beard, neck and T-shirt (`stage7-cand3-forehead-texture-3x.png`). This is the vermiculated texture the owner said to reject. |
+
+### Diagnosis
+
+The squiggle pattern has appeared in every candidate from this generator, and it is also faintly present in the frozen stage 8. It is very likely the generator's own texture at this output size, not something the prompt asked for, so more prompt wording is unlikely to remove it.
+
+### Options (owner decision)
+
+1. **Try a different image tool** for the stage 7 edit, or ask the current one for "clean, smooth paper; strokes only; no background texture or noise". This keeps everything generated.
+2. **Controlled clean-up of candidate 3:** an edge- and orientation-preserving smoothing that removes the small isotropic squiggles while keeping directional hatching. The method would be documented in the manifest like the upscale. It is a deterministic filter, not a redraw. It would also need to be checked so it doesn't erase real strokes, and stage 8's faint texture would stay as frozen.
+3. **Accept slightly more texture in stage 7.** Not recommended: it is the explicit rejection criterion.
