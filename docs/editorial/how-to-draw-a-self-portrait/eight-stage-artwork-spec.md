@@ -639,3 +639,16 @@ All the numbers pass: tone, light, geometry and framing are preserved.
   1. A different image model or tool for the stage 7 edit.
   2. A person draws stage 7 (and 6–4) over a print of stage 8. This is the most authentic route, and those stages would then be labeled as human-drawn.
   3. Accept that the sequence shows fewer stages, for example reference → 2 → 3 → 8, and leave the intermediate stages out.
+
+## Final decision (owner, 2026-12-14): four-image sequence "From Photo to Finished Portrait"
+
+The stage 7 experiments are stopped; stages 4–7 are not produced and not published. The article shows four images and never says "eight stages":
+
+| # | Published file (1600×2000 JPEG) | Source | Origin |
+|---|---|---|---|
+| 1 | `self-portrait-sequence-1-ai-reference-portrait.jpg` | `stage-1-reference-1600x2000.png` | AI-generated fictional adult, mirrored; controlled LANCZOS upscale from 1122×1402 (×1.42602 / ×1.42653), `upscale.1` in the manifest |
+| 2 | `self-portrait-sequence-2-loomis-construction.jpg` | `scripts/self-portrait-stages.py` | computed at 1600×2000 from the landmarks (measured at 1122×1402, `landmarks_size`, scaled per axis) |
+| 3 | `self-portrait-sequence-3-face-proportions.jpg` | same | computed, same landmarks |
+| 4 | `self-portrait-sequence-4-finished-graphite-portrait.jpg` | frozen stage 8 master (`3c437faf…`, unchanged) | AI-generated, owner-approved |
+
+Checks: framing shift finished vs reference 0.0 / 0.3% of the width; fit R = 449.4 px (= 315 × 1.426, same as before); stage 3 red lines laid over the finished portrait land on the eye corners, nose, mouth and ears (`review/sequence-3-over-finished.png`); both portrait images are lit from the viewer's left (face left/right mean 143/73 reference, 177/113 finished).

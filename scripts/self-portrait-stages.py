@@ -1,4 +1,7 @@
-"""Build the eight-stage demonstration for "How to Draw a Self Portrait From a Photo".
+"""Build the four-image sequence "From Photo to Finished Portrait" for "How to Draw a Self Portrait
+From a Photo": the AI reference (stage 1), the computed construction (2) and proportions (3), and
+the approved finished portrait (manifest stage 8, published as image 4). Stages 4-7 were not
+produced (all candidates rejected) and are not published.
 
     python3 scripts/self-portrait-stages.py            # validate, fit, render, publish
     python3 scripts/self-portrait-stages.py --check    # validate and fit only (writes nothing to public/)
@@ -11,6 +14,8 @@ files and records the landmarks measured on the reference:
     {
       "origin": "AI-generated illustration (tool, date); fictional adult; not a photograph",
       "stages": {"1": "stage-1-reference.png", "4": "...", "5": "...", "6": "...", "7": "...", "8": "..."},
+      "landmarks_size": [w, h],    # size of the image the landmarks were measured on; they are
+                                   # scaled to the reference used (e.g. after a declared upscale)
       "landmarks": {               # pixel coordinates on the reference (stage 1)
         "pupils": [[x, y], [x, y]],
         "inner_eye_corners": [[x, y], [x, y]],
@@ -36,15 +41,15 @@ measured, since a beard or a longer lower third would otherwise inflate the ball
 reference, so where the reference differs from the averages, the drawing follows the reference.
 
 Checks (the script stops with a message if one fails):
-- every supplied stage exists, is at least 1600 px on its long side and all stages have the
-  same size (nothing is ever upscaled);
+- every supplied stage exists, is at least 1600 px on its long side and has the reference's
+  aspect (any upscale is done beforehand, declared in the manifest's "upscale" record);
 - framing: each stage is compared with the reference (phase correlation of edge maps); a shift
   of more than 1.5% of the width is reported as a framing change;
 - fit: the measured eye line, nose base and (if given) skull top are compared with the Loomis
   positions; deviations are listed in the fit report (they are allowed: the reference wins).
 
 Outputs (public/blog/how-to-draw-a-self-portrait/):
-  self-portrait-stage-1-ai-reference-portrait.jpg ... self-portrait-stage-8-finished-pencil-portrait.jpg
+  self-portrait-sequence-1-ai-reference-portrait.jpg ... self-portrait-sequence-4-finished-graphite-portrait.jpg
   and, in the source folder's review/ subfolder (not published): the construction drawn over the
   reference, and fit-report.txt.
 """
@@ -73,15 +78,14 @@ GRAPHITE = (92, 92, 92)
 GRAPHITE_LIGHT = (165, 165, 165)
 CRIMSON = L.CRIMSON
 
+# Published sequence (owner decision 2026-12-14): four images, "From Photo to Finished Portrait".
+# Stages 4-7 were not produced (every candidate was rejected), so the files are numbered 1-4 and
+# never described as eight stages. Key = manifest stage, value = published file name.
 NAMES = {
-    1: "self-portrait-stage-1-ai-reference-portrait",
-    2: "self-portrait-stage-2-loomis-construction",
-    3: "self-portrait-stage-3-proportions",
-    4: "self-portrait-stage-4-features",
-    5: "self-portrait-stage-5-hair-and-contours",
-    6: "self-portrait-stage-6-base-shadows",
-    7: "self-portrait-stage-7-refined-shading",
-    8: "self-portrait-stage-8-finished-pencil-portrait",
+    1: "self-portrait-sequence-1-ai-reference-portrait",
+    2: "self-portrait-sequence-2-loomis-construction",
+    3: "self-portrait-sequence-3-face-proportions",
+    8: "self-portrait-sequence-4-finished-graphite-portrait",
 }
 
 
@@ -137,8 +141,27 @@ def shift_between(a, b):
 
 
 # ------------------------------------------------------------------ fit
+def scale_landmarks(lm, sx, sy):
+    out = {}
+    for k, v in lm.items():
+        if k in ("turn", "tilt"):
+            out[k] = v
+        elif k.endswith("_y"):
+            out[k] = v * sy
+        elif k == "chin_half_width":
+            out[k] = v * sx
+        else:  # lists of (x, y) points
+            out[k] = [(x * sx, y * sy) for x, y in v]
+    return out
+
+
 class Fit:
-    def __init__(self, lm, size):
+    def __init__(self, lm, size, lm_size=None):
+        # Landmarks are measured on the original reference (lm_size); scale them to the image size.
+        lm_size = lm_size or size
+        sx, sy = size[0] / lm_size[0], size[1] / lm_size[1]
+        self.u = sx
+        lm = scale_landmarks(lm, sx, sy)
         self.lm, self.size = lm, size
         (x1, y1), (x2, y2) = lm["pupils"]
         self.roll = degrees(atan2(y2 - y1, x2 - x1))
@@ -186,6 +209,7 @@ def construction(fit: Fit, size, paper, stage):
     """Stage 2: ball, side planes, center line, hairline/brow/nose/chin guides, jaw. Stage 3 adds
     the proportion marks measured on the reference."""
     w, h = size
+    u = fit.u  # pixel offsets below were set on the 1122 px reference; stroke widths scale in Canvas
     cv = L.Canvas(w, h)
     cv.img.paste(paper, (0, 0, cv.img.width, cv.img.height))
     p = L.Panel(cv, fit.cx, fit.cy, fit.r, fit.view)
@@ -223,14 +247,14 @@ def construction(fit: Fit, size, paper, stage):
         xs = sorted([lm["outer_eye_corners"][0][0], lm["inner_eye_corners"][0][0],
                      lm["inner_eye_corners"][1][0], lm["outer_eye_corners"][1][0]])
         for x in xs:
-            cv.poly([(x * SS, (eye_y - 22) * SS), (x * SS, (eye_y + 22) * SS)], CRIMSON, 5)
+            cv.poly([(x * SS, (eye_y - 22 * u) * SS), (x * SS, (eye_y + 22 * u) * SS)], CRIMSON, 5)
         hline(lm["nose_base_y"], fit.x(-0.4), fit.x(0.4))
         my = (lm["mouth_corners"][0][1] + lm["mouth_corners"][1][1]) / 2
         hline(my, fit.x(-0.45), fit.x(0.45))
         for (ix, _), (wx, wy) in zip(sorted(lm["inner_eye_corners"]), sorted(lm["nose_wings"])):
-            cv.dashed([(ix * SS, (eye_y + 10) * SS), (wx * SS, wy * SS)], CRIMSON, 3)
+            cv.dashed([(ix * SS, (eye_y + 10 * u) * SS), (wx * SS, wy * SS)], CRIMSON, 3)
         for (px_, _), (mx, my_) in zip(sorted(lm["pupils"]), sorted(lm["mouth_corners"])):
-            cv.dashed([(px_ * SS, (eye_y + 30) * SS), (mx * SS, my_ * SS)], CRIMSON, 3)
+            cv.dashed([(px_ * SS, (eye_y + 30 * u) * SS), (mx * SS, my_ * SS)], CRIMSON, 3)
         if "ear_top_y" in lm:
             for y in (lm["ear_top_y"], lm["ear_bottom_y"]):
                 hline(y, fit.x(0.85), fit.x(1.15), 3)
@@ -238,7 +262,7 @@ def construction(fit: Fit, size, paper, stage):
         if "skull_top_y" in lm:
             bx = fit.x(-1.25)
             for a, b in ((lm["skull_top_y"], eye_y), (eye_y, lm["chin_y"])):
-                cv.poly([((bx + 22) * SS, (a + 6) * SS), (bx * SS, (a + 6) * SS), (bx * SS, (b - 6) * SS), ((bx + 22) * SS, (b - 6) * SS)], CRIMSON, 5)
+                cv.poly([((bx + 22 * u) * SS, (a + 6 * u) * SS), (bx * SS, (a + 6 * u) * SS), (bx * SS, (b - 6 * u) * SS), ((bx + 22 * u) * SS, (b - 6 * u) * SS)], CRIMSON, 5)
     return cv.img.resize(size, Image.LANCZOS)
 
 
@@ -287,7 +311,7 @@ def main(argv):
         dx, dy, peak = shift_between(ref, imgs[k][1].resize(ref.size, Image.LANCZOS))
         worst = max(worst, abs(dx), abs(dy))
         report.append(f"framing vs reference, stage {k}: dx {dx:+.3f} dy {dy:+.3f} (of width), peak {peak:.3f}")
-    fit = Fit(man["landmarks"], ref.size)
+    fit = Fit(man["landmarks"], ref.size, man.get("landmarks_size"))
     report += fit.report()
     review = src / "review"  # never under public/
     review.mkdir(parents=True, exist_ok=True)
@@ -307,10 +331,10 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     stages = {k: im for k, (_, im) in imgs.items()}
     stages[2], stages[3] = s2, s3
-    missing = [k for k in range(1, 9) if k not in stages]
+    missing = [k for k in NAMES if k not in stages]
     if missing:
         fail(f"stages {missing} are missing")
-    for k in range(1, 9):
+    for k in NAMES:
         size = publish(stages[k], out / f"{NAMES[k]}.jpg")
         print(f"stage {k}: {NAMES[k]}.jpg {size[0]}x{size[1]}")
 

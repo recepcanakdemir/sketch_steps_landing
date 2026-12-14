@@ -1,7 +1,7 @@
 {
   "origin": "AI-generated illustration (OpenAI image generation, 2026-12-14); fictional adult; mirrored horizontally on 2026-12-14 so the light comes from the viewer's left; not a photograph, not human artwork, not Sketch Steps output",
   "stages": {
-    "1": "stage-1-reference.png",
+    "1": "stage-1-reference-1600x2000.png",
     "8": "stage-8-finished-portrait.png"
   },
   "landmarks": {
@@ -92,6 +92,19 @@
       "approved_by": "owner, 2026-12-14",
       "edits": "irises darkened (gamma 1.35 on values <= 175 inside feathered iris discs cut at the upper lid; catchlights kept)",
       "note": "stages 7-4 derived from this file inherit the upscale; detail is interpolated, never described as added drawing detail"
+    },
+    "1": {
+      "from": "1122x1402",
+      "to": "1600x2000",
+      "scale_x": 1.42602,
+      "scale_y": 1.42653,
+      "source": "stage-1-reference.png",
+      "source_sha256": "f7979bc6c275a3f82694b0c23d6243a76d44757aaf79c9841e8a7fb621e5c26d",
+      "output_sha256": "86b6cbea5bc82faad72e7e5abc9ce3a81e318ad71df289407d418fe818a34881",
+      "method": "Pillow Image.LANCZOS, single pass, no sharpening, no denoising, no generative upscaler",
+      "script": "scripts/self-portrait-stage-upscale.py",
+      "approved_by": "owner, 2026-12-14",
+      "note": "interpolated pixels only; never described as added detail. Landmarks stay in 1122x1402 coordinates (landmarks_size) and are scaled by the stage script."
     }
   },
   "stage_7": {
@@ -115,5 +128,18 @@
     ],
     "rejected_variant": "candidates/stage-7-candidate-3-clean-moderate.png (sigma 4.0, attenuation 0.6): smears beard and hair into an airbrushed look",
     "note": "an upscaled file was produced before the final 100% check and deleted after it; nothing from this experiment is used"
+  },
+  "landmarks_size": [
+    1122,
+    1402
+  ],
+  "sequence": {
+    "decision": "owner, 2026-12-14: publish four images, 'From Photo to Finished Portrait'; stages 4-7 not produced (all candidates rejected); never described as eight stages",
+    "published": {
+      "1": "AI-generated fictional reference portrait (mirrored)",
+      "2": "computed Loomis construction fitted to the reference",
+      "3": "computed proportion checks measured on the reference",
+      "8": "approved AI-generated finished graphite-style portrait, shown as image 4"
+    }
   }
 }

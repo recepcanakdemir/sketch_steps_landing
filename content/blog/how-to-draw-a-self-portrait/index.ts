@@ -15,7 +15,16 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * scripts/loomis-diagrams.py: outlines, hidden lines, form and cast shadows
  * and both camera comparisons are computed (no image generator, photo or
  * tracing). They are diagrams of a model, not pencil drawings of a person.
- * No reference photo of a person is used or published.
+ * No photo of a real person is used or published.
+ *
+ * "From Photo to Finished Portrait" (four images, scripts/self-portrait-stages.py,
+ * provenance in assets/blog-source/2026-12-self-portrait-stages/manifest.json):
+ * 1 an AI-generated reference portrait of a fictional adult (OpenAI image
+ * generation, 2026-12-14, mirrored, LANCZOS upscale 1122x1402 -> 1600x2000);
+ * 2-3 the Loomis construction and proportion checks computed from landmarks
+ * measured on it; 4 the owner-approved AI-generated finished graphite-style
+ * portrait. Not human artwork and not Sketch Steps app output. The planned
+ * intermediate stages were rejected and are not published.
  *
  * Scheduled for 2026-12-14. publishedAt = UTC date of the production deploy:
  * if the merge happens on a later day, update it to that day.
@@ -30,7 +39,31 @@ const png = (name: string, width: number, height: number, alt: string): BlogImag
   height,
 });
 
+const jpg = (name: string, alt: string): BlogImage => ({
+  src: `${DIR}/${name}.jpg`,
+  alt,
+  width: 1600,
+  height: 2000,
+});
+
 const images = {
+  seqReference: jpg(
+    "self-portrait-sequence-1-ai-reference-portrait",
+    "AI-generated reference portrait of a fictional young man with short curly dark hair, a short beard and mustache and a dark T-shirt, in front view against a light wall, lit from the viewer's left so the right side of his face and the wall behind him are in shadow",
+  ),
+  seqConstruction: jpg(
+    "self-portrait-sequence-2-loomis-construction",
+    "Loomis construction on blank paper, fitted to the reference portrait: a gray cranium ball with the two side planes, the hairline and nose guide lines, the brow line and the center line in red, and the jaw drawn from the side planes down to the chin",
+  ),
+  seqProportions: jpg(
+    "self-portrait-sequence-3-face-proportions",
+    "Proportion checks on blank paper over a light gray Loomis construction, in red: the eye line with tick marks at the corners of both eyes, a nose line and a mouth line, dashed lines from the inner eye corners to the sides of the nose and from the pupils to the corners of the mouth, short marks at the top and bottom of the ears, and two brackets from the top of the skull to the eye line and from the eye line to the chin, the lower one longer",
+  ),
+  seqFinished: jpg(
+    "self-portrait-sequence-4-finished-graphite-portrait",
+    "AI-generated finished portrait in a graphite pencil style of the same fictional young man, same framing and pose, with curly hair, short beard, dark T-shirt and the shadow on the right side of the face and on the wall",
+  ),
+
   hero: png(
     "how-to-draw-a-self-portrait-from-a-photo-hero",
     2400,
@@ -276,6 +309,36 @@ const article: Article = {
         {
           type: "paragraph",
           text: "To see a portrait carried from construction lines to finished shading, follow [how to draw a face step by step](/blog/how-to-draw-a-face). It shows nine pencil stages of one drawing.",
+        },
+
+        { type: "heading", level: 2, text: "From Photo to Finished Portrait" },
+        {
+          type: "paragraph",
+          text: "Here are the construction and proportion steps applied to one face, and the kind of result they lead to. The portrait and the finished drawing are **AI-generated illustrations of a fictional person**: not a photo of a real person, and not a drawing made by hand. The construction and proportion lines are computed from measurements of that portrait. The work in between, blocking in the hair and mapping the shadows, is covered in steps 5 and 6 above.",
+        },
+        {
+          type: "image",
+          image: images.seqReference,
+          caption:
+            "1. The reference, standing in for your photo: an AI-generated portrait of a fictional person, in front view at eye level, with light from the viewer's left.",
+        },
+        {
+          type: "image",
+          image: images.seqConstruction,
+          caption:
+            "2. The Loomis construction, computed from measurements of the reference: the cranium ball sized to the skull inside the hair, the side planes, the brow line and center line in red, and the jaw down to the chin (step 3).",
+        },
+        {
+          type: "image",
+          image: images.seqProportions,
+          caption:
+            "3. The proportion checks, measured on the same reference (step 4). Here the bracket from the eyes to the chin is a little longer than the one from the top of the skull to the eyes, because this face has a long lower third. The drawing follows the face, not the average.",
+        },
+        {
+          type: "image",
+          image: images.seqFinished,
+          caption:
+            "4. The finished portrait: an AI-generated illustration in a graphite pencil style, made from the same reference with the same framing and light. It shows where the steps lead; it was not drawn by hand.",
         },
 
         { type: "heading", level: 2, text: "Common self-portrait mistakes" },
