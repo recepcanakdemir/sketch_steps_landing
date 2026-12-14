@@ -525,3 +525,38 @@ Simplify, do not just lighten:
 It must look clearly less finished than the input, like an academic drawing halfway through.
 No posterization, no flat digital fills, no text, letters, symbols, signature or watermark.
 ```
+
+## Stage 7 candidate 2 (2026-12-14): FAIL on texture artifacts; everything else close
+
+- **File:** `candidates/stage-7-candidate-2.png`, sha256 `6223a765c33348c7…`.
+- **Stage 8:** still frozen (`3c437faf…`).
+- **Not upscaled.** The owner's rule is to upscale only after a visual pass.
+
+| Check | Result |
+|---|---|
+| Size | 1122×1402, fails 1600×2000. This would be fixable by the approved LANCZOS workflow, but it is not applied because the candidate fails visually. |
+| Framing | PASS. Shift is 0.0% / 0.5% against the reference and 0.25% against stage 8. |
+| Identity, proportions | PASS. Brows, eyes, nose, mouth, beard outline, moles, ears and neck match. |
+| Stage 3 lines | PASS. Eye line, corners, nose base, mouth, the diagonal guides and the ears all fit. |
+| Light | PASS. The face is 183 on the image left and 123 on the right; the wall shadow is on the right. |
+| Visibly less finished | PASS. Hair, beard and eyes are clearly simplified. |
+| Hair masses | PASS, with a note. About 6 large wave masses; silhouette IoU with stage 8 is 0.91. The curls have become smooth swept waves, a slightly different texture of hair than stage 8's tight curls. Acceptable as a block-in, but the curl rhythm should be kept. |
+| Beard, lashes, skin detail | PASS. No individual hairs, lashes or pores. |
+| Values | PASS. 4 plateaus, darkest 1% is 78 (no black), lighter than stage 8. |
+| Texture ratio | PASS. 0.543, at or below 0.70. |
+| Copy guard | PASS. Hair-detail correlation is 0.125, at or below 0.30 (candidate 1 scored 0.413). |
+| Artifacts | **FAIL.** A worm-like, vermiculated squiggle texture covers the whole image: hair, beard, skin, shirt and background, clearly visible at 2× (`stage7-cand2-vs-stage8-detail.png`). The spec explicitly forbids it. No letters or symbols. |
+| Pencil quality | **FAIL.** The face and hair read as soft airbrush. There are no visible graphite strokes in the skin or hair, only in the background, so it does not look like an academic pencil drawing. |
+
+### Corrections for candidate 3 (keep everything else as it is)
+
+1. **Remove the squiggle texture everywhere.** Shading should be smooth blended graphite or visible parallel or cross hatching, never a vermiculated or worm-like grain.
+2. **Show pencil strokes.** Broad directional hatching that follows the forms on the forehead, cheeks and neck. Hair masses get strokes that follow the curl direction. It should look drawn, not airbrushed.
+3. **Keep the curl rhythm.** Use the same 4–6 masses, but give their edges the stage 8 curl silhouette (round, tight curl groups) rather than smooth swept waves.
+
+**Prompt addition:**
+"no vermiculated, squiggly or worm-like texture anywhere; render all tone with visible graphite hatching strokes that follow the forms; keep the hair as a few masses but with the same tight-curl edges as the input."
+
+### QA correction (my error, fixed)
+
+The candidate-1 "copy guard" (broad-value correlation above 0.95) was wrong. A good stage 7 keeps the same shadow shapes, so its broad correlation also stays near 0.98: candidate 2 scored 0.984 and would have been rejected for the wrong reason. It is replaced by the hair detail-band correlation (above 0.30 = copy), which separates the two candidates (0.413 vs 0.125). Broad correlation is now only a lower bound (≥ 0.80, shadow shapes kept).
