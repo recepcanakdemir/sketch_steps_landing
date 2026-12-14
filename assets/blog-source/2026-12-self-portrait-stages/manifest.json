@@ -93,5 +93,27 @@
       "edits": "irises darkened (gamma 1.35 on values <= 175 inside feathered iris discs cut at the upper lid; catchlights kept)",
       "note": "stages 7-4 derived from this file inherit the upscale; detail is interpolated, never described as added drawing detail"
     }
+  },
+  "stage_7": {
+    "status": "REJECTED 2026-12-14: both clean-up strengths replace the squiggle texture with a painterly flow/smear texture (hair, beard, lips) at 100%; no stage 7 approved",
+    "origin": "AI-generated illustration derived from the frozen stage 8 by image editing (OpenAI image generation, 2026-12-14); not human artwork, not Sketch Steps output",
+    "transformations": [
+      {
+        "step": 1,
+        "file": "candidates/stage-7-candidate-3.png",
+        "sha256": "58f51ebc04329774e1e1d4f94b897669b90cf7ec458a31d6537bd5b450434789",
+        "what": "AI-generated candidate 3, unchanged"
+      },
+      {
+        "step": 2,
+        "file": "candidates/stage-7-candidate-3-clean-mild.png",
+        "sha256": "989af68b4394ce28d3cf238262fa2eb556c26448ca13ccb67154f7d71f003a05",
+        "what": "texture clean-up: direction-aware smoothing of the detail layer along the local stroke direction (structure tensor rho 5 px, 1-D Gaussian sigma 2.5 px) plus attenuation 0.35*(1-coherence)^2; base tone (Gaussian sigma 2 px) untouched",
+        "script": "scripts/self-portrait-texture-cleanup.py",
+        "approved_by": "owner, 2026-12-14 (experiment)"
+      }
+    ],
+    "rejected_variant": "candidates/stage-7-candidate-3-clean-moderate.png (sigma 4.0, attenuation 0.6): smears beard and hair into an airbrushed look",
+    "note": "an upscaled file was produced before the final 100% check and deleted after it; nothing from this experiment is used"
   }
 }

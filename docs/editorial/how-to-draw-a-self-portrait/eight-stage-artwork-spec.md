@@ -590,3 +590,52 @@ The squiggle pattern has appeared in every candidate from this generator, and it
 1. **Try a different image tool** for the stage 7 edit, or ask the current one for "clean, smooth paper; strokes only; no background texture or noise". This keeps everything generated.
 2. **Controlled clean-up of candidate 3:** an edge- and orientation-preserving smoothing that removes the small isotropic squiggles while keeping directional hatching. The method would be documented in the manifest like the upscale. It is a deterministic filter, not a redraw. It would also need to be checked so it doesn't erase real strokes, and stage 8's faint texture would stay as frozen.
 3. **Accept slightly more texture in stage 7.** Not recommended: it is the explicit rejection criterion.
+
+## Stage 7: texture clean-up experiment on candidate 3 (2026-12-14): both versions REJECTED
+
+**Setup:**
+- The owner approved the experiment.
+- The source `candidates/stage-7-candidate-3.png` is unchanged (sha256 `58f51ebc…`).
+- Stage 8 is unchanged (`3c437faf…`).
+
+**Method (`scripts/self-portrait-texture-cleanup.py`):** deterministic and direction-aware.
+1. Split the image into a base layer (Gaussian σ 2 px), which is not touched, and a detail layer.
+2. Smooth the detail layer only along the local stroke direction, taken from the structure tensor with ρ 5 px.
+3. Attenuate detail where coherence is low. Nothing is blurred across strokes; there is no posterization or thresholding.
+
+**Variants:**
+
+| | σ along stroke | Attenuation | File |
+|---|---|---|---|
+| mild | 2.5 px | 0.35·(1−c)² | `candidates/stage-7-candidate-3-clean-mild.png` |
+| moderate | 4.0 px | 0.6·(1−c)² | `candidates/stage-7-candidate-3-clean-moderate.png` |
+
+**Automated QA:**
+
+| | Original | Mild | Moderate |
+|---|---|---|---|
+| Texture ratio vs 8 | 0.728 | 0.356 | 0.288 |
+| Plateaus / darkest 1% | 4 / 74 | 4 / 76 | 4 / 76 |
+| Broad corr vs 8 / hair detail corr | 0.982 / 0.052 | 0.982 / 0.052 | 0.982 / 0.053 |
+| Framing shift vs reference | 0.0 / 0.5% | 0.0 / 0.5% | 0.0 / 0.5% |
+| Face brightness L/R | 189 / 127 | 189 / 127 | 189 / 127 |
+| Broad tone change vs original | – | 0.10 | 0.11 |
+
+All the numbers pass: tone, light, geometry and framing are preserved.
+
+**Visual review** (`stage7-cleanup-experiment-100pct.png`, `-2x.png`, `-300pct.png`):
+- **Squiggles:** the worm-like squiggles are gone in both variants. The diagonal hatching on the forehead, cheeks and neck survives.
+- **New texture: fail.** The filter replaces the squiggles with a new artificial texture, a flowing, brushed smear (the "oil-paint filter" look). It shows on the hair masses, the beard, the lips and the brows, and it is visible at 100% on the 1600 px upscale. In the beard and lips it reads as paint or airbrush, not graphite. Moderate is worse than mild.
+
+**Verdict:** both versions are rejected under the owner's rule: "if both versions damage the pencil strokes or leave visible artificial textures, reject them".
+- An upscaled `stage-7-refined-shading.png` was produced before the final 100% check. It was deleted after that check.
+- `manifest.json` records the experiment as rejected. No stage 7 is approved.
+- The two cleaned variants are kept in `candidates/` for the record only.
+
+### What this shows
+
+- The squiggle texture is built into this generator's output. Neither prompting (candidates 2–3) nor filtering removes it without adding a different artificial look.
+- Realistic routes for stage 7:
+  1. A different image model or tool for the stage 7 edit.
+  2. A person draws stage 7 (and 6–4) over a print of stage 8. This is the most authentic route, and those stages would then be labeled as human-drawn.
+  3. Accept that the sequence shows fewer stages, for example reference → 2 → 3 → 8, and leave the intermediate stages out.
