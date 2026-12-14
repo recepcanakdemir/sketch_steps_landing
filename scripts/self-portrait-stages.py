@@ -108,9 +108,13 @@ def load_stages(src, man, review_only=False):
         imgs[int(k)] = (p, im)
     if 1 not in imgs:
         fail("the reference (stage 1) is required")
-    sizes = {im.size for _, im in imgs.values()}
-    if len(sizes) != 1:
-        fail(f"all stages must have the same size, got {sorted(sizes)}")
+    r0 = imgs[1][1].width / imgs[1][1].height
+    for k, (_, im) in imgs.items():  # the reference may be smaller than the stages; the aspect must match
+        if abs(im.width / im.height - r0) > 0.005:
+            fail(f"stage {k}: aspect {im.size} differs from the reference")
+    sizes = {im.size for k, (_, im) in imgs.items() if k != 1}
+    if len(sizes) > 1:
+        fail(f"stages 4-8 must have the same size, got {sorted(sizes)}")
     return imgs
 
 
@@ -280,7 +284,7 @@ def main(argv):
     for k in sorted(imgs):
         if k == 1:
             continue
-        dx, dy, peak = shift_between(ref, imgs[k][1])
+        dx, dy, peak = shift_between(ref, imgs[k][1].resize(ref.size, Image.LANCZOS))
         worst = max(worst, abs(dx), abs(dy))
         report.append(f"framing vs reference, stage {k}: dx {dx:+.3f} dy {dy:+.3f} (of width), peak {peak:.3f}")
     fit = Fit(man["landmarks"], ref.size)

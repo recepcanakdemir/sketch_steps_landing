@@ -1,7 +1,8 @@
 {
   "origin": "AI-generated illustration (OpenAI image generation, 2026-12-14); fictional adult; mirrored horizontally on 2026-12-14 so the light comes from the viewer's left; not a photograph, not human artwork, not Sketch Steps output",
   "stages": {
-    "1": "stage-1-reference.png"
+    "1": "stage-1-reference.png",
+    "8": "stage-8-finished-portrait.png"
   },
   "landmarks": {
     "pupils": [
@@ -74,5 +75,23 @@
     "turn": 0,
     "tilt": 0
   },
-  "source_original": "original/stage-1-reference-original-unmirrored.png (archived, not used for stages)"
+  "source_original": "original/stage-1-reference-original-unmirrored.png (archived, not used for stages)",
+  "stage_8": {
+    "status": "approved by the owner on 2026-12-14 (look); file produced by controlled upscale",
+    "source": "candidates/stage-8-candidate-1.png",
+    "origin": "AI-generated illustration, OpenAI image generation, 2026-12-14; not human artwork, not Sketch Steps output"
+  },
+  "upscale": {
+    "8": {
+      "from": "1122x1402",
+      "to": "1600x2000",
+      "scale_x": 1.42602,
+      "scale_y": 1.42653,
+      "method": "Pillow Image.LANCZOS, single pass, no sharpening, no denoising, no generative upscaler",
+      "script": "scripts/self-portrait-stage8-upscale.py",
+      "approved_by": "owner, 2026-12-14",
+      "edits": "irises darkened (gamma 1.35 on values <= 175 inside feathered iris discs cut at the upper lid; catchlights kept)",
+      "note": "stages 7-4 derived from this file inherit the upscale; detail is interpolated, never described as added drawing detail"
+    }
+  }
 }

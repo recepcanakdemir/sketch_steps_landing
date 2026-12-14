@@ -332,3 +332,33 @@ Because stages 7–4 are derived from stage 8, they would all inherit 1122×1402
 2. **Controlled upscale** to 1280×1600 (×1.14) or 1600×2000 (×1.43), with owner approval. It must be recorded in `manifest.json` (`upscale`), checked at 100% for invented texture and halos, and never described as added detail.
 
 Fix the irises in the same pass.
+
+## Stage 8 approved (2026-12-14): controlled upscale of candidate 1
+
+The owner approved a controlled upscale of the existing candidate; it was not regenerated.
+
+- **File:** `stage-8-finished-portrait.png`, **1600×2000** px, sha256 `3c437faf44849f4a…`. Source: `candidates/stage-8-candidate-1.png`, 1122×1402.
+- **Method:** `scripts/self-portrait-stage8-upscale.py`. Pillow LANCZOS, a single pass, with no sharpening, denoising or generative upscaler.
+- **Scale:** x 1.42602, y 1.42653. 1122×1402 is not exactly 4:5, so the aspect changes by 0.04%.
+- **Iris edit:** gamma 1.35 applied to values up to 175 inside feathered iris discs, cut at the upper lid. Catchlights are unchanged. 4,574 pixels differ from a plain LANCZOS upscale, all inside the iris discs.
+- **Record:** `manifest.json` (`upscale.8`, `stage_8`).
+
+**Checks:**
+
+| Check | Result |
+|---|---|
+| Size | PASS. 1600×2000, same aspect as the reference within 0.5%. |
+| Framing vs reference | PASS. Shift dx 0.0%, dy 0.3%. |
+| Darkest 1% | 39. Full range, as expected for stage 8. |
+| Upscale detection | Round trip 0.157, below 0.20, so the pixels are recognized as upscaled. It is **declared** in the manifest. |
+| 100% inspection | Eyes, lips, beard, hair and the four corners: no halos, ringing, letters or symbols. The irises now read dark, close to the brows, with catchlights intact. Fine hatching is slightly softer than a native 1600 px drawing would be. That is expected and is not described as added detail anywhere. |
+| Identity, stage 3 lines, light | Unchanged from candidate 1, which passed. Only resampling and the iris edit were applied. |
+
+**Stage 8 is approved** as the fixed reference for deriving stages 7 → 4.
+
+**Notes for those stages:**
+- They are 1600×2000, the same size as stage 8.
+- They inherit the upscale. Record `"upscale": {"7": "derived from upscaled stage 8", ...}` for each.
+- Run `scripts/self-portrait-stage-qa.py` after each one is delivered.
+
+**Pipeline change:** both scripts now accept stages that are larger than the 1122×1402 reference when the aspect matches. They analyze at reference scale and crop at full scale. The reference itself is still not publishable until a compliant version arrives.

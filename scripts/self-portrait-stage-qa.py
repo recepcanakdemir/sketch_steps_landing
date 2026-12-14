@@ -82,7 +82,9 @@ def roundtrip(im, f=1.4):
     return np.abs(a - back).mean() / max(detail, 1e-6)
 
 
-def crops(im, lm, out, k):
+def crops(im, lm, out, k, f=1.0):
+    lm = {key: ([[x * f, y * f] for x, y in v] if isinstance(v, list) and v and isinstance(v[0], list) else v)
+          for key, v in lm.items()}
     (lx, ly), (rx, ry) = sorted(lm["pupils"])
     mx = (lm["mouth_corners"][0][0] + lm["mouth_corners"][1][0]) / 2
     my = (lm["mouth_corners"][0][1] + lm["mouth_corners"][1][1]) / 2
@@ -100,7 +102,11 @@ def main(argv):
     man = json.loads(mpath.read_text())
     lm = man["landmarks"]
     ref = Image.open(src / man["stages"]["1"]).convert("RGB")
-    st = {int(k): Image.open(src / v).convert("RGB") for k, v in man["stages"].items() if int(k) >= 4}
+    full = {int(k): Image.open(src / v).convert("RGB") for k, v in man["stages"].items() if int(k) >= 4}
+    for k, im in full.items():  # stages may be larger than the reference if the aspect matches
+        if abs(im.width / im.height - ref.width / ref.height) > 0.005:
+            raise SystemExit(f"STOP: stage {k} aspect {im.width}x{im.height} differs from the reference")
+    st = {k: im.resize(ref.size, Image.LANCZOS) for k, im in full.items()}  # analysis at reference scale
     if 8 not in st:
         raise SystemExit("STOP: stage 8 (the approved finished portrait) comes first")
     out = src / "review" / "qa"
@@ -114,14 +120,15 @@ def main(argv):
     rows, dark = [], {}
     for k in sorted(st):
         im = st[k]
+        big = full[k]
         a = gray(im)[y0:y1, x0:x1]
         s = no_lines(im)[y0:y1, x0:x1]
         tone = float((s < paper - 25).mean())
         p1 = float(np.percentile(gray(im), 1))
         dark[k] = float((255 - s).mean())
-        r = {"stage": k, "size": f"{im.size[0]}x{im.size[1]}", "size_ok": max(im.size) >= MIN_LONG,
+        r = {"stage": k, "size": f"{big.size[0]}x{big.size[1]}", "size_ok": max(big.size) >= MIN_LONG,
              "tone": round(tone, 3), "darkest1%": round(p1), "plateaus": plateaus(s),
-             "roundtrip_1.4": round(roundtrip(im), 3), "upscale_declared": str(k) in ups or "all" in ups}
+             "roundtrip_1.4": round(roundtrip(big), 3), "upscale_declared": str(k) in ups or "all" in ups}
         if k == 6:
             m = s < paper - 25
             r["shadow_iou_vs_8"] = round(float((m & m8).sum() / max((m | m8).sum(), 1)), 3)
@@ -130,7 +137,7 @@ def main(argv):
         if k in (4, 5):
             ln = (a < paper - 60)
             r["lines_on_8_edges"] = round(float((ln & e8).sum() / max(ln.sum(), 1)), 3)
-        crops(im, lm, out, k)
+        crops(big, lm, out, k, big.width / ref.width)
         rows.append(r)
     order = [dark[k] for k in sorted(dark)]
     report = [json.dumps(r) for r in rows]
