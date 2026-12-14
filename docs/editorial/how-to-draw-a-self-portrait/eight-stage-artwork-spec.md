@@ -306,3 +306,29 @@ The script checks:
 1. **Stage 8:** run `self-portrait-stages.py --check` (size, framing), the stage 8 QA, the 1:1 crops, and an identity comparison with the reference. The owner approves it.
 2. **Stages 7 → 4,** one at a time, each derived from the approved previous one: run the QA script and compare with the stage 3 overlay.
 3. **Human drawing review of the full sequence.** This is still open.
+
+## Stage 8 candidate 1 (2026-12-14): look approved, file FAILS on resolution
+
+- **File:** `candidates/stage-8-candidate-1.png` (the owner's `stage-8-finished-portrait.png`). sha256 `5985061a9b21768f…`.
+- **Origin:** AI-generated, OpenAI image generation, 2026-12-14.
+
+| Check | Result |
+|---|---|
+| Pixel size | **FAIL: 1122×1402**, below 1600 px. Round-trip score 0.42, so the detail is native at this size and not upscaled. |
+| Framing | PASS. Shift against the reference is 0.0% / 0.25%. |
+| Stage 3 lines | PASS. The eye line, eye corners, nose base, mouth line, the inner-corner→nose-wing and pupil→mouth-corner lines, and the ear marks fall on the drawn features (`review/stage-8-candidate-1-over-stage-3.png`). |
+| Identity | PASS. Face shape, brows, nose, mouth, beard and mustache outline, and the image-left cheek moles match. The hair has the same mass and forehead fringe, with slightly tighter curls. |
+| Light | PASS. The face is brighter on the image left (178) than the right (113), the shadow is on the image-right side, and the soft wall shadow is on the right. |
+| Pencil quality | PASS. Visible hatching on the background, shirt and hair, and full values (darkest 1% = 40). The skin is smooth graphite with some fine grain; the swirl filter look of the earlier candidates is much reduced. |
+| Text-like artifacts | PASS at 100%. At 8× the lower lip shows vertical lip creases; no letter shapes like the earlier "CNNF" glyphs. The background corners are clean. |
+| Correction (minor) | The irises are mid gray with a light ring, so the eyes read lighter than the reference's dark brown. Darken the iris to near the value of the brows, keeping the catchlights. |
+
+**Verdict:**
+- **Pass** for identity, proportions, light, pencil quality and artifacts.
+- **Fail** for the resolution requirement, so it is **not yet the approved stage 8 file**.
+
+Because stages 7–4 are derived from stage 8, they would all inherit 1122×1402. The resolution has to be fixed first. Options:
+1. **Preferred:** regenerate or re-export the same image natively at 1600×2000.
+2. **Controlled upscale** to 1280×1600 (×1.14) or 1600×2000 (×1.43), with owner approval. It must be recorded in `manifest.json` (`upscale`), checked at 100% for invented texture and halos, and never described as added detail.
+
+Fix the irises in the same pass.
