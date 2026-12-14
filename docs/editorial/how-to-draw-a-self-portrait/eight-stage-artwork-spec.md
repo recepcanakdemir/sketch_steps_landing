@@ -252,3 +252,57 @@ Candidates are lettered in the order supplied. The files are on the owner's Desk
 ### Recommended generation order
 
 Generate each stage from the previous stage, not from the reference: 4 → 5 → 6 → 7 → 8. Each step only adds. Ask for 1600×2000 output, or 1280×1600 at minimum. State "no text, letters or symbols anywhere" in every prompt, and check the lips at full size before delivery.
+
+## Workflow change (2026-12-14): stage 8 first, then simplify
+
+The owner rejected all five earlier candidates. New order:
+
+1. **Stage 8: one high-quality finished pencil portrait** of the mirrored reference, approved on its own before anything else is made.
+2. **Stages 7 → 4: derived from the approved stage 8** by image editing. Each one removes something from the previous one:
+
+| Stage | Derived from | Remove | Keep | Skill it teaches |
+|---|---|---|---|---|
+| 8 Finished | Reference | – | Full value range, hair and beard texture, edges | Finishing: darkest accents, highlights, texture |
+| 7 Refined shading | 8 | Fine texture (pores, single hairs, stubble dots), the darkest blacks | 4–5 value groups that turn the forms; hair and beard as value groups | Modeling form with a limited value scale |
+| 6 Base shadows | 7 | All gradation | Paper + one flat shadow tone (+ optional one flat tone for hair/beard) on the same shapes | Seeing and blocking shadow shapes |
+| 5 Hair and contours | 6 | All tone | Clean contours: face, jaw, ears, neck, neckline; hair and beard as outlined masses | Big shapes and silhouettes |
+| 4 Features | 5 | Hair masses, beard outline, contour emphasis | Light lines for eyes, brows, nose, mouth and ears on faint construction | Placing the features |
+
+Stages 2–3 stay computed from the Loomis model (`scripts/self-portrait-stages.py`).
+
+### Requirements (unchanged in substance)
+
+- Same identity, proportions, framing (pixel size and position) and light from the viewer's left as the mirrored reference.
+- No letters, symbols or text-like artifacts.
+- **Native resolution first.** Ask the generator for 1600×2000 output.
+- **Upscaling only if necessary.** It must be:
+  - controlled and done once, on stage 8, before stages 7–4 are derived;
+  - recorded in `manifest.json` as `"upscale": {"from": "WxH", "tool": "...", "factor": f}`;
+  - checked at 100% for halos, invented texture and smeared edges;
+  - described in the caption as "AI-generated illustration".
+  Upscaled pixels are never described as extra drawing detail, and no caption or alt text claims fine detail that the upscaler made.
+
+### Computed checks: `scripts/self-portrait-stage-qa.py`
+
+Stage 8 is used only to derive masks. **Nothing is generated from it by code.** Posterizing stage 8 into flat tones was tried, but it reads as a screen print, not a pencil stage, so it was rejected.
+
+The script checks:
+- **Size and the darkness order:** each stage must be darker than the one before (4 < 5 < 6 < 7 < 8).
+- **Tone coverage:** stage 4 at most 3%, stage 5 at most 6%.
+- **Number of value plateaus:** stage 6 has 2–3, stage 7 has 4–6.
+- **Darkest 1%:** at least 45 in stage 7 (no black), at most 50 in stage 8.
+- **Agreement with stage 8:** stage 6 shadow shape IoU ≥ 0.55, stage 7 broad-value correlation ≥ 0.80, and for stages 4 and 5 the share of line pixels that lie on stage 8 edges.
+- **Upscale suspicion:** a downscale-and-upscale round trip at 1.4×. Below about 0.20 the detail is not native and must be declared.
+- **Artifact crops:** 1:1 crops of the eyes, mouth and background corners for the manual check of text-like artifacts. This step cannot be automated and must be done by a person.
+
+**Dry run** (rejected candidates as stand-ins, scratchpad only; none of these files is used):
+- The darkness order passed.
+- Candidate D as stage 5 had tone 0.159, so its stubble texture was flagged.
+- C as stage 8 and A as stage 7: correlation 0.93.
+- The round trip separates native from upscaled pixels: C native 0.35, C upscaled 1.43× 0.14.
+
+### Review order per delivery
+
+1. **Stage 8:** run `self-portrait-stages.py --check` (size, framing), the stage 8 QA, the 1:1 crops, and an identity comparison with the reference. The owner approves it.
+2. **Stages 7 → 4,** one at a time, each derived from the approved previous one: run the QA script and compare with the stage 3 overlay.
+3. **Human drawing review of the full sequence.** This is still open.
