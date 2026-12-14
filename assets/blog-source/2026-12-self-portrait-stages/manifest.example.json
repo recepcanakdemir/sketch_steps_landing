@@ -1,0 +1,28 @@
+{
+  "origin": "AI-generated illustration (OpenAI image generation, 2026-12-14); mirrored horizontally; fictional adult; not a photograph, not human artwork, not Sketch Steps output",
+  "stages": {
+    "1": "stage-1-reference.png",
+    "4": "stage-4-features.png",
+    "5": "stage-5-hair-and-contours.png",
+    "6": "stage-6-base-shadows.png",
+    "7": "stage-7-refined-shading.png",
+    "8": "stage-8-finished-portrait.png"
+  },
+  "landmarks": {
+    "pupils": [[0, 0], [0, 0]],
+    "inner_eye_corners": [[0, 0], [0, 0]],
+    "outer_eye_corners": [[0, 0], [0, 0]],
+    "brow_y": 0,
+    "nose_base_y": 0,
+    "nose_wings": [[0, 0], [0, 0]],
+    "mouth_corners": [[0, 0], [0, 0]],
+    "chin_y": 0,
+    "skull_top_y": 0,
+    "ear_top_y": 0,
+    "ear_bottom_y": 0,
+    "jaw_angles": [[0, 0], [0, 0]],
+    "chin_half_width": 0,
+    "turn": 0,
+    "tilt": 0
+  }
+}

@@ -1,0 +1,4 @@
+{"stage": 8, "size": "1600x2000", "size_ok": true, "tone": 0.96, "darkest1%": 39, "plateaus": 4, "roundtrip_1.4": 0.157, "upscale_declared": true}
+darkness by stage {8: 109.6} increasing: PASS
+roundtrip_1.4 below ~0.20 suggests the pixels are upscaled; declare it in the manifest
+manual: inspect /Users/fatihcetiner/Developer/sketch_steps_landing-self-portrait/assets/blog-source/2026-12-self-portrait-stages/review/qa at 100% for letters, symbols or text-like artifacts

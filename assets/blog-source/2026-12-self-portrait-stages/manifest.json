@@ -1,0 +1,145 @@
+{
+  "origin": "AI-generated illustration (OpenAI image generation, 2026-12-14); fictional adult; mirrored horizontally on 2026-12-14 so the light comes from the viewer's left; not a photograph, not human artwork, not Sketch Steps output",
+  "stages": {
+    "1": "stage-1-reference-1600x2000.png",
+    "8": "stage-8-finished-portrait.png"
+  },
+  "landmarks": {
+    "pupils": [
+      [
+        438,
+        495
+      ],
+      [
+        674,
+        499
+      ]
+    ],
+    "inner_eye_corners": [
+      [
+        501,
+        497
+      ],
+      [
+        611,
+        502
+      ]
+    ],
+    "outer_eye_corners": [
+      [
+        376,
+        497
+      ],
+      [
+        731,
+        505
+      ]
+    ],
+    "brow_y": 437,
+    "nose_base_y": 647,
+    "nose_wings": [
+      [
+        478,
+        632
+      ],
+      [
+        618,
+        630
+      ]
+    ],
+    "mouth_corners": [
+      [
+        449,
+        757
+      ],
+      [
+        648,
+        757
+      ]
+    ],
+    "chin_y": 935,
+    "skull_top_y": 150,
+    "ear_top_y": 512,
+    "ear_bottom_y": 710,
+    "jaw_angles": [
+      [
+        331,
+        835
+      ],
+      [
+        776,
+        840
+      ]
+    ],
+    "chin_half_width": 70,
+    "turn": 0,
+    "tilt": 0
+  },
+  "source_original": "original/stage-1-reference-original-unmirrored.png (archived, not used for stages)",
+  "stage_8": {
+    "status": "approved by the owner on 2026-12-14 (look); file produced by controlled upscale",
+    "source": "candidates/stage-8-candidate-1.png",
+    "origin": "AI-generated illustration, OpenAI image generation, 2026-12-14; not human artwork, not Sketch Steps output"
+  },
+  "upscale": {
+    "8": {
+      "from": "1122x1402",
+      "to": "1600x2000",
+      "scale_x": 1.42602,
+      "scale_y": 1.42653,
+      "method": "Pillow Image.LANCZOS, single pass, no sharpening, no denoising, no generative upscaler",
+      "script": "scripts/self-portrait-stage8-upscale.py",
+      "approved_by": "owner, 2026-12-14",
+      "edits": "irises darkened (gamma 1.35 on values <= 175 inside feathered iris discs cut at the upper lid; catchlights kept)",
+      "note": "stages 7-4 derived from this file inherit the upscale; detail is interpolated, never described as added drawing detail"
+    },
+    "1": {
+      "from": "1122x1402",
+      "to": "1600x2000",
+      "scale_x": 1.42602,
+      "scale_y": 1.42653,
+      "source": "stage-1-reference.png",
+      "source_sha256": "f7979bc6c275a3f82694b0c23d6243a76d44757aaf79c9841e8a7fb621e5c26d",
+      "output_sha256": "86b6cbea5bc82faad72e7e5abc9ce3a81e318ad71df289407d418fe818a34881",
+      "method": "Pillow Image.LANCZOS, single pass, no sharpening, no denoising, no generative upscaler",
+      "script": "scripts/self-portrait-stage-upscale.py",
+      "approved_by": "owner, 2026-12-14",
+      "note": "interpolated pixels only; never described as added detail. Landmarks stay in 1122x1402 coordinates (landmarks_size) and are scaled by the stage script."
+    }
+  },
+  "stage_7": {
+    "status": "REJECTED 2026-12-14: both clean-up strengths replace the squiggle texture with a painterly flow/smear texture (hair, beard, lips) at 100%; no stage 7 approved",
+    "origin": "AI-generated illustration derived from the frozen stage 8 by image editing (OpenAI image generation, 2026-12-14); not human artwork, not Sketch Steps output",
+    "transformations": [
+      {
+        "step": 1,
+        "file": "candidates/stage-7-candidate-3.png",
+        "sha256": "58f51ebc04329774e1e1d4f94b897669b90cf7ec458a31d6537bd5b450434789",
+        "what": "AI-generated candidate 3, unchanged"
+      },
+      {
+        "step": 2,
+        "file": "candidates/stage-7-candidate-3-clean-mild.png",
+        "sha256": "989af68b4394ce28d3cf238262fa2eb556c26448ca13ccb67154f7d71f003a05",
+        "what": "texture clean-up: direction-aware smoothing of the detail layer along the local stroke direction (structure tensor rho 5 px, 1-D Gaussian sigma 2.5 px) plus attenuation 0.35*(1-coherence)^2; base tone (Gaussian sigma 2 px) untouched",
+        "script": "scripts/self-portrait-texture-cleanup.py",
+        "approved_by": "owner, 2026-12-14 (experiment)"
+      }
+    ],
+    "rejected_variant": "candidates/stage-7-candidate-3-clean-moderate.png (sigma 4.0, attenuation 0.6): smears beard and hair into an airbrushed look",
+    "note": "an upscaled file was produced before the final 100% check and deleted after it; nothing from this experiment is used"
+  },
+  "landmarks_size": [
+    1122,
+    1402
+  ],
+  "sequence": {
+    "decision": "owner, 2026-12-14: publish four images, 'From Photo to Finished Portrait'; stages 4-7 not produced (all candidates rejected); never described as eight stages",
+    "published": {
+      "1": "AI-generated fictional reference portrait (mirrored)",
+      "2": "computed Loomis construction fitted to the reference",
+      "3": "computed proportion checks measured on the reference",
+      "8": "approved AI-generated finished graphite-style portrait, shown as image 4"
+    }
+  }
+}

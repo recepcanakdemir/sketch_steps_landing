@@ -156,8 +156,10 @@ export function ArticleFigure({
 }) {
   // The drawing is the card: a thin white mat hugs the image instead of a
   // column-wide box, so the cream page shows around it. Never wider than the
-  // file (no upscaling) and never taller than 640px.
-  const displayWidth = Math.min(image.width, Math.round((640 * image.width) / image.height));
+  // file (no upscaling) and never taller than 640px, unless the image sets
+  // displayMaxHeight.
+  const maxHeight = image.displayMaxHeight ?? 640;
+  const displayWidth = Math.min(image.width, Math.round((maxHeight * image.width) / image.height));
   return (
     <figure className={cn("mx-auto mt-10", className)} style={{ maxWidth: displayWidth + MAT }}>
       <div className="rounded-[22px] border border-line bg-white p-1.5 shadow-premium">
