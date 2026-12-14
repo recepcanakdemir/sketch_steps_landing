@@ -1,8 +1,8 @@
-origin: AI-generated illustration supplied by the owner on 2026-12-14 (generator not recorded yet); fictional adult; not a photograph, not human artwork, not Sketch Steps output
+origin: AI-generated illustration (OpenAI image generation, 2026-12-14); fictional adult; mirrored horizontally on 2026-12-14 so the light comes from the viewer's left; not a photograph, not human artwork, not Sketch Steps output
 size: 1122x1402
-stage 1: stage-1-reference.png sha256 0fa2335b1f0a18c5483c78b902393ef5c1ba5bfaab814fafec0989b33a9b55c8
-ball center (565, 437) px, R = 315.0 px
-roll (deg)               model      0.0  reference     -1.0  diff -0.971 deg
+stage 1: stage-1-reference.png sha256 f7979bc6c275a3f82694b0c23d6243a76d44757aaf79c9841e8a7fb621e5c26d
+ball center (556, 437) px, R = 315.0 px
+roll (deg)               model      0.0  reference      1.0  diff +0.971 deg
 eye line                 model    489.5  reference    497.0  diff +0.024 R
 chin (Loomis 4/3 R)      model    857.0  reference    935.0  diff +0.248 R
 skull top                model    122.0  reference    150.0  diff +0.089 R

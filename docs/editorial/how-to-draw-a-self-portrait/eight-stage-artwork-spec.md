@@ -148,3 +148,46 @@ Measured by eye on a 50 px grid at 2× zoom; accuracy is about ±5 px. All value
 2. Decide on the light side: mirror the reference, or keep the light from the right and say so in the caption.
 3. Record the generator and date.
 4. Get a review of the stage 2–3 overlay from someone who draws.
+
+## Decision 2026-12-14: mirrored reference
+
+- **Mirrored, per the owner's decision.** The reference was flipped horizontally so the light comes from the viewer's left, matching the article's shadow diagrams. The mirrored file, `stage-1-reference.png` (sha256 `f7979bc6…e5c26d`), is the **final composition reference**. Stages 4–8 follow it.
+- **The original is archived.** It is kept unchanged at `original/stage-1-reference-original-unmirrored.png` for comparison only.
+- **Provenance:** AI-generated with OpenAI image generation on 2026-12-14; a fictional adult; mirrored on 2026-12-14. Not a photograph, not human artwork, not Sketch Steps output. This is recorded in `manifest.json`.
+- **Landmarks mirrored** as x → 1121 − x; the y values are unchanged. The fit is the same: R = 315 px, ball center (556, 437). Roll is now +1°, which is negligible.
+- **Overlay re-checked** in `review/stage-3-over-reference.png`. Every line sits on the same features as before: eye line, corners, nose base, mouth, the inner-corner-to-nose-wing and pupil-to-mouth-corner lines, the ears and the jaw.
+- **Still not publishable**, because the file is 1122×1402, below 1600 px. No upscaling or recreation without approval. A compliant reference will be supplied before final integration. When it arrives:
+  1. Mirror it the same way, unless it is already generated with light from the left.
+  2. Re-measure the landmarks.
+  3. Re-run `--check`.
+
+## Specifications for stages 4–8 (from the mirrored reference)
+
+**Common to every stage:**
+- **Canvas.** Same pixel size as the final reference: 1600×2000 recommended; 1280×1600 is the minimum. Same 4:5 crop and the same framing, with the head at the same position and scale. The script rejects a shift of more than 1.5% of the width.
+- **Subject.** The person in `stage-1-reference.png`, unchanged:
+  - face shape and long lower third, nose, mouth, eye spacing and the slightly low ears;
+  - dark curly hair with volume on top, falling onto the upper forehead;
+  - a short full beard and mustache;
+  - a crew-neck T-shirt;
+  - front view, eyes to camera, neutral expression.
+- **Medium.** Graphite pencil on light, warm-white drawing paper with even texture. No color, frame, signature, watermark, text, numbers or arrows.
+- **Light.** From the viewer's left, as in the mirrored reference. The shadow side is the subject's left cheek, the right of the image. The nose casts its shadow to the right of the image.
+- **Building up.** Each stage keeps everything from the previous stage and only adds to it. Construction lines from stage 3 may remain very faint in stages 4–5 and are gone by stage 7.
+- **Labeling.** Record the generator, date and prompt for each stage in `manifest.json`. Every caption says "AI-generated illustration".
+
+| Stage | File | Content | Values | Must not |
+|---|---|---|---|---|
+| 4 Features | `stage-4-features.png` | Light outline drawing of eyes (lids, iris), brows, nose (bridge hint, wings, nostrils), mouth (lip seam, upper and lower lip edges) and ears, placed exactly where stage 3 marks them. Faint construction still visible. | Line only, light pressure | No hair, beard, shading or face contour yet |
+| 5 Hair and contours | `stage-5-hair-and-contours.png` | Adds the face contour along the jaw angles to the chin, the hair as large outlined masses (curls grouped, not single strands), the outline of the beard and mustache area, the neck, the trapezius slope and the T-shirt neckline | Line only; slightly firmer contour | No tone or texture |
+| 6 Base shadows | `stage-6-base-shadows.png` | One flat, light tone for every shadow shape: the right side of the face (image right), the eye sockets, under the nose, under the lower lip, under the chin onto the neck, and the shadow side of the hair. Hair and beard get one flat mid tone. | Two values: paper and one light tone | No gradients, no dark accents, no texture |
+| 7 Refined shading | `stage-7-refined-shading.png` | Midtones and half-tones that turn the form (forehead, cheekbones, nose sides). Darker values in the eye sockets, nostrils and lip seam. Hair and beard get value groups and direction. The construction is gone. | About 4–5 values | No pure black yet, no fine hair detail |
+| 8 Finished portrait | `stage-8-finished-pencil-portrait.png` | Full range of values: darkest accents in the pupils, nostrils, lip seam and hair; highlights kept on the forehead, nose bridge and lower lip; curl and beard texture; the T-shirt toned dark | Full range | Must not change features, proportions or pose from stages 4–7 |
+
+### Review for each delivered stage
+
+1. Run `python3 scripts/self-portrait-stages.py --check` for size, framing and origin.
+2. Compare each stage with `review/stage-3-over-reference.png`. Eyes, nose base, mouth, ears and jaw must sit on the stage 3 lines.
+3. Check identity against the reference: hair shape, beard outline, face shape.
+4. Check that the light comes from the viewer's left in 6–8.
+5. Add notes to the review checklist above. The human drawing review is still open.
