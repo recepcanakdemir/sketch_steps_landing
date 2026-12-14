@@ -22,6 +22,12 @@ export type BlogImage = {
    * file is untouched. Only for images whose cropped edges are blank paper.
    */
   framing?: { scale: number; x: number; y: number };
+  /**
+   * Optional cap on the displayed height in CSS px (default 640) for detailed
+   * portrait-format images readers need to inspect. Never wider than the file
+   * or the text column; the aspect ratio is kept.
+   */
+  displayMaxHeight?: number;
 };
 
 /**

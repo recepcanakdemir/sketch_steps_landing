@@ -44,6 +44,8 @@ const jpg = (name: string, alt: string): BlogImage => ({
   alt,
   width: 1600,
   height: 2000,
+  // Portraits readers compare in detail: shown 640 x 800 on desktop instead of 512 x 640.
+  displayMaxHeight: 800,
 });
 
 const images = {
@@ -332,7 +334,7 @@ const article: Article = {
           type: "image",
           image: images.seqProportions,
           caption:
-            "3. The proportion checks, measured on the same reference (step 4). Here the bracket from the eyes to the chin is a little longer than the one from the top of the skull to the eyes, because this face has a long lower third. The drawing follows the face, not the average.",
+            "3. The proportion checks, computed from measurements of the same reference (step 4). Here the bracket from the eyes to the chin is a little longer than the one from the top of the skull to the eyes, because this face has a long lower third. The drawing follows the face, not the average.",
         },
         {
           type: "image",
