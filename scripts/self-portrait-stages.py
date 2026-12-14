@@ -2,6 +2,7 @@
 
     python3 scripts/self-portrait-stages.py            # validate, fit, render, publish
     python3 scripts/self-portrait-stages.py --check    # validate and fit only (writes nothing to public/)
+    python3 scripts/self-portrait-stages.py --review   # same, and accepts files under 1600 px (review only)
     python3 scripts/self-portrait-stages.py --manifest path/to/manifest.json --out some/dir
 
 Inputs: assets/blog-source/2026-12-self-portrait-stages/manifest.json. It names the supplied
@@ -30,7 +31,8 @@ files and records the landmarks measured on the reference:
 Stages 2 (Loomis construction) and 3 (proportions) are NOT taken from an image generator: they
 are drawn here with the construction functions of scripts/loomis-diagrams.py, fitted to the
 reference: the ball's center on the brow line between the pupils, its radius from the brow
-line to the chin (= 4/3 R in the Loomis method). Stage 3 marks the proportions measured on the
+line to the base of the nose (= 2/3 R in the Loomis method; the chin is drawn where it is
+measured, since a beard or a longer lower third would otherwise inflate the ball). Stage 3 marks the proportions measured on the
 reference, so where the reference differs from the averages, the drawing follows the reference.
 
 Checks (the script stops with a message if one fails):
@@ -43,7 +45,7 @@ Checks (the script stops with a message if one fails):
 
 Outputs (public/blog/how-to-draw-a-self-portrait/):
   self-portrait-stage-1-ai-reference-portrait.jpg ... self-portrait-stage-8-finished-pencil-portrait.jpg
-  and, in the output folder's review/ subfolder (not published): the construction drawn over the
+  and, in the source folder's review/ subfolder (not published): the construction drawn over the
   reference, and fit-report.txt.
 """
 
@@ -92,14 +94,16 @@ def sha(path):
 
 
 # ------------------------------------------------------------------ checks
-def load_stages(src, man):
+def load_stages(src, man, review_only=False):
     imgs = {}
     for k, name in man["stages"].items():
         p = src / name
         if not p.exists():
             fail(f"stage {k}: {p} not found")
         im = Image.open(p).convert("RGB")
-        if max(im.size) < MIN_LONG:
+        if max(im.size) < MIN_LONG and review_only:
+            print(f"WARNING: stage {k}: {im.size[0]}x{im.size[1]} is below {MIN_LONG} px; review output only, nothing is published")
+        elif max(im.size) < MIN_LONG:
             fail(f"stage {k}: {im.size[0]}x{im.size[1]} is below {MIN_LONG} px on the long side")
         imgs[int(k)] = (p, im)
     if 1 not in imgs:
@@ -136,7 +140,10 @@ class Fit:
         self.roll = degrees(atan2(y2 - y1, x2 - x1))
         self.cx = (x1 + x2) / 2
         self.cy = lm["brow_y"]                         # brow line = the ball's equator
-        self.r = (lm["chin_y"] - lm["brow_y"]) / (4 / 3)  # brow to chin = 4/3 R
+        # The ball's radius comes from the middle third (brow line to nose base = 2/3 R). The chin is
+        # not used: a beard or a long lower third would inflate the ball. The jaw and chin are drawn
+        # where they are measured, and the difference from the Loomis chin is reported.
+        self.r = (lm["nose_base_y"] - lm["brow_y"]) / (-L.NOSE)
         self.view = L.View(lm.get("turn", 0), lm.get("tilt", 0))
 
     def y(self, yy):  # head-space y -> pixel y
@@ -151,7 +158,7 @@ class Fit:
         rows = [
             ("roll (deg)", 0.0, self.roll),
             ("eye line", self.y(L.EYE), eye_y),
-            ("nose base", self.y(L.NOSE), lm["nose_base_y"]),
+            ("chin (Loomis 4/3 R)", self.y(-4 / 3), lm["chin_y"]),
         ]
         if "skull_top_y" in lm:
             rows.append(("skull top", self.y(1.0), lm["skull_top_y"]))
@@ -183,9 +190,13 @@ def construction(fit: Fit, size, paper, stage):
     p.ball(col, 4)
     for s in (1, -1):
         p.side_plane(s, color=col, base=4, fill=None)
-    for g in ("hairline", "brow", "nose", "chin"):
+    for g in ("hairline", "brow", "nose") + (() if "jaw_angles" in fit.lm else ("chin",)):
         p.guide(g, CRIMSON if (g == "brow" and not light) else col, 6 if (g == "brow" and not light) else 4)
-    p.center(CRIMSON if not light else col, 6 if not light else 4)
+    if "jaw_angles" in fit.lm and abs(fit.view.t) < 1e-6:  # front view: center line from the top of the ball to the measured chin
+        cv.poly([(fit.cx * SS, (fit.cy - fit.r) * SS), (fit.cx * SS, fit.lm["chin_y"] * SS)],
+                CRIMSON if not light else col, 6 if not light else 4)
+    else:
+        p.center(CRIMSON if not light else col, 6 if not light else 4)
     lm = fit.lm
     if "jaw_angles" in lm:  # the reference's own jaw: side plane bottom -> jaw angle -> chin
         cxs = sorted(lm["jaw_angles"])
@@ -204,7 +215,7 @@ def construction(fit: Fit, size, paper, stage):
         def hline(y, x0=X0, x1=X1, base=4, color=CRIMSON):
             cv.poly([(x0 * SS, y * SS), (x1 * SS, y * SS)], color, base)
 
-        hline(eye_y)
+        hline(eye_y, fit.x(-0.80), fit.x(0.80))
         xs = sorted([lm["outer_eye_corners"][0][0], lm["inner_eye_corners"][0][0],
                      lm["inner_eye_corners"][1][0], lm["outer_eye_corners"][1][0]])
         for x in xs:
@@ -218,8 +229,8 @@ def construction(fit: Fit, size, paper, stage):
             cv.dashed([(px_ * SS, (eye_y + 30) * SS), (mx * SS, my_ * SS)], CRIMSON, 3)
         if "ear_top_y" in lm:
             for y in (lm["ear_top_y"], lm["ear_bottom_y"]):
-                hline(y, fit.x(0.70), fit.x(1.10), 3)
-                hline(y, fit.x(-1.10), fit.x(-0.70), 3)
+                hline(y, fit.x(0.85), fit.x(1.15), 3)
+                hline(y, fit.x(-1.15), fit.x(-0.85), 3)
         if "skull_top_y" in lm:
             bx = fit.x(-1.25)
             for a, b in ((lm["skull_top_y"], eye_y), (eye_y, lm["chin_y"])):
@@ -246,7 +257,8 @@ def publish(im, path):
 def main(argv):
     src = SRC
     out = OUT
-    check_only = "--check" in argv
+    review_only = "--review" in argv  # allows an undersized reference; writes review/ only
+    check_only = "--check" in argv or review_only
     if "--manifest" in argv:
         mpath = Path(argv[argv.index("--manifest") + 1])
         src = mpath.parent
@@ -259,7 +271,7 @@ def main(argv):
     man = json.loads(mpath.read_text())
     if "AI-generated" not in man.get("origin", ""):
         fail("manifest 'origin' must state that the images are AI-generated")
-    imgs = load_stages(src, man)
+    imgs = load_stages(src, man, review_only)
     ref = imgs[1][1]
     report = [f"origin: {man['origin']}", f"size: {ref.size[0]}x{ref.size[1]}"]
     for k in sorted(imgs):
@@ -273,12 +285,15 @@ def main(argv):
         report.append(f"framing vs reference, stage {k}: dx {dx:+.3f} dy {dy:+.3f} (of width), peak {peak:.3f}")
     fit = Fit(man["landmarks"], ref.size)
     report += fit.report()
-    review = out / "review"
+    review = src / "review"  # never under public/
     review.mkdir(parents=True, exist_ok=True)
     paper = paper_color(imgs[4][1]) if 4 in imgs else (250, 250, 248)
     s2 = construction(fit, ref.size, paper, 2)
     s3 = construction(fit, ref.size, paper, 3)
     overlay(ref, s3, paper).save(review / "stage-3-over-reference.png")
+    overlay(ref, s2, paper).save(review / "stage-2-over-reference.png")
+    s2.save(review / "stage-2-preview.png")
+    s3.save(review / "stage-3-preview.png")
     (review / "fit-report.txt").write_text("\n".join(report) + "\n")
     print("\n".join(report))
     if worst > 0.015:

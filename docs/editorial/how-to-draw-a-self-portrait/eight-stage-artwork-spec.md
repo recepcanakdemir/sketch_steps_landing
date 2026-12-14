@@ -90,3 +90,61 @@ framing shift was caught.
   8. "Finished pencil portrait with the full range of values"
 - **Unchanged:** the existing 3D diagrams stay as they are, still exactly one CTA, metadata and the Google Images settings.
 - The AI-assistance disclosure becomes mandatory for this article.
+
+## Stage 1 received (2026-12-14): check results
+
+File: `assets/blog-source/2026-12-self-portrait-stages/stage-1-reference.png`, 1122×1402 px PNG, sRGB, sha256 `0fa2335b…9b55c8`.
+
+| Requirement | Result |
+|---|---|
+| At least 1600 px on the long side | **Fails: 1402 px.** Review output only; the script refuses to publish. A 1280×1600 or 1600×2000 export of the same image is needed. We do not upscale; an upscale done in the generator is the owner's call and must be recorded. |
+| 4:5 framing | Pass (0.80) |
+| No text or watermark | Pass |
+| Fictional adult, front view, neutral expression | Pass. Roll is about −1°, which is negligible. |
+| Camera at eye level | Pass: the underside of the jaw is not visible. The ears sit a little low (see below), which could mean a very slight downward head tilt or a slightly high camera. |
+| Light from one side, **from the left** | **Partial.** The light is one-sided and soft, but it comes from the **image right**: the nose shadow falls to the image left and the head casts its shadow on the left wall. The article's shadow diagram has light from the left. Options: mirror the reference horizontally before stages 4–8 are made, or note in the caption that the light comes from the right. |
+| Both ears visible | Pass |
+| Hairline visible | Partial: hair falls over the upper forehead, so the Loomis hairline guide sits under the hair |
+| Generator and date recorded | **Missing.** The `origin` field says "generator not recorded yet". |
+
+### Landmarks measured (px, on the 1122×1402 file)
+
+Measured by eye on a 50 px grid at 2× zoom; accuracy is about ±5 px. All values are in `manifest.json`.
+
+- **Pupils:** (447, 499) and (683, 495).
+- **Inner eye corners:** 510 and 620. **Outer eye corners:** 390 and 745.
+- **Brow line:** y 437. **Nose base:** y 647. **Nose wings:** 503 and 643.
+- **Mouth corners:** (473, 757) and (672, 757).
+- **Chin:** y 935, at the bottom of the beard; the bony chin is probably 10–20 px higher.
+- **Skull top:** y 150, an estimate under the hair.
+- **Ears:** y 512 to 710.
+- **Jaw angles:** (345, 840) and (790, 835). **Half the chin width:** 70.
+
+### Fit
+
+- **Ball radius from the middle third.** R comes from the distance between the brow line and the nose base (2/3 R): **R = 315 px**, center (565, 437). Using the chin instead gave R = 373, and that ball ran past the top of the hair and outside the cheeks.
+- **Face width matches.** With R = 315, the side planes land on the temples and cheeks.
+- **Jaw and chin follow the measurements.** They are drawn at the measured jaw angles and chin, not at the Loomis default. The center line runs from the top of the ball to the measured chin.
+
+### Alignment with the reference (checked on `review/stage-3-over-reference.png`)
+
+**Lines that sit on the reference features:**
+- the eye line runs through the pupils;
+- the eye-width ticks are on the corners, and the space between the eyes is close to one eye width (110 px versus 120 and 125 px);
+- the nose-base line is at the bottom of the nostrils;
+- the mouth line is at the lip seam;
+- the dashed lines from the inner eye corners reach the nose wings;
+- the dashed lines from the pupils reach the mouth corners;
+- the jaw lines follow the edge of the beard.
+
+**Where this face differs from the Loomis averages.** Stage 3 shows these differences; the caption should say so rather than hide them.
+- **Lower third:** 288 px from nose base to chin, versus 210 px for the middle third (+0.25 R to the beard line; part of that is the beard).
+- **Eye line:** 0.14 R above halfway between the skull top and the chin. This depends on the skull-top estimate and the beard.
+- **Ears:** from y 512 to 710, about 0.2 R lower than "brow line to nose base". This fits a very slight forward tilt.
+
+### Open before stages 4–8 are generated
+
+1. Re-export stage 1 at 1600 px or more (1280×1600 minimum) and re-measure.
+2. Decide on the light side: mirror the reference, or keep the light from the right and say so in the caption.
+3. Record the generator and date.
+4. Get a review of the stage 2–3 overlay from someone who draws.

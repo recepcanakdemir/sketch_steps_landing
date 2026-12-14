@@ -1,0 +1,21 @@
+{
+  "origin": "AI-generated illustration supplied by the owner on 2026-12-14 (generator not recorded yet); fictional adult; not a photograph, not human artwork, not Sketch Steps output",
+  "stages": {"1": "stage-1-reference.png"},
+  "landmarks": {
+    "pupils": [[447, 499], [683, 495]],
+    "inner_eye_corners": [[510, 502], [620, 497]],
+    "outer_eye_corners": [[390, 505], [745, 497]],
+    "brow_y": 437,
+    "nose_base_y": 647,
+    "nose_wings": [[503, 630], [643, 632]],
+    "mouth_corners": [[473, 757], [672, 757]],
+    "chin_y": 935,
+    "skull_top_y": 150,
+    "ear_top_y": 512,
+    "ear_bottom_y": 710,
+    "jaw_angles": [[345, 840], [790, 835]],
+    "chin_half_width": 70,
+    "turn": 0,
+    "tilt": 0
+  }
+}
