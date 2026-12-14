@@ -453,3 +453,34 @@ No text, letters, symbols, signature or watermark. Output exactly 1600x2000 pixe
    - `upscale.7`, "derived from the upscaled stage 8".
 
 Stage 6 is derived from the approved stage 7 in the same way.
+
+## Stage 7 candidate 1 (2026-12-14): FAIL
+
+- **File:** `candidates/stage-7-candidate-1.png`, the owner's `stage-7-refined-shading.png`, sha256 `356886c6de99715a…`.
+- **Stage 8:** still frozen (`3c437faf44849f4a`).
+
+| Check | Result |
+|---|---|
+| Size | **FAIL**: 1122×1402, not 1600×2000. The owner's Desktop copy of stage 8 is also the 1122 px candidate (`5985061a…`), not the master. |
+| Framing | PASS. The shift is 0.0% against the reference and 0.25% against stage 8. |
+| Identity, hair, beard, clothing | PASS. It is the same drawing. |
+| Light | PASS. The face reads 184 on the image left and 121 on the right; light comes from the viewer's left. |
+| Simpler than stage 8 | **FAIL.** Correlation with stage 8 is 0.985 and the mean difference is only 13.6 levels. It is stage 8 lightened by about 6 levels, with the blacks lifted (darkest 1% is 57, against 39 in stage 8). |
+| 4–6 values | **FAIL.** The face histogram is still a continuous gradient; QA finds only 3 broad plateaus, not 4–6 separated values. |
+| Fine texture reduced | **FAIL.** 0.83 of stage 8; the target is 0.70 or less. At 2× the hair still has single strands and stray curls, the beard has individual hairs, and the eyelashes and iris pattern are still there. |
+| Artifacts | **FAIL.** The worm-like squiggle texture on the skin (cheek, forehead) is stronger than in stage 8 and reads as a generator pattern, not graphite. No letters or symbols. |
+| Stage 3 lines | PASS, because the geometry is unchanged from stage 8. |
+
+### Corrections for the next attempt
+
+1. **Use the 1600×2000 master** (`stage-8-master-1600x2000.png` on the Desktop) as the input. If the editor can only output about 1122×1402, deliver that size. Once the look is approved, it is upscaled to 1600×2000 with the documented stage 8 method and recorded as `upscale.7`.
+2. **Make a real simplification, not a lighter copy:**
+   - **Hair:** hair is 4–6 large curl masses, each a smooth value with a few broad stroke directions. No single strands or flyaways.
+   - **Beard and mustache:** one soft-edged toned mass with an irregular outer edge. No individual hairs.
+   - **Skin:** smooth blended graphite planes. No pores, grain or squiggle texture.
+   - **Eyes:** shaped by tone only. Iris as one mid-dark value with a catchlight; no lashes drawn individually.
+3. **Separate the values.** The lit forehead and image-left cheek (about 220), the turning planes (about 175), the shadow side (about 135), and hair, beard and shirt (about 100) should be visibly different steps, with soft transitions between them. A continuous photographic gradient does not meet this.
+4. **Keep the shapes.** The shadow shapes, the wall shadow, the neckline and every feature's position stay as they are.
+
+**Prompt addition:**
+"This must look clearly less finished than the input: replace every individual hair, eyelash, stubble mark and skin texture with smooth blended pencil tone; group the hair into a few large masses; no squiggly or worm-like texture; keep five distinct value steps."
