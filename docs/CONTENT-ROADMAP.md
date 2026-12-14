@@ -46,6 +46,19 @@ Topics chosen by the owner on 2026-12-01. Research: PR #20
 | 1 | How to Draw a Realistic Eye: Step-by-Step Pencil Tutorial | `/blog/how-to-draw-a-realistic-eye` (English version of the existing ja entry) | how to draw a realistic eye (2,400 / KD 26 %) | Written with all images, `status: "draft"`. **Open:** the owner must confirm the V2 eye set's source photo and rights; drawing review; English edit (`docs/editorial/how-to-draw-a-realistic-eye/review-en.md`) |
 | 2 | What Is the Loomis Method? A Beginner's Guide to Head Construction | `/blog/loomis-method` | loomis method (12,100 / KD 38 %) | Text draft only (`docs/editorial/loomis-method/draft.md`). **Blocked:** six required construction diagrams don't exist yet (`docs/editorial/loomis-method/assets.md`) |
 
+## In progress: English (US), 14–17 Dec 2026
+
+Owner request 2026-12-14. Briefs, artwork plan and blockers:
+`docs/editorial/US-ARTICLES-2026-12-14-TO-17-PLAN.md`. Evidence: Google Trends,
+US, past 12 months (relative interest only, no volumes). One PR per article.
+
+| Date | Article | URL | Status |
+|---|---|---|---|
+| Dec 14 | How to Draw a Self Portrait From a Photo | `/blog/how-to-draw-a-self-portrait` | Draft PR (branch `feature/en-self-portrait-from-photo`); drawing review open |
+| Dec 15 | How to Draw a Side Profile Step by Step | `/blog/how-to-draw-a-side-profile` (proposed) | Planned; diagrams can come from the head model |
+| Dec 16 | How to Draw a Nose Step by Step | `/blog/how-to-draw-a-nose` (proposed) | Planned; **blocked:** shaded pencil stages needed |
+| Dec 17 | How to Draw Lips Step by Step | `/blog/how-to-draw-lips` (proposed) | Planned; **blocked:** shaded pencil stages needed |
+
 ## Potential future content
 
 ### Researched (Spanish market, qualitative, 23 Nov 2026)
