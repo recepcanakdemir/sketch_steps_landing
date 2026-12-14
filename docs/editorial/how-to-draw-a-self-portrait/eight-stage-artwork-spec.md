@@ -362,3 +362,94 @@ The owner approved a controlled upscale of the existing candidate; it was not re
 - Run `scripts/self-portrait-stage-qa.py` after each one is delivered.
 
 **Pipeline change:** both scripts now accept stages that are larger than the 1122×1402 reference when the aspect matches. They analyze at reference scale and crop at full scale. The reference itself is still not publishable until a compliant version arrives.
+
+## Stage 8 frozen as the master portrait (2026-12-14)
+
+- `stage-8-finished-portrait.png` is frozen:
+  - its sha256 is in `stage-8.frozen.sha256`;
+  - the file is read-only in the working copy;
+  - `self-portrait-stage-qa.py` stops if the file ever differs from that hash.
+- Stages 7 → 4 are derived from it. Stage 8 itself is never edited.
+
+## Stage 7 production workflow: refined shading
+
+**Goal:** the same drawing one session earlier. The forms are modeled in 4–5 clear graphite values, before texture and the darkest accents are added.
+
+**Skill taught:** modeling form with a limited value scale.
+
+### Input
+
+- `stage-8-finished-portrait.png` (1600×2000), the only visual input. Do not use the photo reference: a photo invites the editor to re-render instead of simplify.
+
+### Value targets
+
+These come from stage 8, measured after removing fine texture.
+
+| | Stage 8 now | Stage 7 target |
+|---|---|---|
+| Paper / background | 250 | 245–250, unchanged |
+| Lit skin (forehead, image-left cheek, nose bridge) | ~200–225 | **V1 ≈ 220** |
+| Half-tone (turning planes, image-right forehead, under the cheekbones) | ~135–165 | **V2 ≈ 175** |
+| Shadow side of the face, eye sockets, under the nose and chin | ~100–135 | **V3 ≈ 135** |
+| Hair, beard, shirt, core shadows | ~60–100 | **V4 ≈ 100** |
+| Darkest accents (pupils, nostrils, lip seam, deepest hair) | ~40–60 | **V5 ≈ 75**: no black; the darkest 1% stays at 45 or above |
+
+### Remove
+
+- skin pores and grain;
+- single hairs and stray curls;
+- stubble dots, with the beard shown as a toned mass with a soft edge;
+- eyelash detail, the iris pattern and the darkest pupil value;
+- the crisp hatching texture in the shirt and background;
+- tiny highlights.
+
+### Keep exactly
+
+- **Shapes and placement:** the silhouette, the framing and every feature's position and shape (the stage 3 lines must still fit).
+- **Light:** light from the viewer's left. The shadow shapes and their edges stay where they are, softened but not moved.
+- **Hair:** the forehead fringe and the curl masses, as grouped values.
+- **Beard:** the beard and mustache outline.
+- **Shirt:** the shirt neckline.
+- **Wall shadow:** the soft wall shadow on the right.
+- **Medium:** graphite on paper. The strokes should be visible as broad, even hatching or blending. They must never read as flat digital fills, and there must be no hard-edged color bands.
+
+### Not allowed
+
+- posterizing, thresholding or "cutout/stamp" filters;
+- any new feature, change of expression or retouching of the face;
+- letters, symbols, signatures, watermarks or frames;
+- resizing or cropping. The output is exactly 1600×2000.
+
+### Suggested editing prompt (for an image-editing model, with stage 8 attached)
+
+```
+Edit this exact graphite pencil portrait into an earlier, less finished stage of the same drawing.
+Keep the identical person, pose, framing, proportions, hairstyle, beard and mustache shape,
+T-shirt, and the light coming from the viewer's left. Do not move or redraw any feature.
+Reduce it to about five clearly separated graphite values: paper white, light, half-tone, shadow,
+and a dark (not black) for hair and beard. Remove fine texture: no pores, no individual hairs,
+no stubble dots, no eyelash detail. Show hair and beard as soft-edged toned masses with a few
+broad stroke directions. Use broad even pencil hatching and blending, never flat digital fills,
+posterization or screen-print bands. Keep the darkest tones medium-dark gray, with no pure black.
+No text, letters, symbols, signature or watermark. Output exactly 1600x2000 pixels.
+```
+
+### Acceptance (run after delivery as `stage-7-refined-shading.png`)
+
+1. **Run `python3 scripts/self-portrait-stage-qa.py`.** It must pass every one of these:
+   - stage 8 unchanged;
+   - size 1600×2000;
+   - 4–6 value plateaus;
+   - darkest 1% at 45 or above;
+   - correlation with stage 8 of 0.80 or more (shadow shapes kept);
+   - fine texture at most 0.70 of stage 8;
+   - lighter than stage 8 overall.
+2. **Run `python3 scripts/self-portrait-stages.py --review`.** The framing shift against the reference must stay within 1.5%.
+3. **Check by eye** against the stage 3 overlay: eyes, nose base, mouth, ears and jaw sit on the lines.
+4. **Check at 100%:** the eyes, mouth, beard, hair and corners from `review/qa/`. Look for text-like marks, any screen-print banding, and smeared or invented features.
+5. **Record in `manifest.json`:**
+   - the stage 7 file;
+   - origin "AI-generated illustration, derived from stage 8 by image editing (tool, date)";
+   - `upscale.7`, "derived from the upscaled stage 8".
+
+Stage 6 is derived from the approved stage 7 in the same way.

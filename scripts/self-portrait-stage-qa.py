@@ -24,7 +24,8 @@ Expected ranges (the script prints PASS/CHECK, it never decides alone):
   stage 4: tone <= 3%, lines only, no hair/beard texture
   stage 5: tone <= 6%
   stage 6: 2-3 value plateaus (paper, one shadow tone, optional hair tone); IoU with stage 8 >= 0.55
-  stage 7: 4-6 plateaus, darkest 1% >= 45 (no black); correlation with stage 8 >= 0.80
+  stage 7: 4-6 plateaus, darkest 1% >= 45 (no black); correlation with stage 8 >= 0.80;
+           fine texture <= 0.70 of stage 8
   stage 8: darkest 1% <= 50
   darkness must increase 4 < 5 < 6 < 7 < 8
 """
@@ -109,6 +110,14 @@ def main(argv):
     st = {k: im.resize(ref.size, Image.LANCZOS) for k, im in full.items()}  # analysis at reference scale
     if 8 not in st:
         raise SystemExit("STOP: stage 8 (the approved finished portrait) comes first")
+    frozen = src / "stage-8.frozen.sha256"
+    if frozen.exists():  # stage 8 is the frozen master portrait (approved 2026-12-14)
+        import hashlib
+        want, name = frozen.read_text().split()
+        got = hashlib.sha256((src / name).read_bytes()).hexdigest()
+        if got != want:
+            raise SystemExit(f"STOP: {name} changed since it was frozen ({got[:12]} != {want[:12]})")
+        print(f"stage 8 master unchanged: {want[:16]}")
     out = src / "review" / "qa"
     out.mkdir(parents=True, exist_ok=True)
     x0, y0, x1, y1 = face_box(lm, ref.size)
@@ -134,6 +143,11 @@ def main(argv):
             r["shadow_iou_vs_8"] = round(float((m & m8).sum() / max((m | m8).sum(), 1)), 3)
         if k == 7:
             r["corr_vs_8"] = round(float(np.corrcoef(s.ravel(), s8.ravel())[0, 1]), 3)
+        if k in (6, 7):  # fine texture left, relative to stage 8 (expected <= 0.70 for 7, <= 0.45 for 6)
+            def fine(x):
+                g = np.asarray(Image.fromarray(x.astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), float)
+                return np.abs(x - g).mean()
+            r["fine_texture_vs_8"] = round(float(fine(a) / max(fine(gray(st[8])[y0:y1, x0:x1]), 1e-6)), 3)
         if k in (4, 5):
             ln = (a < paper - 60)
             r["lines_on_8_edges"] = round(float((ln & e8).sum() / max(ln.sum(), 1)), 3)
