@@ -170,9 +170,13 @@ export function articleStructuredData(
         mainEntityOfPage: url,
         headline: translation.title,
         description: translation.description,
-        image: [translation.heroImage, translation.socialImage]
-          .filter((img) => img !== undefined)
-          .map((img) => absoluteUrl(img.src)),
+        image: [
+          ...new Set(
+            [translation.heroImage, translation.socialImage, ...(translation.schemaImages ?? [])]
+              .filter((img) => img !== undefined)
+              .map((img) => absoluteUrl(img.src)),
+          ),
+        ],
         ...(translation.publishedAt ? { datePublished: translation.publishedAt } : {}),
         ...(translation.publishedAt
           ? { dateModified: translation.updatedAt ?? translation.publishedAt }

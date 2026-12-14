@@ -211,6 +211,7 @@ function validate(articles: Article[]): void {
 
       checkImage(`${where} hero`, translation.heroImage);
       if (translation.socialImage) checkImage(`${where} social image`, translation.socialImage);
+      translation.schemaImages?.forEach((img, i) => checkImage(`${where} schema image ${i + 1}`, img));
       translation.body.forEach((block, index) => {
         const blockAt = `${where} block ${index + 1}`;
         if (block.type === "image") checkImage(blockAt, block.image);

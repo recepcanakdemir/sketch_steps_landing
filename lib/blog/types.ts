@@ -93,6 +93,11 @@ export type ArticleTranslation = {
    * page; also listed in the BlogPosting `image`.
    */
   socialImage?: BlogImage;
+  /**
+   * Optional extra images for the BlogPosting `image` list in structured data
+   * (after the hero and social image; duplicates are dropped). Not rendered.
+   */
+  schemaImages?: BlogImage[];
   body: Block[];
 };
 

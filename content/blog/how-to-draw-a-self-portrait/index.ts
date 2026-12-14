@@ -59,7 +59,7 @@ const images = {
   ),
   seqProportions: jpg(
     "self-portrait-sequence-3-face-proportions",
-    "Proportion checks on blank paper over a light gray Loomis construction, in red: the eye line with tick marks at the corners of both eyes, a nose line and a mouth line, dashed lines from the inner eye corners to the sides of the nose and from the pupils to the corners of the mouth, short marks at the top and bottom of the ears, and two brackets from the top of the skull to the eye line and from the eye line to the chin, the lower one longer",
+    "Computed proportion checks in red over a light gray Loomis construction: the eye line with eye-corner ticks, nose and mouth lines, dashed alignment lines, ear marks and skull-to-chin brackets",
   ),
   seqFinished: jpg(
     "self-portrait-sequence-4-finished-graphite-portrait",
@@ -70,7 +70,7 @@ const images = {
     "how-to-draw-a-self-portrait-from-a-photo-hero",
     2400,
     1260,
-    "Three stages on the same three-quarter head and shoulders: a red cranium ball, side plane, center line and brow line over a faint outline; then the head drawn in lines with the eyes, nose, mouth, ears and hair placed; then the same drawing with the shadow side and the cast shadows under the nose, lip and jaw shaded gray",
+    "Three stages of one three-quarter head: red Loomis construction lines, then the features and hair drawn in line, then the shadow side and cast shadows shaded gray",
   ),
   setup: png(
     "self-portrait-photo-setup-window-light-camera-distance",
@@ -88,31 +88,31 @@ const images = {
     "self-portrait-mistake-camera-below-eye-level",
     2000,
     1300,
-    "The same three-quarter head from two camera positions, computed with a real camera perspective. Marked as a mistake, a camera below eye level and close: the underside of the jaw shows, the chin looks large and the red brow and nose lines arch upward. Marked as the fix, a camera at eye level: the brow and nose lines run straight across",
+    "The same three-quarter head from two camera heights. Mistake: a low, close camera shows under the jaw and bends the brow and nose lines up. Fix: at eye level they run straight",
   ),
   angle: png(
     "self-portrait-find-head-angle-center-line-brow-line",
     2000,
     1300,
-    "Two copies of a three-quarter head with short hair. On the left, the center line runs in red from the hairline down the bridge of the nose and through the lips to the chin, and the brow line runs in red along the eyebrows. On the right, over a light gray head, a red cranium ball sits inside the hair outline, with the oval side plane in red in front of the ear",
+    "A three-quarter head with the center line and brow line in red, and the same head with a red cranium ball fitted inside the hair and the oval side plane in front of the ear",
   ),
   proportions: png(
     "self-portrait-face-proportions-check-front-view",
     1600,
     2000,
-    "Front view of a face with proportion checks: brackets show the eye line halfway between the top of the skull, drawn dashed inside the hair, and the chin; the eye line is divided into five equal eye-widths; dashed lines drop from the inner eye corners to the sides of the nose and from the pupils to the corners of the mouth; dashed lines show the ear between the brow line and the bottom of the nose. Labels: Ear, Nose, Mouth",
+    "Front-view proportion checks: eyes halfway from skull top to chin, five eye-widths across, nose under the inner eye corners, mouth under the pupils, ears from brow to nose",
   ),
   blockIn: png(
     "self-portrait-block-in-hair-neck-shoulders",
     1600,
     2000,
-    "A three-quarter head and shoulders over light gray construction lines, with the hair mass, the neck and the shoulders blocked in in red: the hair as one shape around the skull with the hairline across the forehead, two neck lines from under the jaw and behind the ear, the neckline of the shirt and the shoulder lines sloping down from the neck",
+    "A three-quarter head and shoulders over light construction lines, with the hair blocked in as one red mass around the skull and red lines for the neck and shoulders",
   ),
   shadows: png(
     "self-portrait-shadow-shapes-light-and-shadow",
     1600,
     2000,
-    "A three-quarter head and shoulders lit from the viewer's left. The side of the face and the cheek on the right, the side of the nose, part of the hair and the far side of the neck are shaded light gray as the shadow; the cast shadows under the nose, under the lower lip and under the jaw on the neck are a darker gray",
+    "A three-quarter head lit from the viewer's left: the shadow side of the face, nose, hair and neck in light gray, and darker cast shadows under the nose, lower lip and jaw",
   ),
   eyesHigh: png(
     "self-portrait-mistake-eyes-too-high",
@@ -124,7 +124,7 @@ const images = {
     "how-to-draw-a-self-portrait-from-a-photo-overview",
     2400,
     3000,
-    "Self portrait from a photo in six numbered panels: 1, light from one side with the camera at least 5 feet away; 2, an arm's-length selfie next to a photo taken from about 5 feet; 3, the center line, brow line, cranium ball and side plane; 4, the proportion checks in front view; 5, the hair mass, neck and shoulder lines; 6, the light and shadow shapes",
+    "Six-panel guide to drawing a self portrait from a photo: the photo setup, selfie distance, head angle and Loomis construction, proportions, hair and neck block-in, light and shadow",
   ),
   og: png(
     "how-to-draw-a-self-portrait-og",
@@ -152,6 +152,7 @@ const article: Article = {
       publishedAt: "2026-12-14",
       heroImage: images.hero,
       socialImage: images.og,
+      schemaImages: [images.seqFinished],
       body: [
         {
           type: "paragraph",
@@ -328,13 +329,13 @@ const article: Article = {
           type: "image",
           image: images.seqConstruction,
           caption:
-            "2. The Loomis construction, computed from measurements of the reference: the cranium ball sized to the skull inside the hair, the side planes, the brow line and center line in red, and the jaw down to the chin (step 3).",
+            "2. The Loomis construction, computed from measurements of the reference: the cranium ball, sized from the distance between the brow line and the base of the nose so it sits inside the hair, the side planes, the brow line and center line in red, and the jaw down to the chin (step 3).",
         },
         {
           type: "image",
           image: images.seqProportions,
           caption:
-            "3. The proportion checks, computed from measurements of the same reference (step 4). Here the bracket from the eyes to the chin is a little longer than the one from the top of the skull to the eyes, because this face has a long lower third. The drawing follows the face, not the average.",
+            "3. The proportion checks, computed from measurements of the same reference (step 4). The top of the skull is estimated under the hair. Here the bracket from the eyes to the chin is a little longer than the one from the top of the skull to the eyes, because this face has a long lower third: that is this face's own proportion, not the \"eyes too high\" mistake shown below. The drawing follows the face, not the average.",
         },
         {
           type: "image",
