@@ -19,6 +19,8 @@ import {
   type Author,
   type BlogImage,
 } from "@/lib/blog/types";
+import { CAMPAIGN_TOKEN_MAX, CAMPAIGN_TOKEN_PATTERN, PAGE_CAMPAIGN_TOKENS, localizedToken } from "@/lib/campaign";
+import { articleCampaignToken } from "@/lib/blog/campaign";
 
 /**
  * Blog content loader (server only: it reads the file system at build time).
@@ -231,6 +233,29 @@ function validate(articles: Article[]): void {
     for (const id of article.related ?? []) {
       if (!ids.has(id)) errors.push(`Article "${article.id}": related article "${id}" does not exist`);
       if (id === article.id) errors.push(`Article "${article.id}": lists itself as related`);
+    }
+  }
+
+  // App Store campaign tokens (lib/campaign.ts): valid, short enough with the
+  // locale suffix, and unique across articles and site pages.
+  const tokens = new Map<string, string>(
+    Object.entries(PAGE_CAMPAIGN_TOKENS).map(([pagePath, token]) => [token, `page ${pagePath}`]),
+  );
+  for (const article of articles) {
+    if (article.fixture) continue;
+    const base = articleCampaignToken(article);
+    for (const locale of Object.keys(article.translations)) {
+      const token = localizedToken(base, locale);
+      if (!CAMPAIGN_TOKEN_PATTERN.test(token)) {
+        errors.push(
+          `Article "${article.id}" (${locale}): campaign token "${token}" must be 1-${CAMPAIGN_TOKEN_MAX} characters of a-z, 0-9 and "_"; set a shorter campaignToken`,
+        );
+      }
+      const owner = tokens.get(token);
+      if (owner && owner !== article.id) {
+        errors.push(`Article "${article.id}" (${locale}): campaign token "${token}" is already used by ${owner}`);
+      }
+      tokens.set(token, article.id);
     }
   }
 

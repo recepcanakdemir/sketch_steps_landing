@@ -114,6 +114,14 @@ export type Article = {
   author: string;
   /** Ids of related articles, shown in the reader's language when available. */
   related?: string[];
+  /**
+   * App Store campaign token for this article's English page (lib/campaign.ts):
+   * lowercase letters, digits and "_", unique, at most 30 characters with the
+   * "_<locale>" suffix other languages add. Defaults to "blog_<id>" without a
+   * leading "how-to-" and without "a/an/the". Never change it once published:
+   * App Store Connect reports per token.
+   */
+  campaignToken?: string;
   translations: Partial<Record<Locale, ArticleTranslation>>;
   /**
    * Local test content (content/blog/fixtures). Only loaded with

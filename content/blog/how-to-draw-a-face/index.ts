@@ -36,6 +36,7 @@ const images = {
 
 const article: Article = {
   id: "how-to-draw-a-face",
+  campaignToken: "blog_draw_face",
   category: "portraits",
   author: "team",
   translations: {
