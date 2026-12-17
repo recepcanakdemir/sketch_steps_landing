@@ -29,11 +29,41 @@ The old `/tiktok` and `/instagram` pages count as `tiktok` / `instagram`.
 3. Store links carry the code on to the stores:
    - **Google Play:** `&referrer=utm_source%3Dsketchsteps.app%26...%26utm_campaign%3D<code>`
      → Play Console acquisition reports.
-   - **App Store:** `?pt=<provider token>&ct=<code>&mt=8` → App Store Connect →
-     Analytics → Acquisition → Campaigns. Provider token in
-     `lib/site.ts` (`APP_STORE_PROVIDER_TOKEN`). Codes are capped at 30
-     characters (Apple's limit). A campaign shows only after installs from
+   - **App Store:** `https://apps.apple.com/app/apple-store/id6763632360?pt=<provider token>&ct=<code>&mt=8`
+     → App Store Connect → Analytics → Acquisition → Campaigns. Provider
+     token in `lib/site.ts` (`APP_STORE_PROVIDER_TOKEN`). Codes are capped at
+     30 characters (Apple's limit). A campaign shows only after installs from
      at least 5 Apple Accounts.
+
+## Per-page App Store campaign tokens
+
+Untagged visitors get the token of the page they are on, so App Store
+Connect shows downloads, paying users and proceeds per page
+(`lib/campaign.ts`). A tagged link's code (above) takes precedence.
+
+| Page | Token |
+|---|---|
+| `/` | `web_home` |
+| `/blog` | `web_blog` |
+| `/blog/loomis-method` | `blog_loomis_method` |
+| `/blog/how-to-draw-a-face` | `blog_draw_face` |
+| `/blog/how-to-draw-a-realistic-eye` | `blog_realistic_eye` |
+| `/blog/how-to-draw-a-self-portrait` | `blog_self_portrait` |
+| `/blog/how-to-draw-a-turkey` | `blog_draw_turkey` |
+| `/tiktok`, `/instagram` | `tiktok`, `instagram` (as before) |
+| other pages | `web_support`, `web_ios_privacy`, `web_android_privacy`, `web_account_deletion`; anything else `web_other` |
+
+- Other languages add `_<locale>`: `web_home_ja`, `blog_loomis_method_ja`.
+- New article: set `campaignToken` in its file, or it gets `blog_<id>`
+  without a leading "how-to-" and without "a/an/the". The build fails if a
+  token is invalid, longer than 30 characters with the locale suffix, or
+  already used. Never change a published article's token: reports are per
+  token.
+- The token map is built on the server (`lib/campaign-tokens.ts`) and read by
+  every store button through `useStoreUrls()` (`components/home/store-buttons.tsx`),
+  so it is already in the server HTML and follows client-side navigation.
+- Google Play links are unchanged: plain, or with the tagged link's referrer.
+- Structured data keeps the plain App Store listing URL.
 
 ## Where to read the numbers
 

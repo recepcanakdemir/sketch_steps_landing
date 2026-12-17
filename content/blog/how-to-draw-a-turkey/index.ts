@@ -37,6 +37,7 @@ const images = {
 
 const article: Article = {
   id: "how-to-draw-a-turkey",
+  campaignToken: "blog_draw_turkey",
   category: "animals",
   author: "team",
   related: ["how-to-draw-a-face"],

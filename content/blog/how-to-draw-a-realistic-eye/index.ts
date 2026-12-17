@@ -58,6 +58,7 @@ const overview: BlogImage = {
 
 const article: Article = {
   id: "how-to-draw-a-realistic-eye",
+  campaignToken: "blog_realistic_eye",
   category: "portraits",
   author: "team",
   related: ["how-to-draw-a-face"],

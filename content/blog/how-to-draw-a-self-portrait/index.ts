@@ -136,6 +136,7 @@ const images = {
 
 const article: Article = {
   id: "how-to-draw-a-self-portrait",
+  campaignToken: "blog_self_portrait",
   category: "portraits",
   author: "team",
   related: ["how-to-draw-a-face", "loomis-method", "how-to-draw-a-realistic-eye"],

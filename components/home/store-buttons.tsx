@@ -1,14 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import {
   type BrowserEnvironment,
   getBrowserEnvironment,
   tryOpenInNativeBrowser,
 } from "@/lib/in-app-browser";
-import { PLAIN_STORE_URLS, getStoreUrls } from "@/lib/attribution";
+import { usePageCampaignToken } from "@/components/campaign-tokens";
+import { getSource, storeUrls } from "@/lib/attribution";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,14 +49,17 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2";
 
 const noopSubscribe = () => () => {};
-const plainStoreUrls = () => PLAIN_STORE_URLS;
+const noSource = () => null;
 
 /**
- * Store URLs for this visit: plain in the server HTML, then carrying the
- * visitor's source (lib/attribution) once the page runs in the browser.
+ * Store URLs for this visit. The server HTML already carries the page's App
+ * Store campaign token (lib/campaign); in the browser, a visitor who came
+ * through a tagged link gets that link's token instead (lib/attribution).
  */
 export function useStoreUrls() {
-  return useSyncExternalStore(noopSubscribe, getStoreUrls, plainStoreUrls);
+  const pageToken = usePageCampaignToken();
+  const source = useSyncExternalStore(noopSubscribe, getSource, noSource);
+  return useMemo(() => storeUrls(source, pageToken), [source, pageToken]);
 }
 
 export function useBrowserEnvironment() {

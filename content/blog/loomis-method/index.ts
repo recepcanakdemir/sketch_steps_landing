@@ -101,6 +101,7 @@ const images = {
 
 const article: Article = {
   id: "loomis-method",
+  campaignToken: "blog_loomis_method",
   category: "loomis-method",
   author: "team",
   related: ["how-to-draw-a-face", "how-to-draw-a-realistic-eye"],

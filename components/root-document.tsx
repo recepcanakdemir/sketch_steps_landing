@@ -4,8 +4,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 
 import { SiteAnalytics } from "@/components/analytics";
+import { CampaignTokensProvider } from "@/components/campaign-tokens";
 import { SourceTracking } from "@/components/source-tracking";
 import type { Locale } from "@/i18n/config";
+import { pageCampaignTokenMap } from "@/lib/campaign-tokens";
 import { fontVariables } from "@/lib/fonts";
 
 /**
@@ -42,7 +44,7 @@ export async function RootDocument({
       ) : null}
       <body>
         <NextIntlClientProvider messages={clientMessages}>
-          {children}
+          <CampaignTokensProvider tokens={pageCampaignTokenMap()}>{children}</CampaignTokensProvider>
           <SiteAnalytics />
         </NextIntlClientProvider>
         <Analytics />

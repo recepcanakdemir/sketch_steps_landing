@@ -1,3 +1,4 @@
+import { appStoreCampaignUrl } from "@/lib/campaign";
 import { APP_STORE_PROVIDER_TOKEN, APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/site";
 
 /**
@@ -13,9 +14,10 @@ import { APP_STORE_PROVIDER_TOKEN, APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/
  *   left in the address bar: rewriting the URL makes Vercel count a second
  *   page view.
  * - The legacy /tiktok and /instagram pages count as "tiktok" / "instagram".
- * - Store links carry the source on to the stores: Google Play referrer, and
- *   App Store campaign token once APP_STORE_PROVIDER_TOKEN is set, so Play
- *   Console and App Store Connect report installs per link.
+ * - Store links carry the source on to the stores: Google Play referrer and
+ *   App Store campaign token, so Play Console and App Store Connect report
+ *   installs per link. Without a source, App Store links carry the current
+ *   page's token instead (lib/campaign.ts).
  */
 
 export const SOURCE_PARAM = "s";
@@ -54,38 +56,26 @@ export function getSource(): string | null {
 
 export type StoreUrls = { appStore: string; googlePlay: string };
 
-export const PLAIN_STORE_URLS: StoreUrls = {
-  appStore: APP_STORE_URL,
-  googlePlay: GOOGLE_PLAY_URL,
-};
-
-/** Store URLs carrying the visitor's source, or the plain URLs if untagged. */
-export function attributedStoreUrls(source: string | null): StoreUrls {
-  if (!source) return PLAIN_STORE_URLS;
-  const token = source.replace(/\//g, "_");
+/**
+ * Store URLs for a visit. App Store: the tagged link's token when the visitor
+ * came through one, otherwise the current page's token (lib/campaign).
+ * Google Play: carries the tagged link's code as before; untagged visits get
+ * the plain listing URL.
+ */
+export function storeUrls(source: string | null, pageToken: string): StoreUrls {
+  const sourceToken = source ? source.replace(/\//g, "_") : null;
 
   const appStore = APP_STORE_PROVIDER_TOKEN
-    ? `${APP_STORE_URL}?${new URLSearchParams({
-        pt: APP_STORE_PROVIDER_TOKEN,
-        ct: token,
-        mt: "8",
-      })}`
+    ? appStoreCampaignUrl(sourceToken ?? pageToken)
     : APP_STORE_URL;
 
+  if (!sourceToken) return { appStore, googlePlay: GOOGLE_PLAY_URL };
   const referrer = new URLSearchParams({
     utm_source: "sketchsteps.app",
     utm_medium: "referral",
-    utm_campaign: token,
+    utm_campaign: sourceToken,
   }).toString();
   const googlePlay = `${GOOGLE_PLAY_URL}&${new URLSearchParams({ referrer })}`;
 
   return { appStore, googlePlay };
-}
-
-let cachedUrls: StoreUrls | undefined;
-
-/** Stable snapshot of this page load's store URLs (for useSyncExternalStore). */
-export function getStoreUrls(): StoreUrls {
-  cachedUrls ??= attributedStoreUrls(getSource());
-  return cachedUrls;
 }
