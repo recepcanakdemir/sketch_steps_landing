@@ -10,11 +10,11 @@ import type { Article, BlogImage } from "@/lib/blog/types";
  * Data pack: TRENDS-DATA-PACK-US-2026-12.md (owner's research folder).
  * Brief and review notes: docs/editorial/how-to-draw-a-self-portrait/.
  *
- * Images: diagrams computed by scripts/self-portrait-diagrams.py from one 3D
- * portrait bust (scripts/portrait_head.py) built on the Loomis landmarks of
- * scripts/loomis-diagrams.py: outlines, hidden lines, form and cast shadows
- * and both camera comparisons are computed (no image generator, photo or
- * tracing). They are diagrams of a model, not pencil drawings of a person.
+ * Images (v2, 2026-12-18, supplied by the owner): AI-generated line drawings of
+ * a fictional man (the selfie head is the same drawing, warped), with labels,
+ * guide lines and measurements added in code. The photo setup plan is drawn in
+ * code. The social image is the hero at 1200x630. They replace the diagrams of
+ * scripts/self-portrait-diagrams.py: do not run that script into public/.
  * No photo of a real person is used or published.
  *
  * "From Photo to Finished Portrait" (four images, scripts/self-portrait-stages.py,
@@ -70,7 +70,7 @@ const images = {
     "how-to-draw-a-self-portrait-from-a-photo-hero",
     2400,
     1260,
-    "Three stages of one three-quarter head: red Loomis construction lines, then the features and hair drawn in line, then the shadow side and cast shadows shaded gray",
+    "Three stages of one three-quarter head of a man with curly hair: red Loomis construction lines, then the features and hair in line, then the shadow shapes in gray",
   ),
   setup: png(
     "self-portrait-photo-setup-window-light-camera-distance",
@@ -82,7 +82,7 @@ const images = {
     "self-portrait-mistake-arms-length-selfie-distortion",
     2000,
     1300,
-    "The same head shown at the same height in two photos. Marked as a mistake, an arm's-length selfie: the face looks narrower and the ears almost disappear behind the cheeks. Marked as the fix, a photo from about 5 feet away, zoomed in: the ears and the width of the face look normal",
+    "The same front-view head twice. Mistake, an arm's-length selfie: a bigger nose and thinner ears. Fix, a photo from about 5 feet away, zoomed in: the nose and ears look normal",
   ),
   height: png(
     "self-portrait-mistake-camera-below-eye-level",
@@ -94,7 +94,7 @@ const images = {
     "self-portrait-find-head-angle-center-line-brow-line",
     2000,
     1300,
-    "A three-quarter head with the center line and brow line in red, and the same head with a red cranium ball fitted inside the hair and the oval side plane in front of the ear",
+    "A three-quarter head with the center line and brow line in red, and the same head with a red cranium ball fitted inside the hair and the oval side plane over the temple and ear",
   ),
   proportions: png(
     "self-portrait-face-proportions-check-front-view",
@@ -106,19 +106,19 @@ const images = {
     "self-portrait-block-in-hair-neck-shoulders",
     1600,
     2000,
-    "A three-quarter head and shoulders over light construction lines, with the hair blocked in as one red mass around the skull and red lines for the neck and shoulders",
+    "A three-quarter head in light gray with the skull ball, the hair outlined in red as one big mass around it, and red lines for the neck and shoulders",
   ),
   shadows: png(
     "self-portrait-shadow-shapes-light-and-shadow",
     1600,
     2000,
-    "A three-quarter head lit from the viewer's left: the shadow side of the face, nose, hair and neck in light gray, and darker cast shadows under the nose, lower lip and jaw",
+    "A three-quarter head lit from the viewer's left: the shadow side of the face, hair and neck in light gray, and darker cast shadows under the nose, lower lip and jaw",
   ),
   eyesHigh: png(
     "self-portrait-mistake-eyes-too-high",
     2000,
     1300,
-    "Two front-view heads. Marked as a mistake, the eyes sit above the middle of the head and the skull above them is too small, shown by unequal red brackets. Marked as the fix, the eyes sit halfway between the top of the skull and the chin, shown by two equal brackets",
+    "Two front-view heads. Mistake: the eyes sit too high and the skull above them is too small, with unequal red brackets. Fix: the eyes sit halfway down, with two equal brackets",
   ),
   overview: png(
     "how-to-draw-a-self-portrait-from-a-photo-overview",
@@ -151,6 +151,7 @@ const article: Article = {
         "Take a photo that's easy to draw from, find the angle of your head, check the proportions against the photo, then block in the hair and the shadow shapes.",
       status: "published",
       publishedAt: "2026-12-14",
+      updatedAt: "2026-12-18",
       heroImage: images.hero,
       socialImage: images.og,
       schemaImages: [images.seqFinished],
@@ -189,7 +190,7 @@ const article: Article = {
           type: "image",
           image: images.distance,
           caption:
-            "The same head in both pictures, computed with a real camera perspective and shown at the same height. At arm's length (left) the face narrows and the ears almost vanish; from about 5 feet (right) the proportions look normal.",
+            "An illustration of the same head. At arm's length (left) the nose looks bigger and the ears thinner; from about 5 feet (right) the proportions look normal.",
         },
         { type: "heading", level: 3, text: "Keep the camera at eye level" },
         {
@@ -200,7 +201,7 @@ const article: Article = {
           type: "image",
           image: images.height,
           caption:
-            "Computed with a real camera perspective: a camera held low and close (left) shows the underside of the jaw and bends the brow and nose lines upward. At eye level (right) they run straight across the face.",
+            "A camera held low and close (left) shows the underside of the jaw and bends the brow and nose lines upward. At eye level (right) they run straight across the face.",
         },
         { type: "heading", level: 3, text: "Use window light from one side" },
         {
@@ -242,7 +243,7 @@ const article: Article = {
           type: "image",
           image: images.angle,
           caption:
-            "Left: the center line and the brow line show how the head turns and tilts. Right: the cranium ball fitted to the skull, inside the hair, with the side plane in front of the ear.",
+            "Left: the center line and the brow line show how the head turns and tilts. Right: the cranium ball fitted to the skull, inside the hair, with the side plane over the temple and ear.",
         },
 
         { type: "heading", level: 2, text: "Step 4: Check the proportions against your photo" },
@@ -296,7 +297,7 @@ const article: Article = {
           type: "image",
           image: images.shadows,
           caption:
-            "Light from the left, with the shadows computed on a 3D model: the shadow side (light gray) and the darker cast shadows under the nose, the lower lip and the jaw.",
+            "Light from the left: the shadow side (light gray) and the darker cast shadows under the nose, the lower lip and the jaw.",
         },
 
         { type: "heading", level: 2, text: "Step 7: Refine the features and build up the tones" },
@@ -318,7 +319,7 @@ const article: Article = {
         { type: "heading", level: 2, text: "From Photo to Finished Portrait" },
         {
           type: "paragraph",
-          text: "Here are the construction and proportion steps applied to one face, and the kind of result they lead to. The portrait and the finished drawing are **AI-generated illustrations of a fictional person**: not a photo of a real person, and not a drawing made by hand. The construction and proportion lines are computed from measurements of that portrait. The work in between, blocking in the hair and mapping the shadows, is covered in steps 5 and 6 above.",
+          text: "Here are the construction and proportion steps applied to one face, and the kind of result they lead to. The portrait and the finished drawing are **AI-generated illustrations of a fictional person**: not a photo of a real person, and not a drawing made by hand. The head illustrations in the steps above are AI-generated too. The construction and proportion lines here are computed from measurements of the portrait. The work in between, blocking in the hair and mapping the shadows, is covered in steps 5 and 6 above.",
         },
         {
           type: "image",

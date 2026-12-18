@@ -126,3 +126,12 @@ Until one of these exists, the computed diagrams stay. The article does not clai
 - [ ] **publishedAt:** set to 2026-12-14. If the merge happens on a later UTC day, change it to that day before merging.
 - [ ] **Optional upgrade:** a finished pencil self portrait would strengthen the article. That means either real Sketch Steps stages from a rights-cleared self photo of a team member, or a hand-drawn sequence. It isn't available; nothing has been substituted.
 - [ ] **After deploy:** URL Inspection in Search Console; Bing submission.
+
+## Images v2 (2026-12-18)
+
+The owner replaced the ten computed diagrams with new illustrations (same file
+names and sizes): AI-generated line drawings of a fictional man, with labels and
+guide lines added in code. The social image was rebuilt from the new hero.
+Captions that described computed camera perspective or 3D shadows were
+corrected. The four "From Photo to Finished Portrait" images are unchanged.
+The independent human anatomy/artwork review is still open.
