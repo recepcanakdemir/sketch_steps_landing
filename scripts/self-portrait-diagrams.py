@@ -5,6 +5,9 @@
 
 Output: public/blog/how-to-draw-a-self-portrait/<name>.png
 
+SUPERSEDED 2026-12-18: the published images are now the owner's v2 illustrations.
+Running this script would overwrite them; change OUT_DIR first.
+
 Method: every head is one 3D portrait bust (scripts/portrait_head.py), ray-marched and drawn
 as lines and flat tones. The bust is built on the landmarks of the Loomis construction in
 scripts/loomis-diagrams.py (imported, not changed): the ball is the unit sphere, brow line
