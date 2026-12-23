@@ -101,19 +101,19 @@ export async function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden pb-16 pt-6 sm:pb-24 lg:pb-28 lg:pt-10"
+      className="relative overflow-hidden pb-16 pt-3 sm:pb-24 sm:pt-6 lg:pb-28 lg:pt-10"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:px-8">
         <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
           {/* Download milestone leads the hero, centred in the text column. */}
-          <SocialProof className="mb-5 sm:mb-7" />
+          <SocialProof className="mb-4 sm:mb-7" />
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-ink-soft sm:text-sm">
             <span className="h-2 w-2 rounded-full bg-crimson" aria-hidden="true" />
             {t("eyebrow")}
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-balance font-display text-[clamp(36px,11vw,42px)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[64px]"
+            className="mt-4 sm:mt-5 text-balance font-display text-[clamp(36px,11vw,42px)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[64px]"
           >
             {t.rich("title", {
               accent: (chunks) => (
@@ -137,13 +137,14 @@ export async function Hero() {
               ),
             })}
           </h1>
-          {/* One-sentence definition of the app: what it does, the method,
-              what you learn. Kept short so the store buttons stay close. */}
-          <p className="mx-auto mt-6 max-w-[34rem] text-pretty text-base leading-7 text-ink-soft sm:text-lg sm:leading-8 lg:mx-0">
+          {/* One-sentence definition of the app (what it does, the method).
+              Kept short, with tighter spacing on phones, so the store
+              buttons stay in the first screen. */}
+          <p className="mx-auto mt-5 max-w-[34rem] text-pretty text-base leading-7 text-ink-soft sm:mt-6 sm:text-lg sm:leading-8 lg:mx-0">
             {t("description")}
           </p>
 
-          <div id={HERO_CTA_ID} className="mt-7">
+          <div id={HERO_CTA_ID} className="mt-5 sm:mt-7">
             <StoreBadges size="medium" location="hero" align="start" />
           </div>
           <a
