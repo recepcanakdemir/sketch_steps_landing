@@ -19,7 +19,12 @@ know goes into these docs, not only into a chat.
 
 ### Product positioning (keep all copy consistent with this)
 
-- **Homepage H1:** "Learn to Draw Portraits, Step by Step."
+- **Homepage H1:** "Learn to Draw Portraits from Your Photos" (owner-approved
+  2026-12, branch `feature/homepage-geo-p1`; until that branch is deployed,
+  production still shows "Learn to Draw Portraits, Step by Step.").
+- **Hero label:** "Drawing app for iPhone, iPad and Android"; hero
+  description: "Sketch Steps turns your photos into step-by-step drawing
+  lessons using the Loomis method." (same branch).
 - **Core capability:** turn your photos into step-by-step drawing guides,
   based on the Loomis method.
 - **Also in the app:**
@@ -228,6 +233,14 @@ Full guide: `docs/blog.md`.
   step-by-step drawing guides" label, verified product facts, WebPage and
   SoftwareApplication JSON-LD).
 - **Sitemap:** 14 URLs.
+- **Prepared, not deployed (Draft PR, `feature/homepage-geo-p1`):** new
+  homepage H1 in all five languages ("Learn to Draw Portraits from Your
+  Photos" and translations), shorter hero description, hero label "Drawing
+  app for iPhone, iPad and Android", and a "Learn" section with up to three
+  article cards (en: face, Loomis method, self-portrait; es: face; ja: face,
+  Loomis, realistic eye; hidden in de and fr, which have no articles). No
+  changes to tracking, metadata, JSON-LD, sitemap or robots. Details:
+  `docs/SEO-GEO-STATUS.md` §2.
 - **Google Rich Results Test** (live `/`, both English articles, the
   Spanish article): all items valid; only optional warnings (date-only
   `datePublished`/`dateModified` without a timezone; no `aggregateRating`,

@@ -1,7 +1,8 @@
 # SEO / GEO status
 
 Last updated: **2026-11-25 (UTC)**, after PR #17 was merged and deployed.
-Update this file whenever production changes.
+Update this file whenever production changes. §2 updated 2026-12-23 (UTC)
+for the prepared homepage refresh; §1 still describes the 2026-11-25 state.
 
 **Labels used in this document:**
 - **Verified:** checked directly, with the date and the method given.
@@ -35,8 +36,22 @@ running `scripts/check-seo.py` on the downloaded HTML and sitemap.
 
 ## 2. Implemented, not deployed
 
-Nothing. Everything prepared on `feature/geo-homepage-facts` and
-`feature/es-content-seo` shipped with PR #17.
+### Homepage refresh (`feature/homepage-geo-p1`, Draft PR, owner-approved 2026-12)
+
+**Repo**, verified locally on 2026-12-23 (production build, `scripts/check-seo.py`
+with no issues, browser checks). Not live until the owner approves the
+production deploy.
+
+| Area | Change |
+|---|---|
+| H1 (all five languages) | en "Learn to Draw Portraits from Your Photos"; es "Aprende a dibujar retratos con tus fotos"; de "Porträts zeichnen lernen – mit deinen Fotos"; fr "Apprenez à dessiner des portraits avec vos photos"; ja "写真から学ぶ、人物画の描き方。" Replaces "Learn to Draw Portraits, Step by Step." and its translations. |
+| Hero | Label "Drawing app for iPhone, iPad and Android" (translated); shorter description "Sketch Steps turns your photos into step-by-step drawing lessons using the Loomis method." (translated). German hero copy rewritten to read naturally. |
+| "Learn" section | New homepage section with up to three article cards (`HOMEPAGE_ARTICLES` in `lib/blog/index.ts`): en face, Loomis method, self-portrait; es face; ja face, Loomis, realistic eye. Hidden in de and fr (no articles). Cards use full-height portrait thumbnails and short summaries from `messages/*.json`. |
+| Unchanged | Page titles and meta descriptions, canonical, hreflang, JSON-LD, sitemap, robots.txt, App Store campaign tokens, Google Play referrer, `?s=` attribution, cookies (none), scripts. Verified by comparing the built HTML with production. |
+| Performance | Local mobile Lighthouse: en/es 98, CLS 0.013. Adds about 170 KB (card images) in en and about 290 KB in ja (card images plus about 120 KB of extra Japanese font for the new kanji). Final numbers to be measured on the Vercel Preview and after deploy. |
+
+After deploy: move this into §1, update `CLAUDE.md` §9 and add a
+`docs/SEO-GEO-CHANGELOG.md` entry (`docs/DEPLOYMENT-CHECKLIST.md` §5).
 
 ## 3. Search Console, Bing and analytics configuration
 
