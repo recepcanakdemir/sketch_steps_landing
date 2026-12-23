@@ -9,8 +9,9 @@
       "language": "Language"
     },
     "hero": {
-      "eyebrow": "Turn your photos into step-by-step drawing guides",
-      "title": "Learn to Draw Portraits, <accent>Step by Step.</accent>",
+      "eyebrow": "Drawing app for iPhone, iPad and Android",
+      "title": "Learn to Draw Portraits <accent>from Your Photos</accent>",
+      "description": "Sketch Steps turns your photos into step-by-step drawing tutorials using the Loomis method. Learn facial proportions, head construction and shading at your own pace.",
       "secondaryCta": "See how it works",
       "tags": [
         "Portraits",
@@ -159,6 +160,12 @@
           "alt": "Tutorial ready screen for a golden retriever drawing"
         }
       ]
+    },
+    "learn": {
+      "eyebrow": "Free guides",
+      "title": "Learn the Art of Portrait Drawing",
+      "lead": "Step-by-step guides to the method behind every Sketch Steps tutorial, from the first construction lines to a finished portrait.",
+      "all": "Browse all articles"
     },
     "faq": {
       "eyebrow": "FAQ",

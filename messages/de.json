@@ -9,8 +9,9 @@
       "language": "Sprache"
     },
     "hero": {
-      "eyebrow": "Verwandle Fotos in Zeichenanleitungen",
-      "title": "Lerne Porträts zu zeichnen – <accent>Schritt für Schritt.</accent>",
+      "eyebrow": "Zeichen-App für iPhone, iPad und Android",
+      "title": "Porträts zeichnen lernen – <accent>mit deinen Fotos</accent>",
+      "description": "Sketch Steps macht aus deinen Fotos Schritt-für-Schritt-Zeichenanleitungen nach der Loomis-Methode. Lerne Gesichtsproportionen, Kopfkonstruktion und Schattieren in deinem eigenen Tempo.",
       "secondaryCta": "So funktioniert’s",
       "tags": [
         "Porträts",
@@ -159,6 +160,12 @@
           "alt": "Fertiges Tutorial zum Zeichnen eines Golden Retrievers"
         }
       ]
+    },
+    "learn": {
+      "eyebrow": "Kostenlose Anleitungen",
+      "title": "Die Kunst des Porträtzeichnens",
+      "lead": "Schritt-für-Schritt-Anleitungen zur Methode hinter jedem Sketch-Steps-Tutorial – von den ersten Konstruktionslinien bis zum fertigen Porträt.",
+      "all": "Alle Artikel ansehen"
     },
     "faq": {
       "eyebrow": "FAQ",

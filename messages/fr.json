@@ -9,8 +9,9 @@
       "language": "Langue"
     },
     "hero": {
-      "eyebrow": "Vos photos en guides de dessin pas à pas",
-      "title": "Apprenez à dessiner des portraits, <accent>étape par étape.</accent>",
+      "eyebrow": "Application de dessin pour iPhone, iPad et Android",
+      "title": "Apprenez à dessiner des portraits <accent>avec vos photos</accent>",
+      "description": "Sketch Steps transforme vos photos en tutoriels de dessin pas à pas, fondés sur la méthode Loomis. Apprenez les proportions du visage, la construction de la tête et les ombres à votre rythme.",
       "secondaryCta": "Voir comment ça marche",
       "tags": [
         "Portraits",
@@ -159,6 +160,12 @@
           "alt": "Écran de tutoriel prêt pour dessiner un golden retriever"
         }
       ]
+    },
+    "learn": {
+      "eyebrow": "Guides gratuits",
+      "title": "L’art du portrait, pas à pas",
+      "lead": "Des guides pas à pas sur la méthode qui se cache derrière chaque tutoriel Sketch Steps, des premières lignes de construction au portrait terminé.",
+      "all": "Voir tous les articles"
     },
     "faq": {
       "eyebrow": "FAQ",

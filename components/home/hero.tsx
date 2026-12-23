@@ -113,7 +113,7 @@ export async function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-5 text-balance font-display text-[42px] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[64px]"
+            className="mt-5 text-balance font-display text-[clamp(36px,11vw,42px)] font-extrabold leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[64px]"
           >
             {t.rich("title", {
               accent: (chunks) => (
@@ -137,8 +137,13 @@ export async function Hero() {
               ),
             })}
           </h1>
+          {/* One-sentence definition of the app: what it does, the method,
+              what you learn. Kept short so the store buttons stay close. */}
+          <p className="mx-auto mt-6 max-w-[34rem] text-pretty text-base leading-7 text-ink-soft sm:text-lg sm:leading-8 lg:mx-0">
+            {t("description")}
+          </p>
 
-          <div id={HERO_CTA_ID} className="mt-8">
+          <div id={HERO_CTA_ID} className="mt-7">
             <StoreBadges size="medium" location="hero" align="start" />
           </div>
           <a
