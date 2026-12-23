@@ -165,7 +165,13 @@
       "eyebrow": "Free guides",
       "title": "Learn the Art of Portrait Drawing",
       "lead": "Step-by-step guides to the method behind every Sketch Steps tutorial, from the first construction lines to a finished portrait.",
-      "all": "Browse all articles"
+      "all": "Browse all articles",
+      "summaries": {
+        "how-to-draw-a-face": "Nine pencil stages, from a single circle to a finished, shaded portrait.",
+        "loomis-method": "How Andrew Loomis's ball-and-plane method helps you draw a head from any angle.",
+        "how-to-draw-a-self-portrait": "Draw yourself from a photo: find the head angle, check proportions, add shadows.",
+        "how-to-draw-a-realistic-eye": "A realistic pencil eye in nine stages, from the first guidelines to the catchlight."
+      }
     },
     "faq": {
       "eyebrow": "FAQ",

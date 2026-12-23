@@ -165,7 +165,10 @@
       "eyebrow": "Guías gratuitas",
       "title": "Aprende el arte del retrato",
       "lead": "Guías paso a paso sobre el método que hay detrás de cada tutorial de Sketch Steps, desde las primeras líneas de construcción hasta el retrato terminado.",
-      "all": "Ver todos los artículos"
+      "all": "Ver todos los artículos",
+      "summaries": {
+        "how-to-draw-a-face": "Nueve etapas a lápiz: de un simple círculo a un retrato terminado y sombreado."
+      }
     },
     "faq": {
       "eyebrow": "Preguntas frecuentes",

@@ -18,26 +18,32 @@ export function formatDate(date: string, locale: Locale) {
  *
  * `imageFit="contain"` shows the whole hero image instead of cropping it to
  * the 4:3 frame: wide diagrams (three heads with labels, three drawing
- * stages) fill the width with white above and below, and portrait-format
- * drawings sit on a paper-white mat with the chin and every label visible.
- * Nothing is scaled up past the frame or stretched.
+ * stages) fill the width on white, so no label or stage is cut off; upright
+ * or square drawings use the full frame height, hair to chin, on a light
+ * paper tone with softly faded side edges so the drawing's own paper blends
+ * into it. Nothing is stretched.
+ *
+ * `summary` replaces the article excerpt on the card (the homepage uses
+ * shorter, complete sentences that fit three lines).
  */
 export function ArticleCard({
   entry,
   categoryLabel,
   headingLevel = 3,
   imageFit = "cover",
+  summary,
 }: {
   entry: BlogEntry;
   categoryLabel: string;
   headingLevel?: 2 | 3;
   imageFit?: "cover" | "contain";
+  summary?: string;
 }) {
   const { translation, locale } = entry;
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const { width, height } = translation.heroImage;
-  // Wider than the 4:3 frame: let it use the full width; otherwise leave a
-  // small mat around the drawing.
+  // Wider than the 4:3 frame: full width on white. Otherwise full height on
+  // a paper tone close to the drawings' own background.
   const wide = width / height > 4 / 3;
 
   return (
@@ -45,12 +51,22 @@ export function ArticleCard({
       <div
         className={cn(
           "relative aspect-[4/3] overflow-hidden",
-          imageFit === "contain" ? "border-b border-line bg-white" : "bg-sand/40",
+          imageFit === "contain"
+            ? cn("border-b border-line", wide ? "bg-white" : "bg-[#f4f3f1]")
+            : "bg-sand/40",
         )}
       >
         {imageFit === "contain" ? (
-          <div className={cn("absolute inset-0", wide ? "px-1 py-3" : "p-4")}>
-            <div className="relative h-full w-full">
+          <div className={cn("absolute inset-0", wide && "px-1 py-3")}>
+            <div
+              className={cn(
+                "relative mx-auto h-full",
+                wide
+                  ? "w-full"
+                  : "max-w-full [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]",
+              )}
+              style={wide ? undefined : { aspectRatio: `${width} / ${height}` }}
+            >
               <Image
                 src={translation.heroImage.src}
                 alt=""
@@ -86,7 +102,7 @@ export function ArticleCard({
           </Link>
         </Heading>
         <p className="mt-2 line-clamp-3 text-pretty text-base leading-7 text-ink-soft">
-          {translation.excerpt ?? translation.description}
+          {summary ?? translation.excerpt ?? translation.description}
         </p>
         {translation.publishedAt ? (
           <p className="mt-auto pt-4 text-sm font-semibold text-ink-soft">

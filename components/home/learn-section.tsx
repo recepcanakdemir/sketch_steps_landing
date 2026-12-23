@@ -57,6 +57,11 @@ export async function LearnSection({
               entry={entry}
               categoryLabel={tBlog(`categories.${categoryKey(entry.article.category)}`)}
               imageFit="contain"
+              summary={
+                t.has(`summaries.${entry.article.id}`)
+                  ? t(`summaries.${entry.article.id}`)
+                  : undefined
+              }
             />
           ))}
         </div>
