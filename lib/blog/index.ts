@@ -412,3 +412,16 @@ export function sitemapArticles(): { article: Article; entries: BlogEntry[] }[] 
     }))
     .filter(({ entries }) => entries.length > 0);
 }
+
+/**
+ * Articles to feature outside the blog (e.g. the homepage "Learn" section):
+ * the given article ids in order, keeping only those published and indexable
+ * in this language, up to `limit`. Returns [] when the language has none,
+ * so callers can hide the section until localized articles exist.
+ */
+export function featuredEntries(locale: Locale, articleIds: string[], limit = 3): BlogEntry[] {
+  const entries = getBlogEntries(locale).filter(isIndexable);
+  return articleIds
+    .flatMap((id) => entries.find((entry) => entry.article.id === id) ?? [])
+    .slice(0, limit);
+}

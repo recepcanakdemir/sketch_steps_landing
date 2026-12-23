@@ -8,6 +8,7 @@ import {
 import { Features } from "@/components/home/features";
 import { HERO_CTA_ID, Hero, SiteHeader } from "@/components/home/hero";
 import { DrawingDemo, HowItWorks } from "@/components/home/how-it-works";
+import { LearnSection } from "@/components/home/learn-section";
 import { StickyCta } from "@/components/home/sticky-cta";
 import { InAppBrowserNotice } from "@/components/home/store-buttons";
 
@@ -28,6 +29,7 @@ export function HomePage() {
           <DrawingDemo />
           <Features />
           <ScreenGallery />
+          <LearnSection />
           <Faq />
           <FinalCta />
         </main>

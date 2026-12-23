@@ -9,8 +9,9 @@
       "language": "Idioma"
     },
     "hero": {
-      "eyebrow": "Convierte tus fotos en guías de dibujo paso a paso",
-      "title": "Aprende a dibujar retratos, <accent>paso a paso.</accent>",
+      "eyebrow": "App de dibujo para iPhone, iPad y Android",
+      "title": "Aprende a dibujar retratos <accent>con tus fotos</accent>",
+      "description": "Sketch Steps convierte tus fotos en lecciones de dibujo paso a paso con el método Loomis.",
       "secondaryCta": "Mira cómo funciona",
       "tags": [
         "Retratos",
@@ -159,6 +160,15 @@
           "alt": "Pantalla de tutorial listo para dibujar un golden retriever"
         }
       ]
+    },
+    "learn": {
+      "eyebrow": "Guías gratuitas",
+      "title": "Aprende el arte del retrato",
+      "lead": "Guías paso a paso sobre el método que hay detrás de cada tutorial de Sketch Steps, desde las primeras líneas de construcción hasta el retrato terminado.",
+      "all": "Ver todos los artículos",
+      "summaries": {
+        "how-to-draw-a-face": "Nueve etapas a lápiz: de un simple círculo a un retrato terminado y sombreado."
+      }
     },
     "faq": {
       "eyebrow": "Preguntas frecuentes",

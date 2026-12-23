@@ -9,8 +9,9 @@
       "language": "言語"
     },
     "hero": {
-      "eyebrow": "写真を、ステップごとの描き方ガイドに",
-      "title": "人物画の描き方を、\u200b<accent>ステップごとに。</accent>",
+      "eyebrow": "iPhone・iPad・Android対応の描き方学習アプリ",
+      "title": "写真から学ぶ、\u200b<accent>人物画の描き方。</accent>",
+      "description": "Sketch Stepsなら、好きな写真を使ってルーミス法で人物画を一歩ずつ学べます。",
       "secondaryCta": "使い方を見る",
       "tags": [
         "人物画",
@@ -159,6 +160,17 @@
           "alt": "ゴールデンレトリバーを描くチュートリアルの完成画面"
         }
       ]
+    },
+    "learn": {
+      "eyebrow": "無料ガイド",
+      "title": "人物画の描き方を学ぶ",
+      "lead": "Sketch Stepsのチュートリアルの土台にある描き方を、最初のアタリ線から完成した人物画まで、ステップごとに解説しています。",
+      "all": "記事をすべて見る",
+      "summaries": {
+        "how-to-draw-a-face": "1つの円から陰影のある人物画まで、鉛筆で顔を描く9つの段階を解説。",
+        "loomis-method": "球と側面で頭を組み立てる、ルーミス式の基本を図で解説。",
+        "how-to-draw-a-realistic-eye": "円と十字のアタリから仕上げまで、鉛筆でリアルな目を描く9つの段階。"
+      }
     },
     "faq": {
       "eyebrow": "よくある質問",
