@@ -16,7 +16,7 @@
       "tags": [
         "人物画",
         "ペット・動物",
-        "無料チュートリアル"
+        "アニメ"
       ],
       "tagsLabel": "描けるもの",
       "frontAlt": "Sketch Stepsのステップビューア。鉛筆で描く人物画チュートリアルの最終ステップ（9/9）を表示",
@@ -38,12 +38,12 @@
         },
         {
           "title": "スタイルを選ぶ",
-          "body": "「Realistic Paper Portrait」「Digital Clean Portrait」「Animal Drawing」から選べます。",
+          "body": "「Realistic Paper Portrait」「Digital Clean Portrait」「Animal Drawing」などの描画スタイルから選べます。",
           "alt": "Realistic Paper Portrait、Digital Clean Portrait、Animal Drawingを選べるスタイル選択画面"
         },
         {
           "title": "チュートリアルが完成",
-          "body": "写真が8〜9ステップのお絵かきチュートリアルになります。元の写真と並べて確認できます。",
+          "body": "写真がステップごとのお絵かきチュートリアルになります。元の写真と並べて確認できます。ほとんどのスタイルで、9ステップか、より細かい16ステップかを選べます。",
           "alt": "元の写真の横に9ステップの鉛筆画が表示されたチュートリアル完成画面"
         },
         {
@@ -78,26 +78,30 @@
         "alt": "最初のアタリの円から完成した絵まで、人物画チュートリアルの全ステップ"
       },
       "styles": {
-        "title": "3つの\u200bチュートリアルスタイル",
+        "title": "チュートリアル\u200bスタイル",
         "body": "写真や好みの描き方に合わせて、スタイルを選べます。",
         "items": [
           {
             "name": "Realistic Paper Portrait",
-            "detail": "紙に鉛筆・9ステップ"
+            "detail": "紙に鉛筆・9または16ステップ"
           },
           {
             "name": "Digital Clean Portrait",
-            "detail": "すっきりした線・8ステップ"
+            "detail": "すっきりした線・9ステップ"
           },
           {
             "name": "Animal Drawing",
-            "detail": "ペット・野生動物・9ステップ"
+            "detail": "ペット・野生動物・9または16ステップ"
+          },
+          {
+            "name": "Anime・Objects・Cars・Couples",
+            "detail": "バージョン2.1の新スタイル"
           }
         ]
       },
       "animals": {
         "title": "ペットや動物も",
-        "body": "iPhone・iPadでは、「Animal Drawing」スタイルで、ペットや野生動物の写真もステップごとのチュートリアルになります。",
+        "body": "「Animal Drawing」スタイルで、ペットや野生動物の写真もステップごとのチュートリアルになります。",
         "alt": "ゴールデンレトリバーを描くチュートリアルの全9ステップ"
       },
       "traceAi": {
@@ -121,7 +125,7 @@
       },
       "freeTutorials": {
         "title": "無料チュートリアル",
-        "body": "人物画から動物まで、用意されたチュートリアルですぐに練習を始められます。",
+        "body": "iPhone・iPad版では、人物画から動物まで、無料のチュートリアルですぐに練習を始められます。",
         "alt": "人物画と動物のお絵かきチュートリアルが並ぶ無料チュートリアルのライブラリ"
       },
       "gallery": {
@@ -182,7 +186,7 @@
         },
         {
           "question": "Sketch\u00a0Stepsで\u200b何を\u200b描けるように\u200bなりますか？",
-          "answer": "ルーミス法による人物画や顔、iPhone・iPadでは「Animal Drawing」スタイルによるペットや動物、そしてTracing Studioの動物・アニメ・乗り物などのカテゴリにある線画です。"
+          "answer": "ルーミス法による人物画や顔、「Animal Drawing」スタイルによるペットや動物、新しいスタイルによるアニメ・身の回りの物・車・カップルの似顔絵、そしてTracing Studioの動物・アニメ・乗り物などのカテゴリにある線画です。"
         },
         {
           "question": "初心者でも\u200b使えますか？",
@@ -190,30 +194,30 @@
         },
         {
           "question": "自分の写真を\u200b使えますか？",
-          "answer": "はい。写真ライブラリにある顔写真や、カメラで撮影した写真からガイドを作成できるので、毎回の練習をあなただけのものにできます。"
+          "answer": "はい。写真ライブラリにある顔写真や、カメラで撮影した写真からガイドを作成できるので、毎回の練習をあなただけのものにできます。人物の写真のほか、ペットや動物、身の回りの物、車、カップルの写真も使えます。"
         },
         {
           "question": "Trace AIとは？",
-          "answer": "Trace AIは、写真を鉛筆・木炭・水彩などのタッチのトレース用画像に変換する機能です。結果は保存したり、トレースに使ったりできます。選べるスタイルはiPhone版とAndroid版で異なります。"
+          "answer": "Trace AIは、写真を鉛筆・木炭・水彩などのタッチのトレース用画像に変換する機能です。結果は保存したり、トレースに使ったりできます。このページに掲載しているスタイルはiPhone版のものです。"
         },
         {
           "question": "トレース機能は\u200bありますか？",
-          "answer": "はい。トレーススタジオでは、ガイド付きの参考画像の上から直接練習しながら、人物画の構造を学べます。"
+          "answer": "はい。Tracing Studioでは、2つの方法で参考画像を実際の紙に写せます。「Draw with Camera」では、スマートフォンを紙の上に固定し、カメラ映像に重なった参考画像を見ながらなぞります。「Draw on Screen」では、画面を明るくして紙を画面の上に置き、透けて見える画像をなぞります。用意されたテンプレート、自分の写真、Trace AIの画像をトレースでき、不透明度・サイズ・回転・反転・グリッドも調整できます。完成した絵の写真撮影や、描いている様子の動画撮影もできます。"
         },
         {
           "question": "アプリは\u200b無料ですか？",
-          "answer": "Sketch StepsはApp StoreまたはGoogle Playから無料でダウンロードできます。iPhone・iPad版では無料チュートリアルも利用できます。料金やプレミアムオプションは、購入前にアプリ内で表示されます。"
+          "answer": "Sketch StepsはApp StoreまたはGoogle Playから無料でダウンロードできます。AIによるチュートリアルやTrace AI画像の作成には、有効なサブスクリプションまたはコイン（アプリ内課金）が必要です。iPhone・iPad版では、用意済みのステップ形式の無料チュートリアルも利用できます（Android版にはありません）。料金やプレミアムオプションは、購入前にアプリ内で表示されます。"
         },
         {
           "question": "Android版は\u200bありますか？",
-          "answer": "はい。Sketch StepsはGoogle Playで配信中です。一部の機能やスタイルはAndroid版で異なります。このページの画面はiPhone版のものです。"
+          "answer": "はい。Sketch StepsはGoogle Playで配信中です。一部の機能はAndroid版で異なります。たとえば、用意済みの無料チュートリアルはiPhone・iPad版のみです。購入にSketch Stepsのアカウント作成は不要です。このページの画面はiPhone版のものです。iPhone・iPad版はiOS 18以降に対応し11言語で、Android版はAndroid 7.0以降に対応し15言語で利用できます。"
         }
       ]
     },
     "finalCta": {
       "title": "次の1枚は、\u200bここから。",
       "lead": "Sketch Stepsをダウンロードして、次の写真をステップごとのお絵かきレッスンにしましょう。",
-      "facts": "無料ダウンロード · アプリ内課金あり · iPhone・iPad（iOS 18以降）· Android"
+      "facts": "無料ダウンロード · アプリ内課金あり · iPhone・iPad（iOS 18以降）· Android（7.0以降）"
     },
     "footer": {
       "label": "フッター",

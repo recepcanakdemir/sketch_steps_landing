@@ -14,6 +14,36 @@ indexable content or crawler access.
 
 ---
 
+## Unreleased: product information for version 2.1.0 (local only, not deployed)
+
+- **Branch:** `feature/product-info-2-1-0` (local, no upstream, not committed).
+  Base: `main` at `7849b55` (PR #29, homepage GEO, deployed 2026-12-23).
+- **Why a separate entry:** PR #29 is being measured at T+7 (window ends
+  2026-12-30), T+14 (2027-01-06) and T+28 (2027-01-20). When this branch is
+  deployed, record its deploy date (UTC) here so its effect can be told apart
+  from PR #29 in the analysis.
+- **Unchanged:** H1, hero heading, hero description, hero layout and store
+  buttons, the article section, titles, meta descriptions, OG
+  text, canonicals, hreflang, robots, sitemap, campaign tokens, Play referrer
+  logic, scripts.
+- **Changed (all five homepages, plus the noindex `/instagram` and `/tiktok`
+  copies):**
+  - product copy: 9 or 16 steps in most styles (Digital Clean Portrait: 9),
+    the 2.1 styles (Anime, Objects, Cars, Couples), Animal Drawing without an
+    iPhone-only label, free tutorials marked iPhone/iPad only, session
+    photo/video, Android 7.0+, 15 Android languages, fuller tracing, pricing
+    and platform FAQs in es/fr/de/ja; the Android FAQ (all five) says some
+    features differ and that buying needs no Sketch Steps account; the
+    English account FAQ no longer says Android needs Google sign-in to buy
+    (owner-confirmed; privacy policies unchanged);
+  - hero feature badge: the third badge "Free tutorials" (and its four
+    translations) is now "Anime" (ja: アニメ), because free ready-made
+    tutorials are iPhone/iPad only and the hero speaks to Android users too.
+    Visible hero text changed, so note this deploy in the T+14/T+28 analysis;
+  - SoftwareApplication JSON-LD: `operatingSystem` and `featureList`.
+- Sources: App Store and Google Play listings, version 2.1.0, checked
+  2026-12-23 and 2026-12-24. Verified list: `docs/editorial/standards.md` §4.
+
 ## 2026-12-01: English realistic-eye article and Loomis explainer prepared (draft PR, not deployed)
 
 - **Branch:** `feature/us-eye-loomis-articles` (Draft PR). **Nothing is

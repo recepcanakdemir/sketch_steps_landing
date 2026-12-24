@@ -16,7 +16,7 @@
       "tags": [
         "Portraits",
         "Pets & animals",
-        "Free tutorials"
+        "Anime"
       ],
       "tagsLabel": "What you can draw",
       "frontAlt": "Sketch Steps step viewer showing step 9 of 9 of a pencil portrait tutorial",
@@ -38,12 +38,12 @@
         },
         {
           "title": "Pick a style",
-          "body": "Choose Realistic Paper Portrait, Digital Clean Portrait or Animal Drawing.",
+          "body": "Choose a drawing style, such as Realistic Paper Portrait, Digital Clean Portrait or Animal Drawing.",
           "alt": "Style picker with Realistic Paper Portrait, Digital Clean Portrait and Animal Drawing"
         },
         {
           "title": "Get your tutorial",
-          "body": "Your photo becomes a drawing tutorial of 8 or 9 steps, with the original photo alongside.",
+          "body": "Your photo becomes a step-by-step drawing tutorial, with the original photo alongside. In most styles you can choose 9 steps, or 16 for more detail.",
           "alt": "Tutorial ready screen showing a 9-step pencil portrait next to the original photo"
         },
         {
@@ -78,26 +78,30 @@
         "alt": "All steps of a portrait tutorial, from the first construction circle to the finished drawing"
       },
       "styles": {
-        "title": "Three tutorial styles",
+        "title": "Tutorial styles",
         "body": "Pick the look that fits your photo and the way you like to draw.",
         "items": [
           {
             "name": "Realistic Paper Portrait",
-            "detail": "Pencil on paper · 9 steps"
+            "detail": "Pencil on paper · 9 or 16 steps"
           },
           {
             "name": "Digital Clean Portrait",
-            "detail": "Clean lines · 8 steps"
+            "detail": "Clean lines · 9 steps"
           },
           {
             "name": "Animal Drawing",
-            "detail": "Pets & wildlife · 9 steps"
+            "detail": "Pets & wildlife · 9 or 16 steps"
+          },
+          {
+            "name": "Anime, Objects, Cars and Couples",
+            "detail": "New in version 2.1"
           }
         ]
       },
       "animals": {
         "title": "Pets and animals, too",
-        "body": "On iPhone and iPad, the Animal Drawing style turns photos of pets and wildlife into step-by-step tutorials.",
+        "body": "The Animal Drawing style turns photos of pets and wildlife into step-by-step tutorials.",
         "alt": "All nine steps of a golden retriever drawing tutorial"
       },
       "traceAi": {
@@ -121,7 +125,7 @@
       },
       "freeTutorials": {
         "title": "Free tutorials",
-        "body": "Start practicing right away with ready-made tutorials, from portraits to animals.",
+        "body": "On iPhone and iPad, start practicing right away with free ready-made tutorials, from portraits to animals.",
         "alt": "Free tutorials library with portrait and animal drawing tutorials"
       },
       "gallery": {
@@ -185,7 +189,7 @@
         },
         {
           "question": "What can I learn to draw with Sketch Steps?",
-          "answer": "Portraits and faces, step by step with the Loomis method. On iPhone and iPad, the Animal Drawing style also turns photos of pets and other animals into tutorials. In Tracing Studio you can trace ready-made line drawings of animals, anime, cars, fruits and vegetables, and portraits."
+          "answer": "Portraits and faces, step by step with the Loomis method. The Animal Drawing style also turns photos of pets and other animals into tutorials, and newer styles cover anime, everyday objects, cars and couple portraits. In Tracing Studio you can trace ready-made line drawings of animals, anime, cars, fruits and vegetables, and portraits."
         },
         {
           "question": "Is Sketch Steps suitable for beginners?",
@@ -193,30 +197,30 @@
         },
         {
           "question": "Is the app free?",
-          "answer": "Sketch Steps is free to download on the App Store and Google Play. Creating AI tutorials and Trace AI images requires an active subscription or coins, which are in-app purchases. On iPhone and iPad, the ready-made tutorials are free and need no coins. Prices are shown in the app before you buy."
+          "answer": "Sketch Steps is free to download on the App Store and Google Play. Creating AI tutorials and Trace AI images requires an active subscription or coins, which are in-app purchases. On iPhone and iPad, the app also includes free ready-made step-by-step tutorials that need no coins; the Android app doesn’t include them. Prices are shown in the app before you buy."
         },
         {
           "question": "Which devices does Sketch Steps work on?",
-          "answer": "Sketch Steps is available for iPhone and iPad with iOS 18 or later on the App Store, and for Android on Google Play. Both versions turn your photos into step-by-step Loomis tutorials and include Trace AI and a tracing studio, but some drawing styles and options differ; the screenshots on this page are from the iPhone app. The iPhone and iPad app is available in 11 languages, and the Android app in 14."
+          "answer": "Sketch Steps is available for iPhone and iPad with iOS 18 or later on the App Store, and for Android on Google Play. Both versions turn your photos into step-by-step Loomis tutorials and include Trace AI and a tracing studio, but some features differ: for example, the free ready-made tutorials are only in the iPhone and iPad app. The screenshots on this page are from the iPhone app. The Android app needs Android 7.0 or later. The iPhone and iPad app is available in 11 languages, and the Android app in 15."
         },
         {
           "question": "Can I use my own photos?",
-          "answer": "Yes. Choose a photo from your library or take one with the camera, and crop it before your tutorial is created. Both versions work with portrait photos; on iPhone and iPad you can also use photos of animals. The tutorials are generated by AI, so they can occasionally be imperfect, and results vary from photo to photo."
+          "answer": "Yes. Choose a photo from your library or take one with the camera, and crop it before your tutorial is created. Both versions work with portrait photos and photos of pets and other animals, and the newer styles also work with photos of objects, cars and couples. The tutorials are generated by AI, so they can occasionally be imperfect, and results vary from photo to photo."
         },
         {
           "question": "How does tracing work?",
-          "answer": "Tracing Studio helps you put a reference on real paper in two ways. With Draw with Camera, you prop your phone above the paper and see the reference over the live camera view. With Draw on Screen, you turn up the brightness and lay paper over the screen. You can trace ready-made templates, your own photos or a Trace AI image, which turns a photo into a reference in a drawing style such as pencil, charcoal or watercolor. The available AI styles differ between iPhone and Android."
+          "answer": "Tracing Studio helps you put a reference on real paper in two ways. With Draw with Camera, you prop your phone above the paper and see the reference over the live camera view. With Draw on Screen, you turn up the brightness and lay paper over the screen. You can trace ready-made templates, your own photos or a Trace AI image, which turns a photo into a reference in a drawing style such as pencil, charcoal or watercolor. You can also adjust opacity, size and rotation, flip the image and add a grid, and take a photo of your finished drawing or record a video of your drawing session. The AI styles shown on this page are from the iPhone app."
         },
         {
           "question": "Do I need an account, and what happens to my photos?",
-          "answer": "No account is needed to start. On Android, you sign in with Google only when you buy, restore purchases or choose to sign in from Settings. Photos you upload for AI generation are deleted from our storage within one hour after the request finishes, and no later than seven days after upload. AI Loomis tutorials are kept for 90 days so you can open them again, then deleted. The iOS and Android privacy policies, linked at the bottom of this page, have the details."
+          "answer": "No account is needed to start, and you can buy without creating a Sketch Steps account. On Android, signing in with Google is optional and lets you back up and restore your purchases. Photos you upload for AI generation are deleted from our storage within one hour after the request finishes, and no later than seven days after upload. AI Loomis tutorials are kept for 90 days so you can open them again, then deleted. The iOS and Android privacy policies, linked at the bottom of this page, have the details."
         }
       ]
     },
     "finalCta": {
       "title": "Your Next Portrait Starts Here.",
       "lead": "Download Sketch Steps and turn your next photo into a step-by-step drawing lesson.",
-      "facts": "Free download · In-app purchases · iPhone and iPad (iOS 18 or later) · Android"
+      "facts": "Free download · In-app purchases · iPhone and iPad (iOS 18 or later) · Android (7.0 or later)"
     },
     "footer": {
       "label": "Footer",

@@ -16,7 +16,7 @@
       "tags": [
         "Retratos",
         "Mascotas y animales",
-        "Tutoriales gratis"
+        "Anime"
       ],
       "tagsLabel": "Qué puedes dibujar",
       "frontAlt": "Visor de pasos de Sketch Steps con el paso 9 de 9 de un tutorial de retrato a lápiz",
@@ -38,12 +38,12 @@
         },
         {
           "title": "Elige un estilo",
-          "body": "Escoge Realistic Paper Portrait, Digital Clean Portrait o Animal Drawing.",
+          "body": "Escoge un estilo de dibujo, como Realistic Paper Portrait, Digital Clean Portrait o Animal Drawing.",
           "alt": "Selector de estilos con Realistic Paper Portrait, Digital Clean Portrait y Animal Drawing"
         },
         {
           "title": "Recibe tu tutorial",
-          "body": "Tu foto se convierte en un tutorial de dibujo de 8 o 9 pasos, con la foto original al lado.",
+          "body": "Tu foto se convierte en un tutorial de dibujo paso a paso, con la foto original al lado. En la mayoría de los estilos puedes elegir 9 pasos, o 16 para más detalle.",
           "alt": "Pantalla de tutorial listo con un retrato a lápiz de 9 pasos junto a la foto original"
         },
         {
@@ -78,26 +78,30 @@
         "alt": "Todos los pasos de un tutorial de retrato, desde el primer círculo de construcción hasta el dibujo terminado"
       },
       "styles": {
-        "title": "Tres estilos de tutorial",
+        "title": "Estilos de tutorial",
         "body": "Elige el estilo que mejor encaje con tu foto y con tu forma de dibujar.",
         "items": [
           {
             "name": "Realistic Paper Portrait",
-            "detail": "Lápiz sobre papel · 9 pasos"
+            "detail": "Lápiz sobre papel · 9 o 16 pasos"
           },
           {
             "name": "Digital Clean Portrait",
-            "detail": "Líneas limpias · 8 pasos"
+            "detail": "Líneas limpias · 9 pasos"
           },
           {
             "name": "Animal Drawing",
-            "detail": "Mascotas y fauna · 9 pasos"
+            "detail": "Mascotas y fauna · 9 o 16 pasos"
+          },
+          {
+            "name": "Anime, Objects, Cars y Couples",
+            "detail": "Nuevos en la versión 2.1"
           }
         ]
       },
       "animals": {
         "title": "También mascotas y animales",
-        "body": "En iPhone y iPad, el estilo Animal Drawing convierte fotos de mascotas y animales salvajes en tutoriales paso a paso.",
+        "body": "El estilo Animal Drawing convierte fotos de mascotas y animales salvajes en tutoriales paso a paso.",
         "alt": "Los nueve pasos de un tutorial de dibujo de un golden retriever"
       },
       "traceAi": {
@@ -121,7 +125,7 @@
       },
       "freeTutorials": {
         "title": "Tutoriales gratis",
-        "body": "Empieza a practicar ya con tutoriales listos para usar, desde retratos hasta animales.",
+        "body": "En iPhone y iPad, empieza a practicar ya con tutoriales gratis listos para usar, desde retratos hasta animales.",
         "alt": "Biblioteca de tutoriales gratis con tutoriales de dibujo de retratos y animales"
       },
       "gallery": {
@@ -180,7 +184,7 @@
         },
         {
           "question": "¿Qué puedo aprender a dibujar con Sketch Steps?",
-          "answer": "Retratos y caras con el método Loomis; en iPhone y iPad, también mascotas y otros animales con el estilo Animal Drawing; y dibujos de líneas de Tracing Studio en categorías como animales, anime y vehículos."
+          "answer": "Retratos y caras con el método Loomis; mascotas y otros animales con el estilo Animal Drawing; anime, objetos cotidianos, coches y retratos de pareja con los estilos más recientes; y dibujos de líneas de Tracing Studio en categorías como animales, anime y vehículos."
         },
         {
           "question": "¿Sketch Steps es adecuado para principiantes?",
@@ -188,30 +192,30 @@
         },
         {
           "question": "¿Puedo usar mis propias fotos?",
-          "answer": "Sí. Puedes generar guías a partir de fotos de caras de tu galería o de una foto nueva tomada con la cámara, para que cada sesión de práctica sea personal."
+          "answer": "Sí. Puedes generar guías a partir de fotos de caras de tu galería o de una foto nueva tomada con la cámara, para que cada sesión de práctica sea personal. Además de retratos, puedes usar fotos de mascotas y otros animales, de objetos, de coches y de parejas."
         },
         {
           "question": "¿Qué es Trace AI?",
-          "answer": "Trace AI convierte una foto en una referencia para calcar con un estilo de dibujo, como lápiz, carboncillo o acuarela. Puedes guardar el resultado o usarlo para calcar. Los estilos disponibles no son los mismos en iPhone que en Android."
+          "answer": "Trace AI convierte una foto en una referencia para calcar con un estilo de dibujo, como lápiz, carboncillo o acuarela. Puedes guardar el resultado o usarlo para calcar. Los estilos que se muestran en esta página son los de la app para iPhone."
         },
         {
           "question": "¿La app permite calcar?",
-          "answer": "Sí. El estudio de calco te permite practicar directamente sobre referencias guiadas mientras aprendes la construcción de cada retrato."
+          "answer": "Sí. Tracing Studio te ayuda a pasar una referencia a papel de dos maneras. Con Draw with Camera, colocas el móvil sobre el papel y ves la referencia sobre la imagen de la cámara en directo. Con Draw on Screen, subes el brillo y pones el papel sobre la pantalla. Puedes calcar plantillas listas para usar, tus propias fotos o una imagen de Trace AI, y ajustar la opacidad, el tamaño, la rotación, la orientación y una cuadrícula. También puedes hacer una foto de tu dibujo terminado o grabar un vídeo de tu sesión de dibujo."
         },
         {
           "question": "¿La app es gratis?",
-          "answer": "Sketch Steps se puede descargar gratis desde el App Store o Google Play. En iPhone y iPad incluye tutoriales gratis. Los precios y las opciones premium se muestran en la app antes de cualquier compra."
+          "answer": "Sketch Steps se puede descargar gratis desde el App Store o Google Play. Para crear tutoriales con IA e imágenes de Trace AI necesitas una suscripción activa o monedas, que son compras dentro de la app. En iPhone y iPad incluye además tutoriales paso a paso gratuitos ya preparados; la app para Android no los incluye. Los precios y las opciones premium se muestran en la app antes de cualquier compra."
         },
         {
           "question": "¿Hay versión para Android?",
-          "answer": "Sí. Sketch Steps está disponible en Google Play. Algunas funciones y estilos son distintos en Android; las capturas de esta página son de la app para iPhone."
+          "answer": "Sí. Sketch Steps está disponible en Google Play. Algunas funciones son distintas en Android: por ejemplo, los tutoriales gratuitos ya preparados solo están en la app para iPhone y iPad. Puedes comprar sin crear una cuenta de Sketch Steps. Las capturas de esta página son de la app para iPhone. La app para iPhone y iPad necesita iOS 18 o posterior y está disponible en 11 idiomas; la de Android necesita Android 7.0 o posterior y está disponible en 15."
         }
       ]
     },
     "finalCta": {
       "title": "Tu próximo retrato empieza aquí.",
       "lead": "Descarga Sketch Steps y convierte tu próxima foto en una clase de dibujo paso a paso.",
-      "facts": "Descarga gratuita · Compras dentro de la app · iPhone y iPad (iOS 18 o posterior) · Android"
+      "facts": "Descarga gratuita · Compras dentro de la app · iPhone y iPad (iOS 18 o posterior) · Android (7.0 o posterior)"
     },
     "footer": {
       "label": "Pie de página",

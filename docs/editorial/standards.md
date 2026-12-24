@@ -86,16 +86,76 @@ the first article is published; correct them here, not per article.
 
 Only claims that are true in the current app and already stated on the
 website may be used. Source of truth: `messages/en.json` (Home) and the store
-listings. Currently verified:
+listings. Currently verified (App Store and Google Play listings, version
+2.1.0, checked 2026-12-23):
 
 - Turns a photo into a step-by-step drawing tutorial; portrait tutorials
   start with Loomis construction lines and build up to a finished sketch.
-- Styles: Realistic Paper Portrait (9 steps), Digital Clean Portrait
-  (8 steps), Animal Drawing (9 steps).
 - Steps can be viewed one at a time or as a scrolling list, with the original
   photo alongside.
-- Free tutorials are included; pricing and premium options are shown in the
-  app. Available on the App Store and Google Play.
+- **Step counts:** in most styles the user chooses 9 steps, or 16 for more
+  detail. The iOS 2.1.0 notes name Paper Portrait, Animal, Anime, Objects and
+  Cars; Google Play says "most styles". Say "9 or 16 steps in most styles";
+  never "every style". Exception: Digital Clean Portrait shows **9 steps** on
+  iOS (owner, 2026-12-24, correcting an earlier note); don't give it 16.
+- **Styles on both platforms:** Realistic Paper Portrait, Animal Drawing,
+  Anime (pencil or color), Objects, Cars, Couples (couple portraits; both
+  platforms confirmed by the owner, 2026-12-24). Digital Clean Portrait: named
+  on iOS, 9 steps (owner, 2026-12-24); Play lists "digital portraits" (same
+  style assumed, not confirmed; no Android screenshots yet). Step options of
+  Couples are not stated: give no count for Couples.
+- **Tracing (both platforms):** Tracing Studio with Draw with Camera and
+  Draw on Screen; opacity, size, rotation, flip and grid controls; ready-made
+  templates (animals, anime, cars, fruits and vegetables, portraits).
+  Trace AI turns a photo into a tracing reference in a drawing style. The
+  Play listing (2.1.0) names the same six styles as the iPhone app screenshot
+  (Clean Pencil, Bold Charcoal, Anime Ink, Architectural Line, Soft Sketch,
+  Watercolor); the App Store description still lists five older names. Until
+  this is settled, say the shown styles are from the iPhone app; don't claim
+  the lists are the same or different. "Trace AI" is the name used in the iPhone
+  app; the Play listing describes the function without that name.
+- **Free tutorials (iOS only):** free ready-made step-by-step tutorials are
+  on iPhone and iPad and **not on Android** (owner, 2026-12-24). Always add the
+  platform. Don't confuse them with Tracing Studio's ready-to-trace templates,
+  which are a separate feature on both platforms.
+- **Tracing Studio extras:** a photo of the finished drawing or a video of the
+  drawing session. Each platform's own store listing states it (App Store,
+  version 2.1: "Take a photo of your finished drawing or record a video of the
+  session"; Play 2.1.0 says the same), checked 2026-12-24; not yet confirmed
+  in app screenshots. Never infer an iOS feature from the Play listing or the
+  other way round: each claim needs that platform's own source. Overlay lock
+  and focus mode: Play only, unconfirmed on iOS, so name the platform. Torch
+  (Play) and flashlight (iOS). My Generations keeps creations for 90 days (both
+  listings; the privacy FAQ already says so, leave that text alone).
+- **Paid:** free download; AI generation needs an active subscription or
+  coins (in-app purchases). On iOS, coins can also be bought on the free plan,
+  without a subscription (owner, 2026-12-24). Prices and coin packages are
+  localized and differ by market: never quote prices, coin quantities or a
+  cost per generation.
+- **Platforms:** iPhone and iPad with iOS/iPadOS 18 or later; Android 7.0 or
+  later. Languages: iOS 11, Android 15.
+- **Account:** no account needed to start (both listings). Buying needs no
+  Sketch Steps account: on Android the owner confirmed this (2026-12-24) and
+  the Play listing (2.1.0) says you can buy without signing in and back up
+  purchases with Google. The homepage account FAQ was corrected accordingly
+  (2026-12-24, owner-approved); the privacy policies themselves were not
+  changed. Keep three things apart in any wording:
+  (1) an app account (none needed to start, on either platform);
+  (2) Google Play billing (payment always goes through the Google Play
+  account on the phone, which is not an app account); and (3) optional
+  purchase backup or restore with Google sign-in. Don't write "you need an
+  account to buy".
+- **Android evidence:** there are no Android app screenshots yet. Android
+  claims rest on the Google Play listing (2.1.0) and owner confirmations;
+  say so in review notes, and don't describe Android screens.
+- **Positioning:** Sketch Steps is a learn-to-draw app (AI step-by-step guides
+  from your own photos, the Loomis method, portrait drawing). Tracing Studio
+  and Trace AI are secondary features: mention them in feature sections and
+  FAQs, never as the headline or the hero.
+
+For an article that shows a fixed set of stages (for example nine), describe
+the set you show ("the nine stages below"); the 16-step option may be
+mentioned once as an alternative, without changing what the images show.
 
 Not allowed without verification: accuracy or quality claims about the AI,
 speed of learning, number of users (other than the documented download

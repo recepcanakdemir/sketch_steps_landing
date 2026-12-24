@@ -63,14 +63,15 @@ const app = {
   description:
     "Drawing app that turns portrait photos into step-by-step Loomis method drawing tutorials, with Trace AI and a tracing studio for drawing on real paper.",
   applicationCategory: "DesignApplication",
-  operatingSystem: "iOS 18+, Android",
+  operatingSystem: "iOS 18+, Android 7.0+",
   featureList: [
     "Step-by-step Loomis method drawing tutorials from your photos",
+    "9-step or 16-step tutorials in most drawing styles",
+    "Portrait, animal, anime, object, car and couple drawing styles",
+    "Free ready-made tutorials (iPhone and iPad)",
     "Trace AI: turns a photo into a drawing-style tracing reference",
     "Tracing Studio with Draw with Camera and Draw on Screen",
     "Ready-made line drawings to trace",
-    "Animal Drawing style (iPhone and iPad)",
-    "Free ready-made tutorials (iPhone and iPad)",
   ],
   image: absoluteUrl(LOGO_PATH),
   downloadUrl: [APP_STORE_URL, GOOGLE_PLAY_URL],
