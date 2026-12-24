@@ -68,6 +68,37 @@
       "stepButton": "Afficher l’étape {step}",
       "stepsLabel": "Étapes du tutoriel"
     },
+    "drawingStyles": {
+      "eyebrow": "Styles de dessin",
+      "title": "Que voulez-vous dessiner ?",
+      "lead": "Partez de votre propre photo, quel que soit le style.",
+      "items": [
+        {
+          "label": "Portraits",
+          "alt": "Portrait au crayon terminé, dernière étape d’un tutoriel de portrait"
+        },
+        {
+          "label": "Anime",
+          "alt": "Dessin anime en couleur terminé, dernière étape d’un tutoriel anime"
+        },
+        {
+          "label": "Couples",
+          "alt": "Dessin au crayon terminé d’un couple, dernière étape d’un tutoriel de couple"
+        },
+        {
+          "label": "Animaux",
+          "alt": "Dessin au crayon terminé d’un cheval, dernière étape d’un tutoriel d’animaux"
+        },
+        {
+          "label": "Objets",
+          "alt": "Dessin au crayon terminé d’une théière, dernière étape d’un tutoriel d’objets"
+        },
+        {
+          "label": "Voitures",
+          "alt": "Dessin au crayon terminé d’une voiture de sport, dernière étape d’un tutoriel de voitures"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Fonctionnalités",
       "title": "Tout ce qu’il faut pour vous entraîner à dessiner.",
@@ -144,24 +175,24 @@
           "alt": "Étape 9 sur 9 d’un tutoriel de portrait au crayon"
         },
         {
-          "caption": "Visionneuse d’étapes du portrait",
-          "alt": "Visionneuse d’étapes affichant la dernière étape d’un tutoriel de portrait avec les miniatures des étapes"
+          "caption": "Anime au crayon · 16 étapes",
+          "alt": "Écran Choose a look du style Anime avec le rendu Pencil et 16 étapes sélectionnées"
+        },
+        {
+          "caption": "Couple · 16 étapes",
+          "alt": "Écran Choose a look du style Couple avec 16 étapes sélectionnées et les 16 étapes visibles"
+        },
+        {
+          "caption": "Chien · 9 étapes",
+          "alt": "Écran de tutoriel prêt pour dessiner un golden retriever"
+        },
+        {
+          "caption": "Voiture · 9 étapes",
+          "alt": "Écran Choose a look du style Cars avec 9 étapes sélectionnées et les 9 étapes visibles"
         },
         {
           "caption": "Résultat Trace AI",
           "alt": "Résultat Trace AI dans un style anime avec les boutons Trace it et Save to Photos"
-        },
-        {
-          "caption": "Modèles anime",
-          "alt": "Collection anime dans Tracing Studio"
-        },
-        {
-          "caption": "9 ou 16 étapes",
-          "alt": "Choix de 16 étapes pour un tutoriel de portrait, avec un aperçu des 16 étapes"
-        },
-        {
-          "caption": "Tutoriel animalier",
-          "alt": "Écran de tutoriel prêt pour dessiner un golden retriever"
         }
       ]
     },

@@ -68,10 +68,41 @@
       "stepButton": "Show step {step}",
       "stepsLabel": "Tutorial steps"
     },
+    "drawingStyles": {
+      "eyebrow": "Drawing styles",
+      "title": "What would you like to draw?",
+      "lead": "Start from your own photo in any style.",
+      "items": [
+        {
+          "label": "Portraits",
+          "alt": "Finished pencil portrait, the last step of a portrait tutorial"
+        },
+        {
+          "label": "Anime",
+          "alt": "Finished color anime drawing, the last step of an anime tutorial"
+        },
+        {
+          "label": "Couples",
+          "alt": "Finished pencil drawing of a couple, the last step of a couple tutorial"
+        },
+        {
+          "label": "Animals",
+          "alt": "Finished pencil drawing of a horse, the last step of an animal tutorial"
+        },
+        {
+          "label": "Objects",
+          "alt": "Finished pencil drawing of a teapot, the last step of an object tutorial"
+        },
+        {
+          "label": "Cars",
+          "alt": "Finished pencil drawing of a sports car, the last step of a car tutorial"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Features",
       "title": "Everything you need to practice drawing.",
-      "lead": "Guided tutorials, tracing tools and a gallery for your work — all in one app. Screens and styles shown are from the iPhone app; some differ on Android.",
+      "lead": "Guided tutorials, tracing tools and a gallery for your work, all in one app. Screens and styles shown are from the iPhone app; some differ on Android.",
       "loomis": {
         "title": "Loomis portrait drawing",
         "body": "Portrait tutorials start with simple construction lines for the head and facial proportions, then build up to a finished sketch.",
@@ -144,24 +175,24 @@
           "alt": "Step 9 of 9 of a pencil portrait tutorial"
         },
         {
-          "caption": "Portrait step viewer",
-          "alt": "Step viewer showing the final step of a portrait tutorial with step thumbnails"
+          "caption": "Anime pencil · 16 steps",
+          "alt": "Choose a look screen for the Anime style with the Pencil look and 16 steps selected"
+        },
+        {
+          "caption": "Couple · 16 steps",
+          "alt": "Choose a look screen for the Couple style with 16 steps selected, showing all 16 steps"
+        },
+        {
+          "caption": "Dog · 9 steps",
+          "alt": "Tutorial ready screen for a golden retriever drawing"
+        },
+        {
+          "caption": "Car · 9 steps",
+          "alt": "Choose a look screen for the Cars style with 9 steps selected, showing all 9 steps"
         },
         {
           "caption": "Trace AI result",
           "alt": "Trace AI result in an anime style with Trace it and Save to Photos buttons"
-        },
-        {
-          "caption": "Anime templates",
-          "alt": "Anime collection in Tracing Studio"
-        },
-        {
-          "caption": "9 or 16 steps",
-          "alt": "Choosing 16 steps for a portrait tutorial, with a preview of all 16 steps"
-        },
-        {
-          "caption": "Animal tutorial",
-          "alt": "Tutorial ready screen for a golden retriever drawing"
         }
       ]
     },

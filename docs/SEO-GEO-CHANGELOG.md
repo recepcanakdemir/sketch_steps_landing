@@ -50,6 +50,21 @@ indexable content or crawler access.
     pending (the 2.1.0 gallery screenshots show celebrities and failed
     generations). The new screens use new file names ending in `-2-1`
     (`home-2-1.jpg` etc.) so cached copies of the old screens can't be served;
+  - "What would you like to draw?" strip (Option C, owner-approved
+    2026-12-24): new section `#drawing-styles` between the interactive
+    portrait demo and Features. Six tiles (Portraits, Anime, Couples,
+    Animals, Objects, Cars), each the real final step of an iOS 2.1.0
+    tutorial (Anime: the Color look); localized H2, lead and alt text; not
+    links. App gallery: the two duplicate portrait screens and the Tracing
+    Studio anime screen are replaced by Couple (16 steps), Anime Pencil (16
+    steps) and Car (9 steps) "Choose a look" screens. Gallery order:
+    portrait, Anime Pencil, Couple, dog (9 steps), Car, Trace AI last
+    (tracing stays secondary). Tiles: 120 px on desktop (one row), a
+    3×2 grid on mobile so all six styles show without scrolling. Page structure and
+    length change (about +280 px on mobile): note it in the analysis;
+  - punctuation: the em dash in the English Features lead and three spaced
+    en dashes in German body copy rewritten with commas, a colon or a full
+    stop (the German hero H1 keeps its dash for now);
   - purchase wording: "You can buy without signing up." (EN account FAQ,
     ES/DE/FR/JA Android FAQ).
 - Sources: App Store and Google Play listings, version 2.1.0, checked

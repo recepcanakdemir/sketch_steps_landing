@@ -16,7 +16,6 @@ const screen = (name: string) => `/images/v2/${name}.jpg`;
 export const screens = {
   home: screen("home-2-1"),
   chooseStyle: screen("choose-style-2-1"),
-  chooseSteps: screen("choose-steps-2-1"),
   tutorialReadyPortrait: screen("tutorial-ready-portrait"),
   tutorialReadyDog: screen("tutorial-ready-dog"),
   stepViewerPortrait: screen("step-viewer-portrait"),
@@ -26,10 +25,31 @@ export const screens = {
   traceAiEffects: screen("trace-ai-effects"),
   traceAiReady: screen("trace-ai-ready"),
   tracingStudio: screen("tracing-studio"),
-  tracingStudioAnime: screen("tracing-studio-anime"),
   freeTutorials: screen("free-tutorials-2-1"),
   myGallery: screen("my-gallery"),
+  animePencil: screen("anime-pencil-2-1"),
+  couple: screen("couple-2-1"),
+  cars: screen("cars-2-1"),
 } as const;
+
+/**
+ * "What would you like to draw?" tiles: the real final step of an iOS 2.1.0
+ * tutorial in each style (cropped from the step grid of the app's
+ * "Choose a look" screen, square, native size ~170–260 px, never upscaled).
+ * Replace 1:1 with higher-resolution final-step exports when available.
+ * Order matches Home.drawingStyles.items.
+ * Anime uses the Color look for variety among the pencil drawings.
+ */
+/** Aspect-ratio box for the tiles (all files are square). */
+export const STYLE_TILE = 240;
+export const styleTiles = [
+  "portrait",
+  "anime",
+  "couple",
+  "animals",
+  "objects",
+  "cars",
+].map((name) => `/images/v2/styles/${name}-final-step.jpg`);
 
 /**
  * Portrait tutorial used by the interactive demo: the original photo and the

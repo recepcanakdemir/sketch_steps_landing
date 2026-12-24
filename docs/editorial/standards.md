@@ -175,6 +175,15 @@ listings. Currently verified (App Store and Google Play listings, version
   from your own photos, the Loomis method, portrait drawing). Tracing Studio
   and Trace AI are secondary features: mention them in feature sections and
   FAQs, never as the headline or the hero.
+- **No dashes as sentence punctuation in site copy** (owner, 2026-12-24):
+  no em dash (—) and no spaced en dash ( – ) in any language; use a comma,
+  colon or full stop instead. Number ranges (9–16) are fine. Exception kept
+  for now: the German hero H1 ("Porträts zeichnen lernen – mit deinen
+  Fotos"), which is frozen while the homepage measurement runs.
+- **Drawing styles on the homepage:** portraits, the Loomis method and the
+  portrait demo come first; the "What would you like to draw?" strip
+  follows the demo and shows the other styles with real final steps from the
+  app. Tiles stay unlinked until a matching landing page exists.
 
 For an article that shows a fixed set of stages (for example nine), describe
 the set you show ("the nine stages below"); the 16-step option may be

@@ -68,6 +68,37 @@
       "stepButton": "Schritt {step} anzeigen",
       "stepsLabel": "Schritte des Tutorials"
     },
+    "drawingStyles": {
+      "eyebrow": "Zeichenstile",
+      "title": "Was möchtest du zeichnen?",
+      "lead": "Starte in jedem Stil mit deinem eigenen Foto.",
+      "items": [
+        {
+          "label": "Porträts",
+          "alt": "Fertiges Bleistiftporträt, der letzte Schritt eines Porträt-Tutorials"
+        },
+        {
+          "label": "Anime",
+          "alt": "Fertige farbige Anime-Zeichnung, der letzte Schritt eines Anime-Tutorials"
+        },
+        {
+          "label": "Paare",
+          "alt": "Fertige Bleistiftzeichnung eines Paares, der letzte Schritt eines Paar-Tutorials"
+        },
+        {
+          "label": "Tiere",
+          "alt": "Fertige Bleistiftzeichnung eines Pferdes, der letzte Schritt eines Tier-Tutorials"
+        },
+        {
+          "label": "Objekte",
+          "alt": "Fertige Bleistiftzeichnung einer Teekanne, der letzte Schritt eines Objekt-Tutorials"
+        },
+        {
+          "label": "Autos",
+          "alt": "Fertige Bleistiftzeichnung eines Sportwagens, der letzte Schritt eines Auto-Tutorials"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Funktionen",
       "title": "Alles, was du brauchst, um zeichnen zu üben.",
@@ -106,7 +137,7 @@
       },
       "traceAi": {
         "title": "Trace AI",
-        "body": "Verwandle ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell – und speichere sie oder pause sie ab.",
+        "body": "Verwandle ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell. Danach kannst du sie speichern oder abpausen.",
         "effects": [
           "Clean Pencil",
           "Bold Charcoal",
@@ -125,7 +156,7 @@
       },
       "freeTutorials": {
         "title": "Kostenlose Tutorials",
-        "body": "Auf iPhone und iPad legst du sofort los – mit kostenlosen, fertigen Tutorials, darunter Porträts, Anime, Paare und Tiere.",
+        "body": "Auf iPhone und iPad legst du mit kostenlosen, fertigen Tutorials sofort los, darunter Porträts, Anime, Paare und Tiere.",
         "alt": "Bibliothek mit kostenlosen Tutorials zum Zeichnen von Porträts, Anime, Paaren und Tieren"
       },
       "gallery": {
@@ -144,31 +175,31 @@
           "alt": "Schritt 9 von 9 eines Bleistift-Porträt-Tutorials"
         },
         {
-          "caption": "Schrittansicht beim Porträt",
-          "alt": "Schrittansicht mit dem letzten Schritt eines Porträt-Tutorials und Vorschaubildern der Schritte"
+          "caption": "Anime mit Bleistift · 16 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Anime mit dem Look Pencil und 16 ausgewählten Schritten"
+        },
+        {
+          "caption": "Paar · 16 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Couple mit 16 ausgewählten Schritten, alle 16 Schritte sichtbar"
+        },
+        {
+          "caption": "Hund · 9 Schritte",
+          "alt": "Fertiges Tutorial zum Zeichnen eines Golden Retrievers"
+        },
+        {
+          "caption": "Auto · 9 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Cars mit 9 ausgewählten Schritten, alle 9 Schritte sichtbar"
         },
         {
           "caption": "Ergebnis mit Trace AI",
           "alt": "Ergebnis von Trace AI im Anime-Stil mit den Buttons Trace it und Save to Photos"
-        },
-        {
-          "caption": "Anime-Vorlagen",
-          "alt": "Anime-Sammlung im Tracing Studio"
-        },
-        {
-          "caption": "9 oder 16 Schritte",
-          "alt": "Auswahl von 16 Schritten für ein Porträt-Tutorial mit einer Vorschau aller 16 Schritte"
-        },
-        {
-          "caption": "Tier-Tutorial",
-          "alt": "Fertiges Tutorial zum Zeichnen eines Golden Retrievers"
         }
       ]
     },
     "learn": {
       "eyebrow": "Kostenlose Anleitungen",
       "title": "Die Kunst des Porträtzeichnens",
-      "lead": "Schritt-für-Schritt-Anleitungen zur Methode hinter jedem Sketch-Steps-Tutorial – von den ersten Konstruktionslinien bis zum fertigen Porträt.",
+      "lead": "Schritt-für-Schritt-Anleitungen zur Methode hinter jedem Sketch-Steps-Tutorial: von den ersten Konstruktionslinien bis zum fertigen Porträt.",
       "all": "Alle Artikel ansehen"
     },
     "faq": {

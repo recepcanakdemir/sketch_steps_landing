@@ -68,6 +68,37 @@
       "stepButton": "Ver el paso {step}",
       "stepsLabel": "Pasos del tutorial"
     },
+    "drawingStyles": {
+      "eyebrow": "Estilos de dibujo",
+      "title": "¿Qué te gustaría dibujar?",
+      "lead": "Empieza con tu propia foto en cualquier estilo.",
+      "items": [
+        {
+          "label": "Retratos",
+          "alt": "Retrato a lápiz terminado, el último paso de un tutorial de retrato"
+        },
+        {
+          "label": "Anime",
+          "alt": "Dibujo anime a color terminado, el último paso de un tutorial de anime"
+        },
+        {
+          "label": "Parejas",
+          "alt": "Dibujo a lápiz terminado de una pareja, el último paso de un tutorial de pareja"
+        },
+        {
+          "label": "Animales",
+          "alt": "Dibujo a lápiz terminado de un caballo, el último paso de un tutorial de animales"
+        },
+        {
+          "label": "Objetos",
+          "alt": "Dibujo a lápiz terminado de una tetera, el último paso de un tutorial de objetos"
+        },
+        {
+          "label": "Coches",
+          "alt": "Dibujo a lápiz terminado de un coche deportivo, el último paso de un tutorial de coches"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Funciones",
       "title": "Todo lo que necesitas para practicar dibujo.",
@@ -144,24 +175,24 @@
           "alt": "Paso 9 de 9 de un tutorial de retrato a lápiz"
         },
         {
-          "caption": "Visor de pasos del retrato",
-          "alt": "Visor de pasos con el último paso de un tutorial de retrato y las miniaturas de los pasos"
+          "caption": "Anime a lápiz · 16 pasos",
+          "alt": "Pantalla Choose a look del estilo Anime con el aspecto Pencil y 16 pasos seleccionados"
+        },
+        {
+          "caption": "Pareja · 16 pasos",
+          "alt": "Pantalla Choose a look del estilo Couple con 16 pasos seleccionados y los 16 pasos a la vista"
+        },
+        {
+          "caption": "Perro · 9 pasos",
+          "alt": "Pantalla de tutorial listo para dibujar un golden retriever"
+        },
+        {
+          "caption": "Coche · 9 pasos",
+          "alt": "Pantalla Choose a look del estilo Cars con 9 pasos seleccionados y los 9 pasos a la vista"
         },
         {
           "caption": "Resultado de Trace AI",
           "alt": "Resultado de Trace AI en estilo anime con los botones Trace it y Save to Photos"
-        },
-        {
-          "caption": "Plantillas de anime",
-          "alt": "Colección de anime en Tracing Studio"
-        },
-        {
-          "caption": "9 o 16 pasos",
-          "alt": "Elección de 16 pasos para un tutorial de retrato, con una vista previa de los 16 pasos"
-        },
-        {
-          "caption": "Tutorial de animales",
-          "alt": "Pantalla de tutorial listo para dibujar un golden retriever"
         }
       ]
     },

@@ -19,11 +19,12 @@ const TERMS_OF_USE_URL =
 
 const GALLERY_SCREENS = [
   screens.stepViewerPortrait2,
-  screens.stepViewerPortrait,
-  screens.traceAiReady,
-  screens.tracingStudioAnime,
-  screens.chooseSteps,
+  screens.animePencil,
+  screens.couple,
   screens.tutorialReadyDog,
+  screens.cars,
+  // Tracing stays secondary: last in the gallery.
+  screens.traceAiReady,
 ];
 
 type GalleryItem = { caption: string; alt: string };
