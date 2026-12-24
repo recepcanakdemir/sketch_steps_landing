@@ -101,9 +101,20 @@ listings. Currently verified (App Store and Google Play listings, version
 - **Styles on both platforms:** Realistic Paper Portrait, Animal Drawing,
   Anime (pencil or color), Objects, Cars, Couples (couple portraits; both
   platforms confirmed by the owner, 2026-12-24). Digital Clean Portrait: named
-  on iOS, 9 steps (owner, 2026-12-24); Play lists "digital portraits" (same
-  style assumed, not confirmed; no Android screenshots yet). Step options of
-  Couples are not stated: give no count for Couples.
+  on iOS, 9 steps (owner, 2026-12-24; iOS 2.1.0 screenshot); Play lists
+  "digital portraits" (same style assumed, not confirmed; no Android
+  screenshots yet). The couple style is named "Couple" in the app ("Two people
+  · 9 or 16 steps", iOS 2.1.0 screenshot, 2026-12-24).
+- **iOS 2.1.0 app screenshots (owner, 2026-12-24) confirm:** style picker
+  with Realistic Paper Portrait, Animal Drawing, Anime, Objects, Cars and
+  Couple at "9 or 16 steps" and Digital Clean Portrait at "9 steps"; a
+  9-or-16 step choice after the style; crop ratios 1:1, 4:5, 3:4 and 2:3;
+  free tutorials including portraits, anime, couples and animals; the six
+  Trace AI styles of the Play listing; in Draw with Camera a record button,
+  an overlay lock, 1x/2x zoom, and opacity, scale, rotate, flip and
+  flashlight controls (a grid control is not visible in that screenshot; the
+  App Store text lists it). A failed generation returns the coin (app text);
+  don't quote coin costs.
 - **Tracing (both platforms):** Tracing Studio with Draw with Camera and
   Draw on Screen; opacity, size, rotation, flip and grid controls; ready-made
   templates (animals, anime, cars, fruits and vegetables, portraits).
@@ -112,7 +123,9 @@ listings. Currently verified (App Store and Google Play listings, version
   (Clean Pencil, Bold Charcoal, Anime Ink, Architectural Line, Soft Sketch,
   Watercolor); the App Store description still lists five older names. Until
   this is settled, say the shown styles are from the iPhone app; don't claim
-  the lists are the same or different. "Trace AI" is the name used in the iPhone
+  the lists are the same or different. Update 2026-12-24: the iOS 2.1.0 app
+  shows the same six styles as Play; only the App Store description text is
+  outdated. "Trace AI" is the name used in the iPhone
   app; the Play listing describes the function without that name.
 - **Free tutorials (iOS only):** free ready-made step-by-step tutorials are
   on iPhone and iPad and **not on Android** (owner, 2026-12-24). Always add the

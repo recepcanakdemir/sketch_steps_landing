@@ -29,7 +29,8 @@ indexable content or crawler access.
 - **Changed (all five homepages, plus the noindex `/instagram` and `/tiktok`
   copies):**
   - product copy: 9 or 16 steps in most styles (Digital Clean Portrait: 9),
-    the 2.1 styles (Anime, Objects, Cars, Couples), Animal Drawing without an
+    the 2.1 styles (Anime, Objects, Cars, Couple; 9 or 16 steps), free
+    tutorials described as portraits, anime, couples and animals, Animal Drawing without an
     iPhone-only label, free tutorials marked iPhone/iPad only, session
     photo/video, Android 7.0+, 15 Android languages, fuller tracing, pricing
     and platform FAQs in es/fr/de/ja; the Android FAQ (all five) says some
