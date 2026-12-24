@@ -34,12 +34,12 @@
         {
           "title": "Start from a photo",
           "body": "Tap Create from photo on the home screen and pick a picture you'd like to draw.",
-          "alt": "Sketch Steps home screen with the Create from photo button and free tutorials"
+          "alt": "Sketch Steps home screen with Create from photo, free tutorials and Tracing Studio"
         },
         {
           "title": "Pick a style",
-          "body": "Choose a drawing style, such as Realistic Paper Portrait, Digital Clean Portrait or Animal Drawing.",
-          "alt": "Style picker with Realistic Paper Portrait, Digital Clean Portrait and Animal Drawing"
+          "body": "Choose a drawing style, such as Realistic Paper Portrait, Digital Clean Portrait, Couple or Anime.",
+          "alt": "Style picker with Realistic Paper Portrait, Digital Clean Portrait, Couple and Animal Drawing"
         },
         {
           "title": "Get your tutorial",
@@ -126,7 +126,7 @@
       "freeTutorials": {
         "title": "Free tutorials",
         "body": "On iPhone and iPad, start practicing right away with free ready-made tutorials, including portraits, anime, couples and animals.",
-        "alt": "Free tutorials library with portrait and animal drawing tutorials"
+        "alt": "Free tutorials library with portrait, anime, couple and animal drawing tutorials"
       },
       "gallery": {
         "title": "Your personal gallery",
@@ -156,8 +156,8 @@
           "alt": "Anime collection in Tracing Studio"
         },
         {
-          "caption": "Home screen",
-          "alt": "Sketch Steps home screen"
+          "caption": "9 or 16 steps",
+          "alt": "Choosing 16 steps for a portrait tutorial, with a preview of all 16 steps"
         },
         {
           "caption": "Animal tutorial",
@@ -213,7 +213,7 @@
         },
         {
           "question": "Do I need an account, and what happens to my photos?",
-          "answer": "No account is needed to start, and you can buy without creating a Sketch Steps account. On Android, signing in with Google is optional and lets you back up and restore your purchases. Photos you upload for AI generation are deleted from our storage within one hour after the request finishes, and no later than seven days after upload. AI Loomis tutorials are kept for 90 days so you can open them again, then deleted. The iOS and Android privacy policies, linked at the bottom of this page, have the details."
+          "answer": "No account is needed to start, and you can buy without signing up. On Android, signing in with Google is optional and lets you back up and restore your purchases. Photos you upload for AI generation are deleted from our storage within one hour after the request finishes, and no later than seven days after upload. AI Loomis tutorials are kept for 90 days so you can open them again, then deleted. The iOS and Android privacy policies, linked at the bottom of this page, have the details."
         }
       ]
     },

@@ -22,7 +22,7 @@ const GALLERY_SCREENS = [
   screens.stepViewerPortrait,
   screens.traceAiReady,
   screens.tracingStudioAnime,
-  screens.home,
+  screens.chooseSteps,
   screens.tutorialReadyDog,
 ];
 

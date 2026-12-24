@@ -34,12 +34,12 @@
         {
           "title": "写真を選ぶ",
           "body": "ホーム画面で「Create from photo」をタップして、描きたい写真を選びます。",
-          "alt": "「Create from photo」ボタンと無料チュートリアルが並ぶSketch Stepsのホーム画面"
+          "alt": "「Create from photo」、無料チュートリアル、Tracing Studioが並ぶSketch Stepsのホーム画面"
         },
         {
           "title": "スタイルを選ぶ",
-          "body": "「Realistic Paper Portrait」「Digital Clean Portrait」「Animal Drawing」などの描画スタイルから選べます。",
-          "alt": "Realistic Paper Portrait、Digital Clean Portrait、Animal Drawingを選べるスタイル選択画面"
+          "body": "「Realistic Paper Portrait」「Digital Clean Portrait」「Couple」「Anime」などの描画スタイルから選べます。",
+          "alt": "Realistic Paper Portrait、Digital Clean Portrait、Couple、Animal Drawingを選べるスタイル選択画面"
         },
         {
           "title": "チュートリアルが完成",
@@ -126,7 +126,7 @@
       "freeTutorials": {
         "title": "無料チュートリアル",
         "body": "iPhone・iPad版では、人物画、アニメ、カップル、動物などの無料チュートリアルですぐに練習を始められます。",
-        "alt": "人物画と動物のお絵かきチュートリアルが並ぶ無料チュートリアルのライブラリ"
+        "alt": "人物画、アニメ、カップル、動物のお絵かきチュートリアルが並ぶ無料チュートリアルのライブラリ"
       },
       "gallery": {
         "title": "あなただけの\u200bギャラリー",
@@ -156,8 +156,8 @@
           "alt": "Tracing Studioのアニメコレクション"
         },
         {
-          "caption": "ホーム画面",
-          "alt": "Sketch Stepsのホーム画面"
+          "caption": "9または16ステップ",
+          "alt": "人物画チュートリアルで16ステップを選び、16ステップすべてをプレビューしている画面"
         },
         {
           "caption": "動物のチュートリアル",
@@ -210,7 +210,7 @@
         },
         {
           "question": "Android版は\u200bありますか？",
-          "answer": "はい。Sketch StepsはGoogle Playで配信中です。一部の機能はAndroid版で異なります。たとえば、用意済みの無料チュートリアルはiPhone・iPad版のみです。購入にSketch Stepsのアカウント作成は不要です。このページの画面はiPhone版のものです。iPhone・iPad版はiOS 18以降に対応し11言語で、Android版はAndroid 7.0以降に対応し15言語で利用できます。"
+          "answer": "はい。Sketch StepsはGoogle Playで配信中です。一部の機能はAndroid版で異なります。たとえば、用意済みの無料チュートリアルはiPhone・iPad版のみです。登録しなくても購入できます。このページの画面はiPhone版のものです。iPhone・iPad版はiOS 18以降に対応し11言語で、Android版はAndroid 7.0以降に対応し15言語で利用できます。"
         }
       ]
     },

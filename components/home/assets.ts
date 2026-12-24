@@ -1,6 +1,12 @@
 /**
- * Sketch Steps 2.0 product imagery. Screens are real app screenshots
- * (iOS status bar cropped). Alt text lives in messages/<locale>.json.
+ * Sketch Steps product imagery. Screens are real iOS app screenshots
+ * (status bar cropped, 826×1692). Files ending in -2-1 are from iOS 2.1.0
+ * (new file names so browser, CDN and image-optimizer caches can't serve
+ * the old screens) (owner, 2026-12-24); the others are from
+ * 2.0 and still match 2.1.0. my-gallery is a 2.0 screen kept until a 2.1.0
+ * gallery screenshot without celebrities, copyrighted characters, failed
+ * generations or coin costs is available. Alt text lives in
+ * messages/<locale>.json.
  */
 
 export const SCREEN = { width: 826, height: 1692 } as const;
@@ -8,8 +14,9 @@ export const SCREEN = { width: 826, height: 1692 } as const;
 const screen = (name: string) => `/images/v2/${name}.jpg`;
 
 export const screens = {
-  home: screen("home"),
-  chooseStyle: screen("choose-style"),
+  home: screen("home-2-1"),
+  chooseStyle: screen("choose-style-2-1"),
+  chooseSteps: screen("choose-steps-2-1"),
   tutorialReadyPortrait: screen("tutorial-ready-portrait"),
   tutorialReadyDog: screen("tutorial-ready-dog"),
   stepViewerPortrait: screen("step-viewer-portrait"),
@@ -20,7 +27,7 @@ export const screens = {
   traceAiReady: screen("trace-ai-ready"),
   tracingStudio: screen("tracing-studio"),
   tracingStudioAnime: screen("tracing-studio-anime"),
-  freeTutorials: screen("free-tutorials"),
+  freeTutorials: screen("free-tutorials-2-1"),
   myGallery: screen("my-gallery"),
 } as const;
 

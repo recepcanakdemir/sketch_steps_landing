@@ -157,7 +157,17 @@ listings. Currently verified (App Store and Google Play listings, version
   (2) Google Play billing (payment always goes through the Google Play
   account on the phone, which is not an app account); and (3) optional
   purchase backup or restore with Google sign-in. Don't write "you need an
-  account to buy".
+  account to buy". Site wording (owner, 2026-12-24): "You can buy without
+  signing up." (the Android privacy policy describes an anonymous account
+  the app creates in the background at first purchase; "without signing up"
+  stays true to that).
+- **Site screenshots:** iOS is the visual reference for the website; Android
+  screenshots are not required. Use only real app screenshots (status bar
+  cropped, never redrawn or edited). Never use screens that show
+  celebrities, copyrighted characters, failed generations or coin costs.
+  Confirm usage rights for any person shown in sample photos before deploy.
+  The gallery screenshot (`my-gallery.jpg`, 2.0) stays until a suitable
+  2.1.0 gallery screen is available.
 - **Android evidence:** there are no Android app screenshots yet. Android
   claims rest on the Google Play listing (2.1.0) and owner confirmations;
   say so in review notes, and don't describe Android screens.

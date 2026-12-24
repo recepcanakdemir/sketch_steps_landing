@@ -34,12 +34,12 @@
         {
           "title": "Starte mit einem Foto",
           "body": "Tippe auf dem Startbildschirm auf Create from photo und wähle ein Bild, das du zeichnen möchtest.",
-          "alt": "Startbildschirm von Sketch Steps mit dem Button Create from photo und kostenlosen Tutorials"
+          "alt": "Startbildschirm von Sketch Steps mit Create from photo, kostenlosen Tutorials und Tracing Studio"
         },
         {
           "title": "Wähle einen Stil",
-          "body": "Entscheide dich für einen Zeichenstil, etwa Realistic Paper Portrait, Digital Clean Portrait oder Animal Drawing.",
-          "alt": "Stilauswahl mit Realistic Paper Portrait, Digital Clean Portrait und Animal Drawing"
+          "body": "Entscheide dich für einen Zeichenstil, etwa Realistic Paper Portrait, Digital Clean Portrait, Couple oder Anime.",
+          "alt": "Stilauswahl mit Realistic Paper Portrait, Digital Clean Portrait, Couple und Animal Drawing"
         },
         {
           "title": "Erhalte dein Tutorial",
@@ -126,7 +126,7 @@
       "freeTutorials": {
         "title": "Kostenlose Tutorials",
         "body": "Auf iPhone und iPad legst du sofort los – mit kostenlosen, fertigen Tutorials, darunter Porträts, Anime, Paare und Tiere.",
-        "alt": "Bibliothek mit kostenlosen Tutorials zum Zeichnen von Porträts und Tieren"
+        "alt": "Bibliothek mit kostenlosen Tutorials zum Zeichnen von Porträts, Anime, Paaren und Tieren"
       },
       "gallery": {
         "title": "Deine persönliche Galerie",
@@ -156,8 +156,8 @@
           "alt": "Anime-Sammlung im Tracing Studio"
         },
         {
-          "caption": "Startbildschirm",
-          "alt": "Startbildschirm von Sketch Steps"
+          "caption": "9 oder 16 Schritte",
+          "alt": "Auswahl von 16 Schritten für ein Porträt-Tutorial mit einer Vorschau aller 16 Schritte"
         },
         {
           "caption": "Tier-Tutorial",
@@ -205,7 +205,7 @@
         },
         {
           "question": "Gibt es eine Android-Version?",
-          "answer": "Ja. Sketch Steps ist bei Google Play erhältlich. Einige Funktionen unterscheiden sich unter Android: Die kostenlosen, fertigen Tutorials gibt es zum Beispiel nur in der App für iPhone und iPad. Du kannst kaufen, ohne ein Sketch-Steps-Konto zu erstellen. Die Screenshots auf dieser Seite stammen aus der iPhone-App. Die iPhone- und iPad-App braucht iOS 18 oder neuer und ist in 11 Sprachen verfügbar, die Android-App braucht Android 7.0 oder neuer und ist in 15 Sprachen verfügbar."
+          "answer": "Ja. Sketch Steps ist bei Google Play erhältlich. Einige Funktionen unterscheiden sich unter Android: Die kostenlosen, fertigen Tutorials gibt es zum Beispiel nur in der App für iPhone und iPad. Du kannst kaufen, ohne dich zu registrieren. Die Screenshots auf dieser Seite stammen aus der iPhone-App. Die iPhone- und iPad-App braucht iOS 18 oder neuer und ist in 11 Sprachen verfügbar, die Android-App braucht Android 7.0 oder neuer und ist in 15 Sprachen verfügbar."
         }
       ]
     },

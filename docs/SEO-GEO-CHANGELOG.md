@@ -16,7 +16,7 @@ indexable content or crawler access.
 
 ## Unreleased: product information for version 2.1.0 (local only, not deployed)
 
-- **Branch:** `feature/product-info-2-1-0` (local, no upstream, not committed).
+- **Branch:** `feature/product-info-2-1-0` (local, no upstream; local commits only, not pushed).
   Base: `main` at `7849b55` (PR #29, homepage GEO, deployed 2026-12-23).
 - **Why a separate entry:** PR #29 is being measured at T+7 (window ends
   2026-12-30), T+14 (2027-01-06) and T+28 (2027-01-20). When this branch is
@@ -42,6 +42,16 @@ indexable content or crawler access.
     tutorials are iPhone/iPad only and the hero speaks to Android users too.
     Visible hero text changed, so note this deploy in the T+14/T+28 analysis;
   - SoftwareApplication JSON-LD: `operatingSystem` and `featureList`.
+  - screenshots (third local commit): `home.jpg`, `choose-style.jpg` and
+    `free-tutorials.jpg` replaced (as `*-2-1.jpg`) with owner-provided iOS 2.1.0 screens;
+    new `choose-steps-2-1.jpg` (16-step choice) replaces the home screen in the
+    app gallery (caption "9 or 16 steps"); localized alt text and the How it
+    works step 2 examples (Couple, Anime) updated; `my-gallery.jpg` left
+    pending (the 2.1.0 gallery screenshots show celebrities and failed
+    generations). The new screens use new file names ending in `-2-1`
+    (`home-2-1.jpg` etc.) so cached copies of the old screens can't be served;
+  - purchase wording: "You can buy without signing up." (EN account FAQ,
+    ES/DE/FR/JA Android FAQ).
 - Sources: App Store and Google Play listings, version 2.1.0, checked
   2026-12-23 and 2026-12-24. Verified list: `docs/editorial/standards.md` §4.
 
