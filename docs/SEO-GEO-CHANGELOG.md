@@ -14,6 +14,38 @@ indexable content or crawler access.
 
 ---
 
+## Unreleased: Brazilian Portuguese (`/pt-br`) and Korean (`/ko`) homepages (not deployed)
+
+- **Branch:** `feature/locales-pt-br-ko`, on top of `feature/product-info-2-1-0`
+  (the 2.1.0 product information). Separate PR so the two releases can be
+  dated apart; record the deploy date (UTC) here when it is merged.
+- **New indexable URLs:** `https://sketchsteps.app/pt-br` and
+  `https://sketchsteps.app/ko`, each with a self-referencing canonical,
+  localized title, meta description, Open Graph and share image, and the same
+  WebPage + SoftwareApplication JSON-LD as the other homepages (in Portuguese
+  and Korean). Both are in the sitemap.
+- **hreflang:** all seven homepages now list each other reciprocally
+  (`en, es, fr, ja, de, pt-br, ko` + `x-default` = `/`). The other homepages'
+  pages are otherwise unchanged.
+- **Not indexed:** `/pt-br/blog` and `/ko/blog` exist (language switcher,
+  internal links) but are `noindex` and not in the sitemap until a first
+  article is published. No existing article was translated.
+- **Campaign tokens:** new App Store tokens `web_home_ptbr` and `web_home_ko`
+  (blog: `web_blog_ptbr`, `web_blog_ko`). Existing tokens are unchanged. `?s=`
+  and the legacy paths still override the page token and still reach Google
+  Play as `utm_campaign`; untagged visits keep the plain Play URL, as before.
+- **Browser language:** `/` now sends `pt`, `pt-BR` and `ko` browsers to
+  `/pt-br` and `/ko` (`pt-PT` stays on English). A stored manual choice still
+  wins.
+- **Fonts:** Korean pages use system Korean fonts (no new web font on any
+  page). The Korean share image uses committed Noto Sans KR subsets.
+- **Measurement note:** this adds two hreflang alternates to every existing
+  homepage while PR #29 is being measured. Compare the PR #29 windows with
+  this deploy date in mind; Brazil and Korea queries should be read
+  separately from the existing markets.
+
+---
+
 ## Unreleased: product information for version 2.1.0 (local only, not deployed)
 
 - **Branch:** `feature/product-info-2-1-0` (local, no upstream; local commits only, not pushed).

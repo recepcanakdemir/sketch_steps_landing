@@ -35,4 +35,8 @@ export const mPlusRounded = M_PLUS_Rounded_1c({
   variable: "--font-mplus-rounded",
 });
 
+// Korean has no web font: it uses the system Korean font (Apple SD Gothic Neo,
+// Noto Sans CJK KR on Android, Malgun Gothic on Windows), which all have bold
+// weights. A web font would add ~25 KB of render-blocking @font-face CSS to
+// every page in every language. See tailwind.config.ts.
 export const fontVariables = `${nunito.variable} ${mPlusRounded.variable}`;

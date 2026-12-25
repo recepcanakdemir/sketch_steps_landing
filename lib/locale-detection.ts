@@ -41,18 +41,28 @@ export function rememberLocale(locale: Locale) {
  *
  * Choice of language: a stored switcher choice if it is a live locale;
  * otherwise, only for visits that arrive from outside the site (no
- * same-origin referrer), the first entry of navigator.languages whose
- * primary subtag is a live locale ("es-MX" -> es, "de-CH" -> de, "en-GB" ->
- * en). English, or no supported language at all, means staying on "/".
+ * same-origin referrer), the first entry of navigator.languages that is a
+ * live locale ("pt-BR" -> pt-br) or whose primary subtag is one ("es-MX" ->
+ * es, "de-CH" -> de, "en-GB" -> en); a bare "pt" also means pt-br, while
+ * "pt-PT" stays on English. English, or no supported language at all, means staying on "/".
  * Skipping detection on internal navigation means that someone who goes to
  * "/" from another page of the site (for example by picking English when
  * storage is blocked and the choice cannot be saved) is not sent back.
  * Any error also leaves the visitor on the English page.
  */
 export function localeDetectionScript(): string {
+  // A regional locale ("pt-br") also answers a bare language tag ("pt"),
+  // because browsers often send just "pt" in Brazil. Other regions of that
+  // language ("pt-PT", "pt-AO") are not matched and stay on English.
+  const alias: Record<string, string> = {};
+  for (const code of LIVE_LOCALES) {
+    const [language, region] = code.split("-");
+    if (region && !(LIVE_LOCALES as readonly string[]).includes(language)) alias[language] = code;
+  }
   const config = JSON.stringify({
     paths: DETECTION_PATHS,
     locales: LIVE_LOCALES,
+    alias,
     fallback: DEFAULT_LOCALE,
     key: LOCALE_PREFERENCE_KEY,
   });
@@ -64,7 +74,7 @@ try{p=localStorage.getItem(c.key)}catch(e){}
 if(p&&c.locales.indexOf(p)>-1){t=p}else{
 try{if(document.referrer&&new URL(document.referrer).origin===location.origin)return}catch(e){}
 var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
-for(var i=0;i<l.length&&!t;i++){var s=String(l[i]||"").toLowerCase().split(/[-_]/)[0];if(c.locales.indexOf(s)>-1)t=s}}
+for(var i=0;i<l.length&&!t;i++){var f=String(l[i]||"").toLowerCase().replace(/_/g,"-"),s=f.split("-")[0];if(c.locales.indexOf(f)>-1)t=f;else if(c.locales.indexOf(s)>-1)t=s;else if(c.alias.hasOwnProperty(f))t=c.alias[f]}}
 if(!t||t===c.fallback)return;
 var h=document.createElement("style");h.textContent="html{visibility:hidden}";document.head.appendChild(h);
 setTimeout(function(){if(h.parentNode)h.parentNode.removeChild(h)},3000);

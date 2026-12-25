@@ -5,7 +5,8 @@
  * Routing rules:
  * - English (the default locale) lives on the root: `/`, `/support`, ...
  *   There is never an `/en/...` URL.
- * - Every other locale lives under its own prefix: `/es/`, `/fr/`, `/ja/`.
+ * - Every other locale lives under its own prefix: `/es/`, `/fr/`, `/ja/`,
+ *   `/de/`, `/pt-br/`, `/ko/`.
  * - A locale is only routed, indexed and listed in the sitemap/hreflang once
  *   its status is "live". "planned" locales return 404, so no untranslated
  *   placeholder page can ever be crawled or indexed.
@@ -32,7 +33,10 @@ export const LOCALES = [
   { code: "fr", nativeName: "Français", ogLocale: "fr_FR", status: "live" },
   { code: "ja", nativeName: "日本語", ogLocale: "ja_JP", status: "live" },
   { code: "de", nativeName: "Deutsch", ogLocale: "de_DE", status: "live" },
-  { code: "ko", nativeName: "한국어", ogLocale: "ko_KR", status: "planned" },
+  // Brazilian Portuguese: one code ("pt-br") for the URL prefix, <html lang>,
+  // hreflang and the sitemap (BCP 47 tags are case-insensitive).
+  { code: "pt-br", nativeName: "Português (Brasil)", ogLocale: "pt_BR", status: "live" },
+  { code: "ko", nativeName: "한국어", ogLocale: "ko_KR", status: "live" },
 ] as const satisfies readonly LocaleDefinition[];
 
 export type Locale = (typeof LOCALES)[number]["code"];
