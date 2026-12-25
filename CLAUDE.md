@@ -83,8 +83,8 @@ Where each fact comes from, and the open questions:
 | `lib/site.ts` | Single source of truth for site facts: URLs, store IDs, English home title and description. |
 | `lib/metadata.ts`, `lib/structured-data.ts` | Metadata, canonical, hreflang, JSON-LD. |
 | `lib/blog/` | Blog loader, build-time validation, blog SEO. |
-| `messages/*.json` | All UI text in en, es, fr, de, ja. |
-| `i18n/` | Locale config (ko is planned, not routed). |
+| `messages/*.json` | All UI text in en, es, fr, de, ja, pt-br, ko. |
+| `i18n/` | Locale config (live/planned status, path helpers). |
 | `lib/analytics.ts`, `components/analytics.tsx` | GA4 code (consent-gated). **Inactive by decision; see "Analytics decision" below.** |
 | `lib/attribution.ts`, `components/source-tracking.tsx` | `?s=` link codes and store-click attribution (Supabase). |
 | `scripts/` | Social image generators, font subsetting, `check-seo.py`. |
@@ -92,10 +92,11 @@ Where each fact comes from, and the open questions:
 
 ## 3. Languages
 
-- **Live homepages:** en (`/`), es, fr, ja, de.
+- **Live homepages:** en (`/`), es, fr, ja, de, pt-br, ko.
 - **Pages that exist only in English:** support, legal pages, account
   deletion. `/es/support` returns 404.
-- **Korean** is configured as planned and is not routed.
+- **pt-br and ko** have homepages only; their `/blog` pages stay noindex
+  until a first article exists. Korean uses system fonts (see `docs/i18n.md`).
 - **Blog:**
   - English articles at `/blog/...`; Spanish at `/es/blog/...`.
   - `/es/blog` is indexable (Spanish has a published article since
