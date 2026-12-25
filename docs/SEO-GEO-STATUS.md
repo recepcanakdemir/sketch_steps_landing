@@ -145,6 +145,25 @@ This is a deliberate business decision, not a technical issue.
 
 ## 6. Known limitations and open questions
 
+> **Update 2026-12-23 (version 2.1.0, branch `feature/product-info-2-1-0`,
+> local only, not deployed):** the Play listing (updated Dec 18, 2026) now
+> lists animals among the styles, 15 languages and Android 7.0+. The homepage
+> copy and `featureList` drop the "(iPhone and iPad)" label for Animal
+> Drawing, say "9 or 16 steps in most styles" and "15" languages. Owner
+> confirmed 2026-12-24: Digital Clean Portrait shows 9 steps (an earlier
+> "9 or 16" note was corrected), Couples is on both platforms, free
+> ready-made tutorials are iOS only (not on Android), Android purchases need
+> no Sketch Steps account, iOS coins can be bought on the free plan, prices
+> are localized (never quoted). No Android screenshots yet. Positioning:
+> learn-to-draw first; Tracing Studio is a secondary feature, and the hero
+> badges are Portraits, Pets & animals and Anime.
+> Not claimed: the Android language list, the name "Trace AI" on Android. Trace AI styles: Play now lists the same six as the iPhone
+> screenshot, the App Store text lists five older names, so the "styles
+> differ by platform" sentence was replaced with "the styles shown are from
+> the iPhone app" (item 2 below is the old record). Item 1 below is kept as
+> the 2026-12-01 record. Current verified
+> list: `docs/editorial/standards.md` §4.
+
 1. **Android availability and differences:**
    - **Released (verified 2026-12-01).**
      - The Google Play listing `com.sketchsteps.app` ("Sketch Steps: AI

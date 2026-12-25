@@ -27,11 +27,16 @@ know goes into these docs, not only into a chat.
   lessons using the Loomis method." (same branch).
 - **Core capability:** turn your photos into step-by-step drawing guides,
   based on the Loomis method.
-- **Also in the app:**
+- **Also in the app (version 2.1.0, verified 2026-12-23):**
+  - 9-step or 16-step tutorials in most styles (Digital Clean Portrait: 9);
+  - styles: Realistic Paper Portrait, Digital Clean Portrait, Animal Drawing,
+    Anime, Objects, Cars and Couples;
   - a tracing studio (Draw with Camera, Draw on Screen);
   - Trace AI styles;
   - ready-made templates;
-  - free tutorials (iPhone/iPad).
+  - free step-by-step tutorials (iPhone/iPad only; not on Android). Not the
+    same as the ready-to-trace templates.
+  - Full verified list: `docs/editorial/standards.md` §4.
 - **Audience:** beginners and hobby artists learning proportion, face
   structure and shading.
 

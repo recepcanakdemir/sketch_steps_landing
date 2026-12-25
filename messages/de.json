@@ -16,7 +16,7 @@
       "tags": [
         "Porträts",
         "Haustiere & Tiere",
-        "Kostenlose Tutorials"
+        "Anime"
       ],
       "tagsLabel": "Was du zeichnen kannst",
       "frontAlt": "Schrittansicht von Sketch Steps mit Schritt 9 von 9 eines Bleistift-Porträt-Tutorials",
@@ -34,16 +34,16 @@
         {
           "title": "Starte mit einem Foto",
           "body": "Tippe auf dem Startbildschirm auf Create from photo und wähle ein Bild, das du zeichnen möchtest.",
-          "alt": "Startbildschirm von Sketch Steps mit dem Button Create from photo und kostenlosen Tutorials"
+          "alt": "Startbildschirm von Sketch Steps mit Create from photo, kostenlosen Tutorials und Tracing Studio"
         },
         {
           "title": "Wähle einen Stil",
-          "body": "Entscheide dich für Realistic Paper Portrait, Digital Clean Portrait oder Animal Drawing.",
-          "alt": "Stilauswahl mit Realistic Paper Portrait, Digital Clean Portrait und Animal Drawing"
+          "body": "Entscheide dich für einen Zeichenstil, etwa Realistic Paper Portrait, Digital Clean Portrait, Couple oder Anime.",
+          "alt": "Stilauswahl mit Realistic Paper Portrait, Digital Clean Portrait, Couple und Animal Drawing"
         },
         {
           "title": "Erhalte dein Tutorial",
-          "body": "Aus deinem Foto wird ein Zeichentutorial mit 8 oder 9 Schritten, mit dem Originalfoto daneben.",
+          "body": "Aus deinem Foto wird ein Schritt-für-Schritt-Zeichentutorial, mit dem Originalfoto daneben. In den meisten Stilen wählst du 9 Schritte oder 16 für mehr Details.",
           "alt": "Fertiges Tutorial mit einem Bleistiftporträt in 9 Schritten neben dem Originalfoto"
         },
         {
@@ -68,6 +68,37 @@
       "stepButton": "Schritt {step} anzeigen",
       "stepsLabel": "Schritte des Tutorials"
     },
+    "drawingStyles": {
+      "eyebrow": "Zeichenstile",
+      "title": "Was möchtest du zeichnen?",
+      "lead": "Starte in jedem Stil mit deinem eigenen Foto.",
+      "items": [
+        {
+          "label": "Porträts",
+          "alt": "Fertiges Bleistiftporträt, der letzte Schritt eines Porträt-Tutorials"
+        },
+        {
+          "label": "Anime",
+          "alt": "Fertige farbige Anime-Zeichnung, der letzte Schritt eines Anime-Tutorials"
+        },
+        {
+          "label": "Paare",
+          "alt": "Fertige Bleistiftzeichnung eines Paares, der letzte Schritt eines Paar-Tutorials"
+        },
+        {
+          "label": "Tiere",
+          "alt": "Fertige Bleistiftzeichnung eines Pferdes, der letzte Schritt eines Tier-Tutorials"
+        },
+        {
+          "label": "Objekte",
+          "alt": "Fertige Bleistiftzeichnung einer Teekanne, der letzte Schritt eines Objekt-Tutorials"
+        },
+        {
+          "label": "Autos",
+          "alt": "Fertige Bleistiftzeichnung eines Sportwagens, der letzte Schritt eines Auto-Tutorials"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Funktionen",
       "title": "Alles, was du brauchst, um zeichnen zu üben.",
@@ -78,31 +109,35 @@
         "alt": "Alle Schritte eines Porträt-Tutorials, vom ersten Konstruktionskreis bis zur fertigen Zeichnung"
       },
       "styles": {
-        "title": "Drei Tutorial-Stile",
+        "title": "Tutorial-Stile",
         "body": "Wähle den Look, der zu deinem Foto und deiner Art zu zeichnen passt.",
         "items": [
           {
             "name": "Realistic Paper Portrait",
-            "detail": "Bleistift auf Papier · 9 Schritte"
+            "detail": "Bleistift auf Papier · 9 oder 16 Schritte"
           },
           {
             "name": "Digital Clean Portrait",
-            "detail": "Klare Linien · 8 Schritte"
+            "detail": "Klare Linien · 9 Schritte"
           },
           {
             "name": "Animal Drawing",
-            "detail": "Haus- und Wildtiere · 9 Schritte"
+            "detail": "Haus- und Wildtiere · 9 oder 16 Schritte"
+          },
+          {
+            "name": "Anime · Objects · Cars · Couple",
+            "detail": "Neu in Version 2.1 · 9 oder 16 Schritte"
           }
         ]
       },
       "animals": {
         "title": "Auch Haustiere und Tiere",
-        "body": "Auf iPhone und iPad verwandelt der Stil Animal Drawing Fotos von Haus- und Wildtieren in Schritt-für-Schritt-Tutorials.",
+        "body": "Der Stil Animal Drawing verwandelt Fotos von Haus- und Wildtieren in Schritt-für-Schritt-Tutorials.",
         "alt": "Alle neun Schritte eines Tutorials zum Zeichnen eines Golden Retrievers"
       },
       "traceAi": {
         "title": "Trace AI",
-        "body": "Verwandle ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell – und speichere sie oder pause sie ab.",
+        "body": "Verwandle ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell. Danach kannst du sie speichern oder abpausen.",
         "effects": [
           "Clean Pencil",
           "Bold Charcoal",
@@ -121,8 +156,8 @@
       },
       "freeTutorials": {
         "title": "Kostenlose Tutorials",
-        "body": "Leg sofort los mit fertigen Tutorials, von Porträts bis zu Tieren.",
-        "alt": "Bibliothek mit kostenlosen Tutorials zum Zeichnen von Porträts und Tieren"
+        "body": "Auf iPhone und iPad legst du mit kostenlosen, fertigen Tutorials sofort los, darunter Porträts, Anime, Paare und Tiere.",
+        "alt": "Bibliothek mit kostenlosen Tutorials zum Zeichnen von Porträts, Anime, Paaren und Tieren"
       },
       "gallery": {
         "title": "Deine persönliche Galerie",
@@ -140,31 +175,31 @@
           "alt": "Schritt 9 von 9 eines Bleistift-Porträt-Tutorials"
         },
         {
-          "caption": "Schrittansicht beim Porträt",
-          "alt": "Schrittansicht mit dem letzten Schritt eines Porträt-Tutorials und Vorschaubildern der Schritte"
+          "caption": "Anime mit Bleistift · 16 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Anime mit dem Look Pencil und 16 ausgewählten Schritten"
+        },
+        {
+          "caption": "Paar · 16 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Couple mit 16 ausgewählten Schritten, alle 16 Schritte sichtbar"
+        },
+        {
+          "caption": "Hund · 9 Schritte",
+          "alt": "Fertiges Tutorial zum Zeichnen eines Golden Retrievers"
+        },
+        {
+          "caption": "Auto · 9 Schritte",
+          "alt": "Choose-a-look-Bildschirm des Stils Cars mit 9 ausgewählten Schritten, alle 9 Schritte sichtbar"
         },
         {
           "caption": "Ergebnis mit Trace AI",
           "alt": "Ergebnis von Trace AI im Anime-Stil mit den Buttons Trace it und Save to Photos"
-        },
-        {
-          "caption": "Anime-Vorlagen",
-          "alt": "Anime-Sammlung im Tracing Studio"
-        },
-        {
-          "caption": "Startbildschirm",
-          "alt": "Startbildschirm von Sketch Steps"
-        },
-        {
-          "caption": "Tier-Tutorial",
-          "alt": "Fertiges Tutorial zum Zeichnen eines Golden Retrievers"
         }
       ]
     },
     "learn": {
       "eyebrow": "Kostenlose Anleitungen",
       "title": "Die Kunst des Porträtzeichnens",
-      "lead": "Schritt-für-Schritt-Anleitungen zur Methode hinter jedem Sketch-Steps-Tutorial – von den ersten Konstruktionslinien bis zum fertigen Porträt.",
+      "lead": "Schritt-für-Schritt-Anleitungen zur Methode hinter jedem Sketch-Steps-Tutorial: von den ersten Konstruktionslinien bis zum fertigen Porträt.",
       "all": "Alle Artikel ansehen"
     },
     "faq": {
@@ -177,7 +212,7 @@
         },
         {
           "question": "Was kann ich mit Sketch Steps zeichnen lernen?",
-          "answer": "Porträts und Gesichter mit der Loomis-Methode, auf iPhone und iPad auch Haustiere und andere Tiere mit dem Stil Animal Drawing, sowie Strichzeichnungen aus dem Tracing Studio in Kategorien wie Tiere, Anime und Fahrzeuge."
+          "answer": "Porträts und Gesichter mit der Loomis-Methode, Haustiere und andere Tiere mit dem Stil Animal Drawing, Anime, Alltagsgegenstände, Autos und Paarporträts mit den neueren Stilen sowie Strichzeichnungen aus dem Tracing Studio in Kategorien wie Tiere, Anime und Fahrzeuge."
         },
         {
           "question": "Ist Sketch Steps für Anfänger geeignet?",
@@ -185,30 +220,30 @@
         },
         {
           "question": "Kann ich meine eigenen Fotos verwenden?",
-          "answer": "Ja. Du kannst Anleitungen aus Gesichtsfotos in deiner Galerie oder aus einem neuen Kamerafoto erstellen. So wird jede Übungseinheit persönlich."
+          "answer": "Ja. Du kannst Anleitungen aus Gesichtsfotos in deiner Galerie oder aus einem neuen Kamerafoto erstellen. So wird jede Übungseinheit persönlich. Neben Porträts funktionieren auch Fotos von Haustieren und anderen Tieren, von Gegenständen, Autos und Paaren."
         },
         {
           "question": "Was ist Trace AI?",
-          "answer": "Trace AI verwandelt ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell. Du kannst das Ergebnis speichern oder zum Abpausen verwenden. Die verfügbaren Stile unterscheiden sich zwischen iPhone und Android."
+          "answer": "Trace AI verwandelt ein Foto in eine Vorlage zum Abpausen in einem Zeichenstil wie Bleistift, Kohle oder Aquarell. Du kannst das Ergebnis speichern oder zum Abpausen verwenden. Die hier gezeigten Stile stammen aus der iPhone-App."
         },
         {
           "question": "Kann ich mit der App abpausen?",
-          "answer": "Ja. Im Tracing Studio übst du direkt auf geführten Vorlagen und lernst dabei, wie jedes Porträt aufgebaut ist."
+          "answer": "Ja. Mit dem Tracing Studio überträgst du eine Vorlage auf zwei Arten auf echtes Papier. Bei Draw with Camera hältst du dein Handy über das Papier und siehst die Vorlage über dem Live-Kamerabild. Bei Draw on Screen drehst du die Helligkeit hoch und legst das Papier auf den Bildschirm. Du kannst fertige Vorlagen, eigene Fotos oder ein Trace-AI-Bild abpausen und Deckkraft, Größe, Drehung, Spiegelung und ein Raster einstellen. Außerdem kannst du deine fertige Zeichnung fotografieren oder ein Video deiner Zeichensession aufnehmen."
         },
         {
           "question": "Ist die App kostenlos?",
-          "answer": "Sketch Steps kannst du kostenlos im App Store oder bei Google Play herunterladen. Auf iPhone und iPad enthält die App kostenlose Tutorials. Preise und Premium-Optionen werden dir vor jedem Kauf in der App angezeigt."
+          "answer": "Sketch Steps kannst du kostenlos im App Store oder bei Google Play herunterladen. Für KI-Tutorials und Trace-AI-Bilder brauchst du ein aktives Abo oder Coins, beides In-App-Käufe. Auf iPhone und iPad enthält die App außerdem kostenlose, fertige Schritt-für-Schritt-Tutorials; in der Android-App gibt es sie nicht. Preise und Premium-Optionen werden dir vor jedem Kauf in der App angezeigt."
         },
         {
           "question": "Gibt es eine Android-Version?",
-          "answer": "Ja. Sketch Steps ist bei Google Play erhältlich. Einige Funktionen und Stile unterscheiden sich unter Android; die Screenshots auf dieser Seite stammen aus der iPhone-App."
+          "answer": "Ja. Sketch Steps ist bei Google Play erhältlich. Einige Funktionen unterscheiden sich unter Android: Die kostenlosen, fertigen Tutorials gibt es zum Beispiel nur in der App für iPhone und iPad. Du kannst kaufen, ohne dich zu registrieren. Die Screenshots auf dieser Seite stammen aus der iPhone-App. Die iPhone- und iPad-App braucht iOS 18 oder neuer und ist in 11 Sprachen verfügbar, die Android-App braucht Android 7.0 oder neuer und ist in 15 Sprachen verfügbar."
         }
       ]
     },
     "finalCta": {
       "title": "Dein nächstes Porträt beginnt hier.",
       "lead": "Lade Sketch Steps herunter und verwandle dein nächstes Foto in einen Zeichenkurs Schritt für Schritt.",
-      "facts": "Kostenloser Download · In-App-Käufe · iPhone und iPad (iOS 18 oder neuer) · Android"
+      "facts": "Kostenloser Download · In-App-Käufe · iPhone und iPad (iOS 18 oder neuer) · Android (7.0 oder neuer)"
     },
     "footer": {
       "label": "Fußzeile",

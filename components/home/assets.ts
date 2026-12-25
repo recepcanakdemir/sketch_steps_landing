@@ -1,6 +1,12 @@
 /**
- * Sketch Steps 2.0 product imagery. Screens are real app screenshots
- * (iOS status bar cropped). Alt text lives in messages/<locale>.json.
+ * Sketch Steps product imagery. Screens are real iOS app screenshots
+ * (status bar cropped, 826×1692). Files ending in -2-1 are from iOS 2.1.0
+ * (new file names so browser, CDN and image-optimizer caches can't serve
+ * the old screens) (owner, 2026-12-24); the others are from
+ * 2.0 and still match 2.1.0. my-gallery is a 2.0 screen kept until a 2.1.0
+ * gallery screenshot without celebrities, copyrighted characters, failed
+ * generations or coin costs is available. Alt text lives in
+ * messages/<locale>.json.
  */
 
 export const SCREEN = { width: 826, height: 1692 } as const;
@@ -8,8 +14,8 @@ export const SCREEN = { width: 826, height: 1692 } as const;
 const screen = (name: string) => `/images/v2/${name}.jpg`;
 
 export const screens = {
-  home: screen("home"),
-  chooseStyle: screen("choose-style"),
+  home: screen("home-2-1"),
+  chooseStyle: screen("choose-style-2-1"),
   tutorialReadyPortrait: screen("tutorial-ready-portrait"),
   tutorialReadyDog: screen("tutorial-ready-dog"),
   stepViewerPortrait: screen("step-viewer-portrait"),
@@ -19,10 +25,31 @@ export const screens = {
   traceAiEffects: screen("trace-ai-effects"),
   traceAiReady: screen("trace-ai-ready"),
   tracingStudio: screen("tracing-studio"),
-  tracingStudioAnime: screen("tracing-studio-anime"),
-  freeTutorials: screen("free-tutorials"),
+  freeTutorials: screen("free-tutorials-2-1"),
   myGallery: screen("my-gallery"),
+  animePencil: screen("anime-pencil-2-1"),
+  couple: screen("couple-2-1"),
+  cars: screen("cars-2-1"),
 } as const;
+
+/**
+ * "What would you like to draw?" tiles: the real final step of an iOS 2.1.0
+ * tutorial in each style (cropped from the step grid of the app's
+ * "Choose a look" screen, square, native size ~170–260 px, never upscaled).
+ * Replace 1:1 with higher-resolution final-step exports when available.
+ * Order matches Home.drawingStyles.items.
+ * Anime uses the Color look for variety among the pencil drawings.
+ */
+/** Aspect-ratio box for the tiles (all files are square). */
+export const STYLE_TILE = 240;
+export const styleTiles = [
+  "portrait",
+  "anime",
+  "couple",
+  "animals",
+  "objects",
+  "cars",
+].map((name) => `/images/v2/styles/${name}-final-step.jpg`);
 
 /**
  * Portrait tutorial used by the interactive demo: the original photo and the

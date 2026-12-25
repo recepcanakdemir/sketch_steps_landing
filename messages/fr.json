@@ -16,7 +16,7 @@
       "tags": [
         "Portraits",
         "Animaux",
-        "Tutoriels gratuits"
+        "Anime"
       ],
       "tagsLabel": "Ce que vous pouvez dessiner",
       "frontAlt": "Visionneuse d’étapes de Sketch Steps affichant l’étape 9 sur 9 d’un tutoriel de portrait au crayon",
@@ -34,16 +34,16 @@
         {
           "title": "Partez d’une photo",
           "body": "Touchez Create from photo sur l’écran d’accueil et choisissez l’image que vous souhaitez dessiner.",
-          "alt": "Écran d’accueil de Sketch Steps avec le bouton Create from photo et des tutoriels gratuits"
+          "alt": "Écran d’accueil de Sketch Steps avec Create from photo, des tutoriels gratuits et Tracing Studio"
         },
         {
           "title": "Choisissez un style",
-          "body": "Sélectionnez Realistic Paper Portrait, Digital Clean Portrait ou Animal Drawing.",
-          "alt": "Sélecteur de style avec Realistic Paper Portrait, Digital Clean Portrait et Animal Drawing"
+          "body": "Sélectionnez un style de dessin, par exemple Realistic Paper Portrait, Digital Clean Portrait, Couple ou Anime.",
+          "alt": "Sélecteur de style avec Realistic Paper Portrait, Digital Clean Portrait, Couple et Animal Drawing"
         },
         {
           "title": "Recevez votre tutoriel",
-          "body": "Votre photo devient un tutoriel de dessin en 8 ou 9 étapes, avec la photo d’origine à côté.",
+          "body": "Votre photo devient un tutoriel de dessin étape par étape, avec la photo d’origine à côté. Dans la plupart des styles, vous pouvez choisir 9 étapes, ou 16 pour plus de détails.",
           "alt": "Écran de tutoriel prêt montrant un portrait au crayon en 9 étapes à côté de la photo d’origine"
         },
         {
@@ -68,6 +68,37 @@
       "stepButton": "Afficher l’étape {step}",
       "stepsLabel": "Étapes du tutoriel"
     },
+    "drawingStyles": {
+      "eyebrow": "Styles de dessin",
+      "title": "Que voulez-vous dessiner ?",
+      "lead": "Partez de votre propre photo, quel que soit le style.",
+      "items": [
+        {
+          "label": "Portraits",
+          "alt": "Portrait au crayon terminé, dernière étape d’un tutoriel de portrait"
+        },
+        {
+          "label": "Anime",
+          "alt": "Dessin anime en couleur terminé, dernière étape d’un tutoriel anime"
+        },
+        {
+          "label": "Couples",
+          "alt": "Dessin au crayon terminé d’un couple, dernière étape d’un tutoriel de couple"
+        },
+        {
+          "label": "Animaux",
+          "alt": "Dessin au crayon terminé d’un cheval, dernière étape d’un tutoriel d’animaux"
+        },
+        {
+          "label": "Objets",
+          "alt": "Dessin au crayon terminé d’une théière, dernière étape d’un tutoriel d’objets"
+        },
+        {
+          "label": "Voitures",
+          "alt": "Dessin au crayon terminé d’une voiture de sport, dernière étape d’un tutoriel de voitures"
+        }
+      ]
+    },
     "features": {
       "eyebrow": "Fonctionnalités",
       "title": "Tout ce qu’il faut pour vous entraîner à dessiner.",
@@ -78,26 +109,30 @@
         "alt": "Toutes les étapes d’un tutoriel de portrait, du premier cercle de construction au dessin terminé"
       },
       "styles": {
-        "title": "Trois styles de tutoriel",
+        "title": "Styles de tutoriel",
         "body": "Choisissez le rendu qui convient à votre photo et à votre façon de dessiner.",
         "items": [
           {
             "name": "Realistic Paper Portrait",
-            "detail": "Crayon sur papier · 9 étapes"
+            "detail": "Crayon sur papier · 9 ou 16 étapes"
           },
           {
             "name": "Digital Clean Portrait",
-            "detail": "Traits nets · 8 étapes"
+            "detail": "Traits nets · 9 étapes"
           },
           {
             "name": "Animal Drawing",
-            "detail": "Animaux de compagnie et faune · 9 étapes"
+            "detail": "Animaux de compagnie et faune · 9 ou 16 étapes"
+          },
+          {
+            "name": "Anime · Objects · Cars · Couple",
+            "detail": "Nouveaux dans la version 2.1 · 9 ou 16 étapes"
           }
         ]
       },
       "animals": {
         "title": "Les animaux aussi",
-        "body": "Sur iPhone et iPad, le style Animal Drawing transforme les photos d’animaux de compagnie et d’animaux sauvages en tutoriels étape par étape.",
+        "body": "Le style Animal Drawing transforme les photos d’animaux de compagnie et d’animaux sauvages en tutoriels étape par étape.",
         "alt": "Les neuf étapes d’un tutoriel de dessin d’un golden retriever"
       },
       "traceAi": {
@@ -121,8 +156,8 @@
       },
       "freeTutorials": {
         "title": "Tutoriels gratuits",
-        "body": "Commencez à vous entraîner tout de suite avec des tutoriels prêts à l’emploi, des portraits aux animaux.",
-        "alt": "Bibliothèque de tutoriels gratuits avec des tutoriels de dessin de portraits et d’animaux"
+        "body": "Sur iPhone et iPad, commencez tout de suite avec des tutoriels gratuits prêts à l’emploi, notamment des portraits, des personnages anime, des couples et des animaux.",
+        "alt": "Bibliothèque de tutoriels gratuits avec des tutoriels de dessin de portraits, d’anime, de couples et d’animaux"
       },
       "gallery": {
         "title": "Votre galerie personnelle",
@@ -140,24 +175,24 @@
           "alt": "Étape 9 sur 9 d’un tutoriel de portrait au crayon"
         },
         {
-          "caption": "Visionneuse d’étapes du portrait",
-          "alt": "Visionneuse d’étapes affichant la dernière étape d’un tutoriel de portrait avec les miniatures des étapes"
+          "caption": "Anime au crayon · 16 étapes",
+          "alt": "Écran Choose a look du style Anime avec le rendu Pencil et 16 étapes sélectionnées"
+        },
+        {
+          "caption": "Couple · 16 étapes",
+          "alt": "Écran Choose a look du style Couple avec 16 étapes sélectionnées et les 16 étapes visibles"
+        },
+        {
+          "caption": "Chien · 9 étapes",
+          "alt": "Écran de tutoriel prêt pour dessiner un golden retriever"
+        },
+        {
+          "caption": "Voiture · 9 étapes",
+          "alt": "Écran Choose a look du style Cars avec 9 étapes sélectionnées et les 9 étapes visibles"
         },
         {
           "caption": "Résultat Trace AI",
           "alt": "Résultat Trace AI dans un style anime avec les boutons Trace it et Save to Photos"
-        },
-        {
-          "caption": "Modèles anime",
-          "alt": "Collection anime dans Tracing Studio"
-        },
-        {
-          "caption": "Écran d’accueil",
-          "alt": "Écran d’accueil de Sketch Steps"
-        },
-        {
-          "caption": "Tutoriel animalier",
-          "alt": "Écran de tutoriel prêt pour dessiner un golden retriever"
         }
       ]
     },
@@ -177,7 +212,7 @@
         },
         {
           "question": "Que puis-je apprendre à dessiner avec Sketch Steps ?",
-          "answer": "Des portraits et des visages avec la méthode Loomis ; sur iPhone et iPad, des animaux de compagnie et d’autres animaux avec le style Animal Drawing ; ainsi que des dessins au trait de Tracing Studio dans des catégories comme les animaux, l’anime et les véhicules."
+          "answer": "Des portraits et des visages avec la méthode Loomis ; des animaux de compagnie et d’autres animaux avec le style Animal Drawing ; de l’anime, des objets du quotidien, des voitures et des portraits de couple avec les styles plus récents ; ainsi que des dessins au trait de Tracing Studio dans des catégories comme les animaux, l’anime et les véhicules."
         },
         {
           "question": "Sketch Steps convient-il aux débutants ?",
@@ -185,30 +220,30 @@
         },
         {
           "question": "Puis-je utiliser mes propres photos ?",
-          "answer": "Oui. Vous pouvez générer des guides à partir de photos de visages de votre galerie ou d’une nouvelle photo prise avec l’appareil photo, pour que chaque séance d’entraînement soit personnelle."
+          "answer": "Oui. Vous pouvez générer des guides à partir de photos de visages de votre galerie ou d’une nouvelle photo prise avec l’appareil photo, pour que chaque séance d’entraînement soit personnelle. En plus des portraits, vous pouvez utiliser des photos d’animaux, d’objets, de voitures et de couples."
         },
         {
           "question": "Qu’est-ce que Trace AI ?",
-          "answer": "Trace AI transforme une photo en référence à décalquer dans un style de dessin, comme le crayon, le fusain ou l’aquarelle. Vous pouvez enregistrer le résultat ou l’utiliser pour décalquer. Les styles proposés ne sont pas les mêmes sur iPhone et sur Android."
+          "answer": "Trace AI transforme une photo en référence à décalquer dans un style de dessin, comme le crayon, le fusain ou l’aquarelle. Vous pouvez enregistrer le résultat ou l’utiliser pour décalquer. Les styles présentés sur cette page sont ceux de l’app iPhone."
         },
         {
           "question": "L’app permet-elle de décalquer ?",
-          "answer": "Oui. Le studio de calque vous permet de vous entraîner directement sur des références guidées tout en apprenant la construction de chaque portrait."
+          "answer": "Oui. Tracing Studio vous aide à reporter une référence sur du vrai papier de deux façons. Avec Draw with Camera, vous placez votre téléphone au-dessus de la feuille et voyez la référence par-dessus l’image de la caméra en direct. Avec Draw on Screen, vous augmentez la luminosité et posez la feuille sur l’écran. Vous pouvez décalquer des modèles prêts à l’emploi, vos propres photos ou une image Trace AI, et régler l’opacité, la taille, la rotation, le retournement et une grille. Vous pouvez aussi photographier votre dessin terminé ou filmer votre séance de dessin."
         },
         {
           "question": "L’app est-elle gratuite ?",
-          "answer": "Sketch Steps se télécharge gratuitement sur l’App Store ou Google Play. Sur iPhone et iPad, l’app comprend des tutoriels gratuits. Les tarifs et les options premium sont indiqués dans l’app avant tout achat."
+          "answer": "Sketch Steps se télécharge gratuitement sur l’App Store ou Google Play. La création de tutoriels par IA et d’images Trace AI nécessite un abonnement actif ou des pièces, qui sont des achats intégrés. Sur iPhone et iPad, l’app comprend aussi des tutoriels pas à pas gratuits, déjà prêts ; ils ne sont pas proposés dans l’app Android. Les tarifs et les options premium sont indiqués dans l’app avant tout achat."
         },
         {
           "question": "Existe-t-il une version Android ?",
-          "answer": "Oui. Sketch Steps est disponible sur Google Play. Certaines fonctionnalités et certains styles diffèrent sur Android ; les captures d’écran de cette page proviennent de l’app iPhone."
+          "answer": "Oui. Sketch Steps est disponible sur Google Play. Certaines fonctionnalités diffèrent sur Android : par exemple, les tutoriels gratuits déjà prêts sont proposés uniquement dans l’app iPhone et iPad. Vous pouvez acheter sans vous inscrire. Les captures d’écran de cette page proviennent de l’app iPhone. L’app iPhone et iPad nécessite iOS 18 ou version ultérieure et existe en 11 langues ; l’app Android nécessite Android 7.0 ou version ultérieure et existe en 15 langues."
         }
       ]
     },
     "finalCta": {
       "title": "Votre prochain portrait commence ici.",
       "lead": "Téléchargez Sketch Steps et transformez votre prochaine photo en cours de dessin étape par étape.",
-      "facts": "Téléchargement gratuit · Achats intégrés · iPhone et iPad (iOS 18 ou version ultérieure) · Android"
+      "facts": "Téléchargement gratuit · Achats intégrés · iPhone et iPad (iOS 18 ou version ultérieure) · Android (7.0 ou version ultérieure)"
     },
     "footer": {
       "label": "Pied de page",
