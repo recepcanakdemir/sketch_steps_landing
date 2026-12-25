@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import {
@@ -352,6 +352,10 @@ export function GooglePlayBadge({
 }) {
   const t = useTranslations("Client.store");
   const storeUrls = useStoreUrls();
+  // The Korean badge reads "Google Play에서 / 다운로드" (Google's official
+  // Korean badge text), so its first line holds the trademark and must not
+  // be uppercased.
+  const keepCase = useLocale() === "ko";
   const isHeader = size === "header";
   const isCompact = size === "compact" || isHeader;
   const isMedium = size === "medium";
@@ -393,7 +397,8 @@ export function GooglePlayBadge({
       >
         <span
           className={cn(
-            "block font-medium uppercase leading-none",
+            "block font-medium leading-none",
+            keepCase ? "normal-case" : "uppercase",
             isCompact
               ? "text-[8px]"
               : isMedium

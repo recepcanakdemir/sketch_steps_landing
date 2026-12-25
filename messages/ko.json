@@ -260,12 +260,12 @@
   },
   "Client": {
     "store": {
-      "appStoreLabel": "App Store에서 다운로드",
+      "appStoreLabel": "App Store에서 다운로드하기",
       "appStoreTop": "App Store에서",
-      "appStoreBottom": "다운로드",
-      "googlePlayLabel": "다운로드하기 Google Play",
-      "googlePlayTop": "다운로드하기",
-      "googlePlayBottom": "Google Play",
+      "appStoreBottom": "다운로드하기",
+      "googlePlayLabel": "Google Play에서 다운로드",
+      "googlePlayTop": "Google Play에서",
+      "googlePlayBottom": "다운로드",
       "storesLabel": "Sketch Steps 다운로드",
       "tryApp": "Sketch Steps 써 보기",
       "onAppStore": "App Store에서",
