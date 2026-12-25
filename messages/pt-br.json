@@ -15,7 +15,7 @@
       "secondaryCta": "Veja como funciona",
       "tags": [
         "Retratos",
-        "Pets e animais",
+        "Animais",
         "Anime"
       ],
       "tagsLabel": "O que você pode desenhar",
@@ -42,7 +42,7 @@
           "alt": "Seletor de estilos com Realistic Paper Portrait, Digital Clean Portrait, Couple e Animal Drawing"
         },
         {
-          "title": "Receba seu tutorial",
+          "title": "Gere seu tutorial",
           "body": "Sua foto vira um tutorial de desenho passo a passo, com a foto original ao lado. Na maioria dos estilos, você pode escolher 9 etapas ou 16 para mais detalhes.",
           "alt": "Tela de tutorial pronto mostrando um retrato a lápis em 9 etapas ao lado da foto original"
         },
@@ -131,7 +131,7 @@
         ]
       },
       "animals": {
-        "title": "Pets e animais também",
+        "title": "De pets a animais selvagens",
         "body": "O estilo Animal Drawing transforma fotos de pets e animais selvagens em tutoriais passo a passo.",
         "alt": "As nove etapas de um tutorial de desenho de um golden retriever"
       },
@@ -204,11 +204,11 @@
     },
     "faq": {
       "eyebrow": "Perguntas frequentes",
-      "title": "Dúvidas antes do seu primeiro desenho.",
+      "title": "Dúvidas frequentes sobre o Sketch Steps.",
       "items": [
         {
           "question": "O que é o método Loomis?",
-          "answer": "O método Loomis é uma forma de desenhar retratos que começa com uma forma simplificada da cabeça e depois acrescenta linhas centrais, pontos de referência do rosto e proporções, para que o rosto seja desenhado com estrutura, e não no chute.",
+          "answer": "O método Loomis é uma forma de desenhar retratos que começa com uma forma simplificada da cabeça e depois acrescenta linhas centrais, pontos de referência do rosto e proporções, para que o rosto seja desenhado com base em uma estrutura clara, sem depender de tentativa e erro.",
           "article": "loomis-method",
           "more": "Leia o guia completo sobre o método Loomis."
         },
@@ -300,11 +300,11 @@
   },
   "Metadata": {
     "home": {
-      "title": "Sketch Steps: aprenda a desenhar retratos passo a passo",
+      "title": "Sketch Steps: app para desenhar retratos passo a passo",
       "description": "Transforme suas fotos em tutoriais de desenho passo a passo com o método Loomis. Aprenda a desenhar rostos, retratos, anime e pets no papel, no seu ritmo.",
       "socialTitle": "Sketch Steps: suas fotos viram tutoriais de desenho passo a passo",
       "appDescription": "App de desenho com IA que transforma fotos de rostos em tutoriais passo a passo para desenhar retratos com o método Loomis.",
-      "offerDescription": "Download gratuito. As opções premium aparecem no app."
+      "offerDescription": "Download gratuito. Para gerar tutoriais e imagens com IA, é necessário ter uma assinatura ativa ou usar moedas adquiridas no app."
     },
     "socialImage": {
       "alt": "Sketch Steps: a foto de um rosto transformada em um tutorial de desenho passo a passo com o método Loomis",
