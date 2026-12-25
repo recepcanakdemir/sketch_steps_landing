@@ -6,19 +6,26 @@ The newest entry comes first.
 - commit dates (`git log`, local time);
 - PR merge dates (GitHub, UTC).
 
-"Deployed" means merged into `main`, which Vercel deploys to production. The
-exact Vercel deploy times are not recorded here.
+"Deployed" means merged into `main`, which Vercel deploys to production. Exact
+Vercel deploy times (from the GitHub deployment status) are recorded for
+releases from 2026-11-25 on.
 
 Add an entry for every change that affects search, metadata, structured data,
 indexable content or crawler access.
 
 ---
 
-## Unreleased: Brazilian Portuguese (`/pt-br`) and Korean (`/ko`) homepages (not deployed)
+## 2026-12-25: Brazilian Portuguese (`/pt-br`) and Korean (`/ko`) homepages (PR #31)
 
-- **Branch:** `feature/locales-pt-br-ko`, on top of `feature/product-info-2-1-0`
-  (the 2.1.0 product information). Separate PR so the two releases can be
-  dated apart; record the deploy date (UTC) here when it is merged.
+- **Branch / PR:** `feature/locales-pt-br-ko`, PR #31:
+  https://github.com/recepcanakdemir/sketch_steps_landing/pull/31
+- **Deployment:** **deployed.** Merge commit `66e2ba6`, merged 2026-12-25
+  14:46:35 UTC; Vercel production deployment finished 2026-12-25 14:47:34 UTC.
+  Deployed six minutes after PR #30 (2.1.0 product information), so both
+  releases share the same day in the PR #29 measurement windows.
+- **Korean store badges:** "App Store에서 다운로드하기" (Apple's Korean
+  marketing guidelines) and "Google Play에서 다운로드" (Google's Korean badge);
+  the Google Play badge's first line is not uppercased in Korean.
 - **New indexable URLs:** `https://sketchsteps.app/pt-br` and
   `https://sketchsteps.app/ko`, each with a self-referencing canonical,
   localized title, meta description, Open Graph and share image, and the same
@@ -46,10 +53,15 @@ indexable content or crawler access.
 
 ---
 
-## Unreleased: product information for version 2.1.0 (local only, not deployed)
+## 2026-12-25: product information for version 2.1.0 (PR #30)
 
-- **Branch:** `feature/product-info-2-1-0` (local, no upstream; local commits only, not pushed).
+- **Branch / PR:** `feature/product-info-2-1-0`, PR #30:
+  https://github.com/recepcanakdemir/sketch_steps_landing/pull/30
   Base: `main` at `7849b55` (PR #29, homepage GEO, deployed 2026-12-23).
+- **Deployment:** **deployed.** Merge commit `10bd1fc`, merged 2026-12-25
+  14:40:31 UTC; Vercel production deployment finished 2026-12-25 14:41:25 UTC.
+  The owner confirmed commercial usage rights for the six images that show
+  people before the merge.
 - **Why a separate entry:** PR #29 is being measured at T+7 (window ends
   2026-12-30), T+14 (2027-01-06) and T+28 (2027-01-20). When this branch is
   deployed, record its deploy date (UTC) here so its effect can be told apart
