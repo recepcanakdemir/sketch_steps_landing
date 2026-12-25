@@ -1,0 +1,353 @@
+{
+  "Home": {
+    "nav": {
+      "label": "메인",
+      "home": "Sketch Steps 홈",
+      "howItWorks": "사용 방법",
+      "features": "기능",
+      "faq": "자주 묻는 질문",
+      "language": "언어"
+    },
+    "hero": {
+      "eyebrow": "iPhone, iPad, Android용 드로잉 앱",
+      "title": "내 사진으로 배우는 <accent>인물화 그리기</accent>",
+      "description": "Sketch Steps는 사진을 루미스 기법의 단계별 드로잉 레슨으로 바꿔 줘요.",
+      "secondaryCta": "사용 방법 보기",
+      "tags": [
+        "인물화",
+        "반려동물·동물",
+        "애니메이션"
+      ],
+      "tagsLabel": "그릴 수 있는 것",
+      "frontAlt": "연필 인물화 튜토리얼 9단계 중 9단계를 보여 주는 Sketch Steps 단계 뷰어",
+      "backAlt": "Sketch Steps 튜토리얼 완성 화면: 인물 사진이 9단계 연필 드로잉 튜토리얼로 바뀐 모습"
+    },
+    "socialProof": {
+      "number": "{count, number}+",
+      "label": "전 세계 다운로드"
+    },
+    "howItWorks": {
+      "eyebrow": "사용 방법",
+      "title": "사진에서 완성된 그림까지.",
+      "lead": "Sketch Steps는 사진 한 장을 내 속도에 맞춰 따라 할 수 있는 드로잉 레슨으로 바꿔 줘요. 아래 화면은 iPhone 앱 화면이에요.",
+      "steps": [
+        {
+          "title": "사진으로 시작하기",
+          "body": "홈 화면에서 Create from photo를 누르고 그리고 싶은 사진을 골라요.",
+          "alt": "Create from photo, 무료 튜토리얼, Tracing Studio가 있는 Sketch Steps 홈 화면"
+        },
+        {
+          "title": "스타일 고르기",
+          "body": "Realistic Paper Portrait, Digital Clean Portrait, Couple, Anime 같은 드로잉 스타일을 골라요.",
+          "alt": "Realistic Paper Portrait, Digital Clean Portrait, Couple, Animal Drawing이 있는 스타일 선택 화면"
+        },
+        {
+          "title": "튜토리얼 받기",
+          "body": "사진이 원본 사진과 함께 보는 단계별 드로잉 튜토리얼로 바뀌어요. 대부분의 스타일에서 9단계, 또는 더 자세한 16단계를 고를 수 있어요.",
+          "alt": "원본 사진 옆에 9단계 연필 인물화가 표시된 튜토리얼 완성 화면"
+        },
+        {
+          "title": "단계별로 그리기",
+          "body": "한 단계씩 넘기거나 스크롤 목록으로 보면서 그림을 완성해요.",
+          "alt": "연필 인물화 튜토리얼의 마지막 단계를 보여 주는 단계 뷰어"
+        }
+      ],
+      "ctaTitle": "내 사진으로 직접 해 볼까요?"
+    },
+    "demo": {
+      "eyebrow": "인터랙티브 데모",
+      "title": "그림이 완성되는 과정을 보세요.",
+      "lead": "이 인물 사진으로 Sketch Steps가 실제로 만든 단계예요. 첫 구조선부터 완성된 스케치까지 원하는 속도로 넘겨 보세요.",
+      "photoLabel": "원본 사진",
+      "photoAlt": "드로잉 튜토리얼을 만드는 데 사용한 원본 인물 사진",
+      "stepAlt": "인물화 드로잉 튜토리얼, {total}단계 중 {step}단계",
+      "stepCounter": "{step} / {total}단계",
+      "previous": "이전 단계",
+      "next": "다음 단계",
+      "sliderLabel": "드로잉 단계",
+      "stepButton": "{step}단계 보기",
+      "stepsLabel": "튜토리얼 단계"
+    },
+    "drawingStyles": {
+      "eyebrow": "드로잉 스타일",
+      "title": "무엇을 그리고 싶나요?",
+      "lead": "원하는 스타일로 내 사진에서 시작해 보세요.",
+      "items": [
+        {
+          "label": "인물화",
+          "alt": "완성된 연필 인물화, 인물화 튜토리얼의 마지막 단계"
+        },
+        {
+          "label": "애니메이션",
+          "alt": "완성된 컬러 애니메이션 그림, 애니메이션 튜토리얼의 마지막 단계"
+        },
+        {
+          "label": "커플",
+          "alt": "완성된 커플 연필 그림, 커플 튜토리얼의 마지막 단계"
+        },
+        {
+          "label": "동물",
+          "alt": "완성된 말 연필 그림, 동물 튜토리얼의 마지막 단계"
+        },
+        {
+          "label": "사물",
+          "alt": "완성된 찻주전자 연필 그림, 사물 튜토리얼의 마지막 단계"
+        },
+        {
+          "label": "자동차",
+          "alt": "완성된 스포츠카 연필 그림, 자동차 튜토리얼의 마지막 단계"
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "기능",
+      "title": "그림 연습에 필요한 모든 것.",
+      "lead": "가이드 튜토리얼, 따라 그리기 도구, 작품 갤러리를 앱 하나에 담았어요. 소개한 화면과 스타일은 iPhone 앱 기준이며, Android에서는 일부가 달라요.",
+      "loomis": {
+        "title": "루미스 기법 인물화",
+        "body": "인물화 튜토리얼은 머리와 얼굴 비율을 잡는 간단한 구조선에서 시작해 완성된 스케치까지 이어져요.",
+        "alt": "첫 구조 원부터 완성된 그림까지 인물화 튜토리얼의 모든 단계"
+      },
+      "styles": {
+        "title": "튜토리얼 스타일",
+        "body": "사진과 내 그림 스타일에 맞는 느낌을 골라 보세요.",
+        "items": [
+          {
+            "name": "Realistic Paper Portrait",
+            "detail": "종이 위 연필 · 9단계 또는 16단계"
+          },
+          {
+            "name": "Digital Clean Portrait",
+            "detail": "깔끔한 선 · 9단계"
+          },
+          {
+            "name": "Animal Drawing",
+            "detail": "반려동물과 야생동물 · 9단계 또는 16단계"
+          },
+          {
+            "name": "Anime · Objects · Cars · Couple",
+            "detail": "버전 2.1의 새 스타일 · 9단계 또는 16단계"
+          }
+        ]
+      },
+      "animals": {
+        "title": "반려동물과 동물도",
+        "body": "Animal Drawing 스타일은 반려동물과 야생동물 사진을 단계별 튜토리얼로 바꿔 줘요.",
+        "alt": "골든 리트리버 드로잉 튜토리얼의 9단계 전체"
+      },
+      "traceAi": {
+        "title": "Trace AI",
+        "body": "사진을 연필, 목탄, 수채화 같은 드로잉 스타일의 따라 그리기 참고 이미지로 바꾼 다음 저장하거나 바로 따라 그려요.",
+        "effects": [
+          "Clean Pencil",
+          "Bold Charcoal",
+          "Anime Ink",
+          "Architectural Line",
+          "Soft Sketch",
+          "Watercolor"
+        ],
+        "effectsLabel": "iPhone 앱의 Trace AI 효과",
+        "alt": "Clean Pencil, Bold Charcoal, Anime Ink, Architectural Line, Soft Sketch, Watercolor가 있는 Trace AI 효과 선택 화면"
+      },
+      "tracingStudio": {
+        "title": "Tracing Studio",
+        "body": "Draw with Camera 또는 Draw on Screen으로 종이 위에 따라 그려요. 동물, 애니메이션, 자동차 등의 선화 템플릿이나 내 사진을 쓸 수 있어요.",
+        "alt": "Animals, Anime, Cars 카테고리의 선화 템플릿이 있는 Tracing Studio"
+      },
+      "freeTutorials": {
+        "title": "무료 튜토리얼",
+        "body": "iPhone과 iPad에서는 인물화, 애니메이션, 커플, 동물 등 준비된 무료 튜토리얼로 바로 연습을 시작할 수 있어요.",
+        "alt": "인물화, 애니메이션, 커플, 동물 드로잉 튜토리얼이 있는 무료 튜토리얼 라이브러리"
+      },
+      "gallery": {
+        "title": "나만의 갤러리",
+        "body": "튜토리얼과 Trace AI 결과물은 갤러리에 보관되고, 튜토리얼, Trace AI, 저장한 즐겨찾기로 필터링할 수 있어요.",
+        "alt": "All, Tutorials, Trace AI, Saved 필터가 있는 개인 갤러리"
+      }
+    },
+    "gallery": {
+      "eyebrow": "앱 갤러리",
+      "title": "Sketch Steps 자세히 보기.",
+      "scrollHint": "옆으로 넘겨 더 많은 화면 보기",
+      "items": [
+        {
+          "caption": "인물화 완성 단계",
+          "alt": "연필 인물화 튜토리얼 9단계 중 9단계"
+        },
+        {
+          "caption": "애니메이션 연필 · 16단계",
+          "alt": "Anime 스타일의 Choose a look 화면, Pencil 룩과 16단계 선택"
+        },
+        {
+          "caption": "커플 · 16단계",
+          "alt": "Couple 스타일의 Choose a look 화면, 16단계를 선택해 16단계 전체가 보이는 모습"
+        },
+        {
+          "caption": "강아지 · 9단계",
+          "alt": "골든 리트리버 드로잉의 튜토리얼 완성 화면"
+        },
+        {
+          "caption": "자동차 · 9단계",
+          "alt": "Cars 스타일의 Choose a look 화면, 9단계를 선택해 9단계 전체가 보이는 모습"
+        },
+        {
+          "caption": "Trace AI 결과",
+          "alt": "Trace it, Save to Photos 버튼이 있는 애니메이션 스타일 Trace AI 결과"
+        }
+      ]
+    },
+    "learn": {
+      "eyebrow": "무료 가이드",
+      "title": "인물화 그리기 배우기",
+      "lead": "첫 구조선부터 완성된 인물화까지, 모든 Sketch Steps 튜토리얼에 담긴 방법을 단계별로 설명해요.",
+      "all": "전체 글 보기"
+    },
+    "faq": {
+      "eyebrow": "자주 묻는 질문",
+      "title": "첫 그림을 그리기 전에 궁금한 점.",
+      "items": [
+        {
+          "question": "루미스 기법(Loomis Method)이란 무엇인가요?",
+          "answer": "루미스 기법은 단순화한 머리 형태에서 시작해 중심선, 얼굴의 기준점, 비율을 차례로 더해 가는 인물화 방법이에요. 감에 의존하지 않고 구조를 잡으면서 얼굴을 그릴 수 있어요.",
+          "article": "loomis-method",
+          "more": "루미스 기법 전체 가이드 읽기."
+        },
+        {
+          "question": "Sketch Steps로 무엇을 그릴 수 있나요?",
+          "answer": "루미스 기법으로 인물과 얼굴을 단계별로 배울 수 있어요. Animal Drawing 스타일은 반려동물과 다른 동물 사진도 튜토리얼로 바꿔 주고, 새 스타일로 애니메이션, 일상 사물, 자동차, 커플 인물화도 그릴 수 있어요. Tracing Studio에서는 동물, 애니메이션, 자동차, 과일과 채소, 인물 선화 템플릿을 따라 그릴 수 있어요."
+        },
+        {
+          "question": "그림 초보도 쓸 수 있나요?",
+          "answer": "네. Sketch Steps는 비율, 얼굴 구조, 명암 같은 그림 기초를 한 단계씩 쉽게 익히고 싶은 초보자와 취미로 그림을 그리는 분들을 위해 만들었어요."
+        },
+        {
+          "question": "앱은 무료인가요?",
+          "answer": "Sketch Steps는 App Store와 Google Play에서 무료로 다운로드할 수 있어요. AI 튜토리얼과 Trace AI 이미지를 만들려면 활성 구독이나 코인이 필요하며, 둘 다 앱 내 구매예요. iPhone과 iPad 앱에는 코인 없이 쓸 수 있는 무료 단계별 튜토리얼도 들어 있지만, Android 앱에는 없어요. 가격은 구매 전에 앱에서 확인할 수 있어요."
+        },
+        {
+          "question": "어떤 기기에서 쓸 수 있나요?",
+          "answer": "Sketch Steps는 App Store에서 iOS 18 이상의 iPhone과 iPad용으로, Google Play에서 Android용으로 제공돼요. 두 버전 모두 사진을 루미스 기법의 단계별 튜토리얼로 바꿔 주고 Trace AI와 따라 그리기 스튜디오를 갖추고 있지만, 일부 기능은 달라요. 예를 들어 준비된 무료 튜토리얼은 iPhone·iPad 앱에만 있어요. 이 페이지의 화면은 iPhone 앱 화면이에요. Android 앱은 Android 7.0 이상이 필요해요. iPhone·iPad 앱은 11개 언어로, Android 앱은 15개 언어로 제공돼요."
+        },
+        {
+          "question": "내 사진을 써도 되나요?",
+          "answer": "네. 사진 보관함에서 사진을 고르거나 카메라로 찍은 뒤, 튜토리얼을 만들기 전에 잘라낼 수 있어요. 두 버전 모두 인물 사진과 반려동물·동물 사진을 지원하고, 새 스타일은 사물, 자동차, 커플 사진도 지원해요. 튜토리얼은 AI가 만들기 때문에 가끔 완벽하지 않을 수 있고, 결과는 사진마다 달라요."
+        },
+        {
+          "question": "따라 그리기는 어떻게 하나요?",
+          "answer": "Tracing Studio에서는 두 가지 방법으로 참고 이미지를 종이에 옮길 수 있어요. Draw with Camera는 휴대폰을 종이 위에 고정하고 카메라 화면 위에 겹쳐진 참고 이미지를 보며 그리는 방식이에요. Draw on Screen은 화면 밝기를 높이고 종이를 화면 위에 올려 그리는 방식이에요. 준비된 템플릿, 내 사진, 또는 사진을 연필, 목탄, 수채화 같은 스타일의 참고 이미지로 바꿔 주는 Trace AI 이미지를 따라 그릴 수 있어요. 투명도, 크기, 회전을 조절하고, 이미지를 좌우 반전하거나 격자를 추가할 수 있으며, 완성한 그림을 사진으로 찍거나 그리는 과정을 영상으로 녹화할 수도 있어요. 이 페이지에 나온 AI 스타일은 iPhone 앱 기준이에요."
+        },
+        {
+          "question": "계정이 필요한가요? 내 사진은 어떻게 되나요?",
+          "answer": "계정 없이 바로 시작할 수 있고, 회원 가입 없이 구매할 수도 있어요. Android에서 Google 로그인은 선택 사항이며, 구매 내역을 백업하고 복원할 때 사용해요. AI 생성을 위해 올린 사진은 요청이 끝난 뒤 1시간 이내, 늦어도 업로드 후 7일 이내에 저장소에서 삭제돼요. AI 루미스 튜토리얼은 다시 열어 볼 수 있도록 90일간 보관된 뒤 삭제돼요. 자세한 내용은 이 페이지 하단에 링크된 iOS 및 Android 개인정보처리방침에서 확인할 수 있어요."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "다음 인물화는 여기서 시작돼요.",
+      "lead": "Sketch Steps를 다운로드하고 다음 사진을 단계별 드로잉 레슨으로 바꿔 보세요.",
+      "facts": "무료 다운로드 · 앱 내 구매 · iPhone 및 iPad(iOS 18 이상) · Android(7.0 이상)"
+    },
+    "footer": {
+      "label": "푸터",
+      "privacyPolicy": "개인정보처리방침",
+      "androidPrivacy": "Android 개인정보처리방침",
+      "iosPrivacy": "iOS 개인정보처리방침",
+      "terms": "이용약관",
+      "deleteAccount": "계정 삭제",
+      "support": "고객 지원",
+      "copyright": "© {year} Sketch Steps. All rights reserved."
+    }
+  },
+  "Client": {
+    "store": {
+      "appStoreLabel": "App Store에서 다운로드",
+      "appStoreTop": "App Store에서",
+      "appStoreBottom": "다운로드",
+      "googlePlayLabel": "Google Play에서 다운로드",
+      "googlePlayTop": "다운로드하기",
+      "googlePlayBottom": "Google Play",
+      "storesLabel": "Sketch Steps 다운로드",
+      "tryApp": "Sketch Steps 써 보기",
+      "onAppStore": "App Store에서",
+      "onGooglePlay": "Google Play에서"
+    },
+    "inApp": {
+      "thisApp": "이 앱",
+      "notice": "지금 {browser} 안에서 보고 있어요. 스토어 링크가 열리지 않으면 <b>•••</b>을 누르고 <b>브라우저로 열기</b>를 선택하세요.",
+      "eyebrow": "브라우저로 열기",
+      "title": "{browser}에서 App Store를 열 수 없어요.",
+      "body": "오른쪽 위의 <b>•••</b> 메뉴를 누르고 <b>브라우저로 열기</b>를 선택한 다음, App Store 버튼을 다시 눌러 주세요.",
+      "android": "Sketch Steps Android 앱은 Google Play에서 받을 수 있어요. 이 메시지를 닫고 이 페이지의 Google Play 버튼을 눌러 주세요.",
+      "copy": "App Store 링크 복사",
+      "copied": "복사됨",
+      "openBrowser": "내 브라우저로 열기",
+      "close": "닫기"
+    },
+    "sticky": {
+      "label": "Sketch Steps 다운로드",
+      "title": "Sketch Steps",
+      "subtitle": "단계별로 그려요"
+    },
+    "consent": {
+      "label": "쿠키 동의",
+      "text": "방문자가 이 사이트를 어떻게 찾고 이용하는지 알아보기 위해 Google Analytics 쿠키를 사용해도 될까요? 동의하지 않으면 아무것도 저장되지 않아요. 페이지 하단의 ‘쿠키 설정’에서 언제든지 선택을 바꿀 수 있어요.",
+      "privacy": "개인정보처리방침",
+      "accept": "동의",
+      "reject": "거부",
+      "close": "닫기",
+      "settings": "쿠키 설정"
+    }
+  },
+  "Metadata": {
+    "home": {
+      "title": "Sketch Steps: 사진으로 배우는 인물화 그리기 앱",
+      "description": "사진 한 장을 루미스 기법의 단계별 드로잉 튜토리얼로 바꿔 줘요. 인물화, 애니메이션, 반려동물 그림을 종이 위에 차근차근 그려 보세요.",
+      "socialTitle": "Sketch Steps: 내 사진이 단계별 그림 그리기 튜토리얼로",
+      "appDescription": "얼굴 사진을 루미스 기법의 단계별 인물화 튜토리얼로 바꿔 주는 AI 드로잉 앱이에요.",
+      "offerDescription": "무료로 다운로드할 수 있어요. 프리미엄 옵션은 앱에서 확인할 수 있어요."
+    },
+    "socialImage": {
+      "alt": "Sketch Steps: 얼굴 사진이 루미스 기법의 단계별 드로잉 튜토리얼로 바뀐 모습",
+      "heading": "내 사진으로 배우는\n인물화 그리기",
+      "body": "얼굴 사진을 올리면 루미스 기법의\n단계별 드로잉 가이드를 받을 수 있어요.",
+      "step": "{step}단계"
+    }
+  },
+  "Blog": {
+    "nav": "블로그",
+    "index": {
+      "title": "Sketch Steps 블로그: 그림 그리기 튜토리얼과 팁",
+      "description": "단계별 드로잉 가이드, 루미스 기법 기초, Sketch Steps를 더 잘 활용하는 팁을 소개해요.",
+      "heading": "한 단계씩 그림 그리기를 배워요.",
+      "lead": "단계별 드로잉 가이드, 루미스 기법 기초, Sketch Steps를 더 잘 활용하는 팁을 소개해요.",
+      "topics": "주제",
+      "count": "{count, plural, other {글 #개}}",
+      "empty": "새 글을 준비하고 있어요. 그동안 앱에서 단계별 튜토리얼을 먼저 해 보세요.",
+      "ctaTitle": "내 사진을 드로잉 튜토리얼로 바꿔 보세요",
+      "ctaBody": "App Store 또는 Google Play에서 Sketch Steps를 다운로드하세요."
+    },
+    "categories": {
+      "portraits": "인물화",
+      "loomisMethod": "루미스 기법",
+      "drawingBasics": "드로잉 기초",
+      "animals": "동물",
+      "appGuides": "앱 가이드"
+    },
+    "article": {
+      "breadcrumb": "이동 경로",
+      "home": "홈",
+      "blog": "블로그",
+      "published": "{date} 게시",
+      "updated": "{date} 업데이트",
+      "by": "글쓴이: {name}",
+      "readingTime": "{minutes}분 분량",
+      "related": "관련 글",
+      "backToBlog": "블로그로 돌아가기",
+      "ctaTitle": "내 사진으로 직접 해 보세요",
+      "ctaBody": "Sketch Steps는 사진을 단계별 드로잉 튜토리얼로 바꿔 줘요. App Store와 Google Play에서 무료로 다운로드할 수 있어요.",
+      "step": "{step}단계",
+      "tip": "팁",
+      "fixture": "로컬 테스트용 페이지로, 게시용이 아니에요. 이 페이지는 색인되지 않으며 로컬 빌드에만 있어요."
+    }
+  }
+}

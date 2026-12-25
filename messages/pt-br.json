@@ -1,0 +1,353 @@
+{
+  "Home": {
+    "nav": {
+      "label": "Principal",
+      "home": "Página inicial do Sketch Steps",
+      "howItWorks": "Como funciona",
+      "features": "Recursos",
+      "faq": "Perguntas frequentes",
+      "language": "Idioma"
+    },
+    "hero": {
+      "eyebrow": "App de desenho para iPhone, iPad e Android",
+      "title": "Aprenda a desenhar retratos <accent>com suas fotos</accent>",
+      "description": "O Sketch Steps transforma suas fotos em aulas de desenho passo a passo com o método Loomis.",
+      "secondaryCta": "Veja como funciona",
+      "tags": [
+        "Retratos",
+        "Pets e animais",
+        "Anime"
+      ],
+      "tagsLabel": "O que você pode desenhar",
+      "frontAlt": "Visualizador de etapas do Sketch Steps mostrando a etapa 9 de 9 de um tutorial de retrato a lápis",
+      "backAlt": "Tela de tutorial pronto do Sketch Steps: a foto de um retrato transformada em um tutorial de desenho a lápis em 9 etapas"
+    },
+    "socialProof": {
+      "number": "{count, number}+",
+      "label": "Downloads no <line>mundo todo</line>"
+    },
+    "howItWorks": {
+      "eyebrow": "Como funciona",
+      "title": "Da foto ao desenho pronto.",
+      "lead": "O Sketch Steps transforma uma foto em uma aula de desenho que você segue no seu ritmo. As telas abaixo são do app para iPhone.",
+      "steps": [
+        {
+          "title": "Comece com uma foto",
+          "body": "Toque em Create from photo na tela inicial e escolha uma imagem que você quer desenhar.",
+          "alt": "Tela inicial do Sketch Steps com Create from photo, tutoriais gratuitos e Tracing Studio"
+        },
+        {
+          "title": "Escolha um estilo",
+          "body": "Escolha um estilo de desenho, como Realistic Paper Portrait, Digital Clean Portrait, Couple ou Anime.",
+          "alt": "Seletor de estilos com Realistic Paper Portrait, Digital Clean Portrait, Couple e Animal Drawing"
+        },
+        {
+          "title": "Receba seu tutorial",
+          "body": "Sua foto vira um tutorial de desenho passo a passo, com a foto original ao lado. Na maioria dos estilos, você pode escolher 9 etapas ou 16 para mais detalhes.",
+          "alt": "Tela de tutorial pronto mostrando um retrato a lápis em 9 etapas ao lado da foto original"
+        },
+        {
+          "title": "Desenhe passo a passo",
+          "body": "Avance uma etapa de cada vez ou veja todas em uma lista, até terminar o desenho.",
+          "alt": "Visualizador de etapas mostrando a última etapa de um tutorial de retrato a lápis"
+        }
+      ],
+      "ctaTitle": "Quer testar com a sua própria foto?"
+    },
+    "demo": {
+      "eyebrow": "Demonstração interativa",
+      "title": "Veja um desenho tomar forma.",
+      "lead": "Estas são as etapas reais que o Sketch Steps criou a partir desta foto, das primeiras linhas de construção ao esboço finalizado. Avance no seu ritmo.",
+      "photoLabel": "Foto original",
+      "photoAlt": "Foto de retrato original usada para criar o tutorial de desenho",
+      "stepAlt": "Tutorial de desenho de retrato, etapa {step} de {total}",
+      "stepCounter": "Etapa {step} de {total}",
+      "previous": "Etapa anterior",
+      "next": "Próxima etapa",
+      "sliderLabel": "Etapa do desenho",
+      "stepButton": "Mostrar etapa {step}",
+      "stepsLabel": "Etapas do tutorial"
+    },
+    "drawingStyles": {
+      "eyebrow": "Estilos de desenho",
+      "title": "O que você quer desenhar?",
+      "lead": "Comece com a sua própria foto, no estilo que quiser.",
+      "items": [
+        {
+          "label": "Retratos",
+          "alt": "Retrato a lápis finalizado, a última etapa de um tutorial de retrato"
+        },
+        {
+          "label": "Anime",
+          "alt": "Desenho de anime colorido finalizado, a última etapa de um tutorial de anime"
+        },
+        {
+          "label": "Casais",
+          "alt": "Desenho a lápis finalizado de um casal, a última etapa de um tutorial de casal"
+        },
+        {
+          "label": "Animais",
+          "alt": "Desenho a lápis finalizado de um cavalo, a última etapa de um tutorial de animal"
+        },
+        {
+          "label": "Objetos",
+          "alt": "Desenho a lápis finalizado de um bule, a última etapa de um tutorial de objeto"
+        },
+        {
+          "label": "Carros",
+          "alt": "Desenho a lápis finalizado de um carro esportivo, a última etapa de um tutorial de carro"
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Recursos",
+      "title": "Tudo o que você precisa para praticar desenho.",
+      "lead": "Tutoriais guiados, ferramentas para decalcar e uma galeria para os seus desenhos, tudo em um só app. As telas e os estilos mostrados são do app para iPhone; alguns são diferentes no Android.",
+      "loomis": {
+        "title": "Retratos com o método Loomis",
+        "body": "Os tutoriais de retrato começam com linhas de construção simples para a cabeça e as proporções do rosto e avançam até o esboço finalizado.",
+        "alt": "Todas as etapas de um tutorial de retrato, do primeiro círculo de construção ao desenho pronto"
+      },
+      "styles": {
+        "title": "Estilos de tutorial",
+        "body": "Escolha o visual que combina com a sua foto e com o seu jeito de desenhar.",
+        "items": [
+          {
+            "name": "Realistic Paper Portrait",
+            "detail": "Lápis no papel · 9 ou 16 etapas"
+          },
+          {
+            "name": "Digital Clean Portrait",
+            "detail": "Linhas limpas · 9 etapas"
+          },
+          {
+            "name": "Animal Drawing",
+            "detail": "Pets e animais selvagens · 9 ou 16 etapas"
+          },
+          {
+            "name": "Anime · Objects · Cars · Couple",
+            "detail": "Novos na versão 2.1 · 9 ou 16 etapas"
+          }
+        ]
+      },
+      "animals": {
+        "title": "Pets e animais também",
+        "body": "O estilo Animal Drawing transforma fotos de pets e animais selvagens em tutoriais passo a passo.",
+        "alt": "As nove etapas de um tutorial de desenho de um golden retriever"
+      },
+      "traceAi": {
+        "title": "Trace AI",
+        "body": "Transforme uma foto em uma referência para decalcar em um estilo de desenho, como lápis, carvão ou aquarela, e depois salve ou decalque.",
+        "effects": [
+          "Clean Pencil",
+          "Bold Charcoal",
+          "Anime Ink",
+          "Architectural Line",
+          "Soft Sketch",
+          "Watercolor"
+        ],
+        "effectsLabel": "Efeitos do Trace AI no app para iPhone",
+        "alt": "Seletor de efeitos do Trace AI com Clean Pencil, Bold Charcoal, Anime Ink, Architectural Line, Soft Sketch e Watercolor"
+      },
+      "tracingStudio": {
+        "title": "Tracing Studio",
+        "body": "Decalque no papel com Draw with Camera ou Draw on Screen, usando desenhos de linha prontos de animais, anime, carros e mais, ou as suas próprias fotos.",
+        "alt": "Tracing Studio com modelos de desenho de linha nas categorias Animals, Anime e Cars"
+      },
+      "freeTutorials": {
+        "title": "Tutoriais gratuitos",
+        "body": "No iPhone e no iPad, comece a praticar na hora com tutoriais prontos e gratuitos, incluindo retratos, anime, casais e animais.",
+        "alt": "Biblioteca de tutoriais gratuitos com tutoriais de retrato, anime, casal e animais"
+      },
+      "gallery": {
+        "title": "Sua galeria pessoal",
+        "body": "Seus tutoriais e resultados do Trace AI ficam na sua galeria, com filtros para tutoriais, Trace AI e favoritos salvos.",
+        "alt": "Galeria pessoal com os filtros All, Tutorials, Trace AI e Saved"
+      }
+    },
+    "gallery": {
+      "eyebrow": "Galeria do app",
+      "title": "Conheça o Sketch Steps de perto.",
+      "scrollHint": "Deslize para ver mais telas",
+      "items": [
+        {
+          "caption": "Etapa final de um retrato",
+          "alt": "Etapa 9 de 9 de um tutorial de retrato a lápis"
+        },
+        {
+          "caption": "Anime a lápis · 16 etapas",
+          "alt": "Tela Choose a look do estilo Anime com o visual Pencil e 16 etapas selecionados"
+        },
+        {
+          "caption": "Casal · 16 etapas",
+          "alt": "Tela Choose a look do estilo Couple com 16 etapas selecionadas, mostrando as 16 etapas"
+        },
+        {
+          "caption": "Cachorro · 9 etapas",
+          "alt": "Tela de tutorial pronto para o desenho de um golden retriever"
+        },
+        {
+          "caption": "Carro · 9 etapas",
+          "alt": "Tela Choose a look do estilo Cars com 9 etapas selecionadas, mostrando as 9 etapas"
+        },
+        {
+          "caption": "Resultado do Trace AI",
+          "alt": "Resultado do Trace AI em estilo anime com os botões Trace it e Save to Photos"
+        }
+      ]
+    },
+    "learn": {
+      "eyebrow": "Guias gratuitos",
+      "title": "Aprenda a arte do retrato",
+      "lead": "Guias passo a passo sobre o método por trás de cada tutorial do Sketch Steps, das primeiras linhas de construção ao retrato finalizado.",
+      "all": "Ver todos os artigos"
+    },
+    "faq": {
+      "eyebrow": "Perguntas frequentes",
+      "title": "Dúvidas antes do seu primeiro desenho.",
+      "items": [
+        {
+          "question": "O que é o método Loomis?",
+          "answer": "O método Loomis é uma forma de desenhar retratos que começa com uma forma simplificada da cabeça e depois acrescenta linhas centrais, pontos de referência do rosto e proporções, para que o rosto seja desenhado com estrutura, e não no chute.",
+          "article": "loomis-method",
+          "more": "Leia o guia completo sobre o método Loomis."
+        },
+        {
+          "question": "O que posso aprender a desenhar com o Sketch Steps?",
+          "answer": "Retratos e rostos, passo a passo, com o método Loomis. O estilo Animal Drawing também transforma fotos de pets e outros animais em tutoriais, e os estilos mais novos incluem anime, objetos do dia a dia, carros e retratos de casal. No Tracing Studio você pode decalcar desenhos de linha prontos de animais, anime, carros, frutas e legumes, e retratos."
+        },
+        {
+          "question": "O Sketch Steps é bom para iniciantes?",
+          "answer": "Sim. O Sketch Steps foi feito para iniciantes e para quem desenha por hobby e quer um jeito acessível de estudar os fundamentos do desenho, como proporção, estrutura do rosto e sombreamento, uma etapa de cada vez."
+        },
+        {
+          "question": "O app é gratuito?",
+          "answer": "O Sketch Steps pode ser baixado gratuitamente na App Store e no Google Play. Para criar tutoriais com IA e imagens do Trace AI, é preciso ter uma assinatura ativa ou moedas, que são compras dentro do app. No iPhone e no iPad, o app também inclui tutoriais passo a passo prontos e gratuitos, que não usam moedas; o app para Android não os inclui. Os preços aparecem no app antes da compra."
+        },
+        {
+          "question": "Em quais aparelhos o Sketch Steps funciona?",
+          "answer": "O Sketch Steps está disponível para iPhone e iPad com iOS 18 ou mais recente na App Store, e para Android no Google Play. As duas versões transformam suas fotos em tutoriais passo a passo com o método Loomis e incluem o Trace AI e um estúdio para decalcar, mas alguns recursos são diferentes: por exemplo, os tutoriais prontos e gratuitos existem só no app para iPhone e iPad. As telas desta página são do app para iPhone. O app para Android precisa do Android 7.0 ou mais recente. O app para iPhone e iPad está disponível em 11 idiomas, e o app para Android em 15."
+        },
+        {
+          "question": "Posso usar as minhas próprias fotos?",
+          "answer": "Sim. Escolha uma foto da sua galeria ou tire uma com a câmera e recorte antes de criar o tutorial. As duas versões funcionam com fotos de retratos e de pets e outros animais, e os estilos mais novos também funcionam com fotos de objetos, carros e casais. Os tutoriais são criados por IA, então às vezes podem ter imperfeições, e o resultado varia de foto para foto."
+        },
+        {
+          "question": "Como funciona o decalque?",
+          "answer": "O Tracing Studio ajuda você a passar uma referência para o papel de duas formas. Com o Draw with Camera, você apoia o celular acima do papel e vê a referência sobre a imagem da câmera. Com o Draw on Screen, você aumenta o brilho e coloca o papel sobre a tela. Dá para decalcar modelos prontos, suas próprias fotos ou uma imagem do Trace AI, que transforma uma foto em uma referência em um estilo de desenho, como lápis, carvão ou aquarela. Você também pode ajustar a opacidade, o tamanho e a rotação, espelhar a imagem e adicionar uma grade, além de tirar uma foto do desenho pronto ou gravar um vídeo da sessão de desenho. Os estilos de IA mostrados nesta página são do app para iPhone."
+        },
+        {
+          "question": "Preciso de uma conta? O que acontece com as minhas fotos?",
+          "answer": "Você não precisa de conta para começar e pode comprar sem se cadastrar. No Android, entrar com o Google é opcional e serve para fazer backup e restaurar as suas compras. As fotos que você envia para a criação por IA são apagadas do nosso armazenamento até uma hora depois do fim da solicitação e, no máximo, sete dias depois do envio. Os tutoriais Loomis criados por IA ficam guardados por 90 dias para você abrir de novo e depois são apagados. As políticas de privacidade do iOS e do Android, com links no fim desta página, trazem os detalhes."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Seu próximo retrato começa aqui.",
+      "lead": "Baixe o Sketch Steps e transforme a sua próxima foto em uma aula de desenho passo a passo.",
+      "facts": "Download gratuito · Compras dentro do app · iPhone e iPad (iOS 18 ou mais recente) · Android (7.0 ou mais recente)"
+    },
+    "footer": {
+      "label": "Rodapé",
+      "privacyPolicy": "Política de Privacidade",
+      "androidPrivacy": "Política de Privacidade do Android",
+      "iosPrivacy": "Política de Privacidade do iOS",
+      "terms": "Termos de Uso",
+      "deleteAccount": "Excluir conta",
+      "support": "Suporte",
+      "copyright": "© {year} Sketch Steps. Todos os direitos reservados."
+    }
+  },
+  "Client": {
+    "store": {
+      "appStoreLabel": "Baixar na App Store",
+      "appStoreTop": "Baixar na",
+      "appStoreBottom": "App Store",
+      "googlePlayLabel": "Disponível no Google Play",
+      "googlePlayTop": "Disponível no",
+      "googlePlayBottom": "Google Play",
+      "storesLabel": "Baixar o Sketch Steps",
+      "tryApp": "Experimente o Sketch Steps",
+      "onAppStore": "na App Store",
+      "onGooglePlay": "no Google Play"
+    },
+    "inApp": {
+      "thisApp": "este app",
+      "notice": "Você está vendo esta página dentro do {browser}. Se um link da loja não abrir, toque em <b>•••</b> e escolha <b>Abrir no navegador</b>.",
+      "eyebrow": "Abrir no navegador",
+      "title": "O {browser} está bloqueando a App Store.",
+      "body": "Toque no menu <b>•••</b> no canto superior direito, escolha <b>Abrir no navegador</b> e toque de novo no botão da App Store.",
+      "android": "O Sketch Steps está disponível para Android no Google Play. Feche esta mensagem e use o botão do Google Play nesta página.",
+      "copy": "Copiar link da App Store",
+      "copied": "Copiado",
+      "openBrowser": "Abrir no meu navegador",
+      "close": "Fechar"
+    },
+    "sticky": {
+      "label": "Baixar o Sketch Steps",
+      "title": "Sketch Steps",
+      "subtitle": "Desenhe passo a passo"
+    },
+    "consent": {
+      "label": "Consentimento de cookies",
+      "text": "Podemos usar cookies do Google Analytics para entender como as pessoas encontram e usam este site? Nada é ativado se você não aceitar. Você pode mudar a sua escolha a qualquer momento em “Configurações de cookies”, no fim da página.",
+      "privacy": "Política de Privacidade",
+      "accept": "Aceitar",
+      "reject": "Recusar",
+      "close": "Fechar",
+      "settings": "Configurações de cookies"
+    }
+  },
+  "Metadata": {
+    "home": {
+      "title": "Sketch Steps: aprenda a desenhar retratos passo a passo",
+      "description": "Transforme suas fotos em tutoriais de desenho passo a passo com o método Loomis. Aprenda a desenhar rostos, retratos, anime e pets no papel, no seu ritmo.",
+      "socialTitle": "Sketch Steps: suas fotos viram tutoriais de desenho passo a passo",
+      "appDescription": "App de desenho com IA que transforma fotos de rostos em tutoriais passo a passo para desenhar retratos com o método Loomis.",
+      "offerDescription": "Download gratuito. As opções premium aparecem no app."
+    },
+    "socialImage": {
+      "alt": "Sketch Steps: a foto de um rosto transformada em um tutorial de desenho passo a passo com o método Loomis",
+      "heading": "Desenho passo a passo com o método Loomis",
+      "body": "Envie a foto de um rosto e receba etapas de desenho guiadas.",
+      "step": "Etapa {step}"
+    }
+  },
+  "Blog": {
+    "nav": "Blog",
+    "index": {
+      "title": "Blog do Sketch Steps: tutoriais e dicas de desenho",
+      "description": "Guias de desenho passo a passo, noções do método Loomis e dicas para aproveitar melhor o Sketch Steps.",
+      "heading": "Aprenda a desenhar, uma etapa de cada vez.",
+      "lead": "Guias de desenho passo a passo, noções do método Loomis e dicas para aproveitar melhor o Sketch Steps.",
+      "topics": "Temas",
+      "count": "{count, plural, one {# artigo} other {# artigos}}",
+      "empty": "Novos artigos estão a caminho. Enquanto isso, experimente um tutorial passo a passo no app.",
+      "ctaTitle": "Transforme a sua própria foto em um tutorial de desenho",
+      "ctaBody": "Baixe o Sketch Steps na App Store ou no Google Play."
+    },
+    "categories": {
+      "portraits": "Retratos",
+      "loomisMethod": "Método Loomis",
+      "drawingBasics": "Fundamentos do desenho",
+      "animals": "Animais",
+      "appGuides": "Guias do app"
+    },
+    "article": {
+      "breadcrumb": "Navegação estrutural",
+      "home": "Início",
+      "blog": "Blog",
+      "published": "Publicado em {date}",
+      "updated": "Atualizado em {date}",
+      "by": "Por {name}",
+      "readingTime": "{minutes} min de leitura",
+      "related": "Artigos relacionados",
+      "backToBlog": "Voltar ao blog",
+      "ctaTitle": "Experimente com a sua própria foto",
+      "ctaBody": "O Sketch Steps transforma uma foto em um tutorial de desenho passo a passo. Download gratuito na App Store e no Google Play.",
+      "step": "Etapa {step}",
+      "tip": "Dica",
+      "fixture": "Teste local, não é para publicação. Esta página nunca é indexada e só existe em builds locais."
+    }
+  }
+}

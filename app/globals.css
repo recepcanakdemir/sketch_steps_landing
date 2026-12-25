@@ -70,6 +70,13 @@ body {
   }
 }
 
+/* Korean: keep words (eojeol) whole and break only at spaces, as Korean
+   typesetting expects; overflow-wrap is the safety net for long words. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* Faint sketchbook grid used behind the hero and demo. */
 .sketchbook-grid {
   background-image:

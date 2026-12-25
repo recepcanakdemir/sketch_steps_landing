@@ -30,8 +30,10 @@ export type SocialImageFont = {
  * renderer only bundles a Latin font, so Japanese text would come out as
  * empty boxes. Japanese uses subsets of M PLUS Rounded 1c (SIL Open Font
  * License, the same font the site uses) committed to the repo, so the build
- * needs no network. English, Spanish and French use the built-in font.
- * To regenerate the subsets, see scripts/subset-og-font.py.
+ * needs no network. Korean uses subsets of Noto Sans KR (SIL Open Font
+ * License) the same way. English, Spanish, French, German and Portuguese use
+ * the built-in font. To regenerate the subsets, see scripts/subset-og-font.py
+ * and scripts/subset-og-font-ko.py.
  */
 export const SOCIAL_IMAGE_FONTS: Partial<Record<Locale, SocialImageFont>> = {
   ja: {
@@ -40,6 +42,14 @@ export const SOCIAL_IMAGE_FONTS: Partial<Record<Locale, SocialImageFont>> = {
     files: {
       400: "MPlusRounded1c-Regular.subset.ttf",
       700: "MPlusRounded1c-Bold.subset.ttf",
+    },
+  },
+  ko: {
+    family: "Noto Sans KR",
+    dir: "assets/fonts/noto-sans-kr",
+    files: {
+      400: "NotoSansKR-Regular.subset.ttf",
+      700: "NotoSansKR-Bold.subset.ttf",
     },
   },
 };

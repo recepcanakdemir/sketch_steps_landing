@@ -54,7 +54,10 @@ export function defaultArticleToken(articleId: string): string {
 
 /** English tokens are plain; other languages add `_<locale>`. */
 export function localizedToken(token: string, locale: string): string {
-  return locale === "en" ? token : `${token}_${locale}`;
+  // Tokens stay lowercase letters, digits and underscores: "pt-br" -> "ptbr"
+  // (web_home_ptbr). Existing locale codes have no hyphen, so their tokens
+  // are unchanged.
+  return locale === "en" ? token : `${token}_${locale.replace(/-/g, "")}`;
 }
 
 /** The App Store campaign link for a token. */

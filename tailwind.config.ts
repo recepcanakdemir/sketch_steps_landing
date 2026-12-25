@@ -10,7 +10,16 @@ const ROUNDED_STACK = [
   "Hiragino Maru Gothic ProN",
   "Hiragino Sans",
   "Noto Sans JP",
+  // Korean: Hangul is in none of the fonts above, so it falls through to the
+  // system Korean font, which has real bold weights: Apple SD Gothic Neo
+  // (iPhone, iPad, Mac), Noto Sans KR / Noto Sans CJK KR (Android), Malgun
+  // Gothic (Windows). No Korean web font is downloaded (lib/fonts.ts). Listed
+  // after the Japanese fallbacks so Japanese text keeps them while M PLUS
+  // Rounded 1c loads.
+  "Apple SD Gothic Neo",
   "Noto Sans KR",
+  "Noto Sans CJK KR",
+  "Malgun Gothic",
   "system-ui",
   "-apple-system",
   "Segoe UI",
